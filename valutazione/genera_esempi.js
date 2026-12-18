@@ -10,12 +10,12 @@ const capi = JSON.parse(await readFile(new URL("./esempi.json", import.meta.url)
 const scelti = process.argv.slice(2);
 
 for (const c of capi.filter((x) => !scelti.length || scelti.includes(x.nome))) {
-  const file = new URL(`../frontend/public/esempi/${c.nome}.jpg`, import.meta.url);
+  const file = new URL(c.valutazione ? `./foto/${c.nome}.jpg` : `../frontend/public/esempi/${c.nome}.jpg`, import.meta.url);
   if (await access(file).then(() => true, () => false)) { console.log("già presente", c.nome); continue; }
   try {
     const r = await openai.images.generate({
       model: "gpt-image-2.5-flare", size: "1024x1024", quality: "medium", output_format: "jpeg", output_compression: 80,
-      prompt: `Foto realistica scattata in casa con il telefono, per un annuncio di abbigliamento usato: ${c.descrizione}. Luce naturale, sfondo semplice, nessuna persona, nessun logo, nessuna scritta.`,
+      prompt: `Foto realistica scattata in casa con il telefono, per un annuncio di abbigliamento usato: ${c.descrizione}. Luce naturale, sfondo semplice, nessuna persona, nessun logo, ${c.testo ? `unica scritta, sul foglio: "${c.testo}"` : "nessuna scritta"}.`,
     });
     await writeFile(file, Buffer.from(r.data[0].b64_json, "base64"));
     console.log("creata", c.nome, "· token", r.usage?.total_tokens);
