@@ -1,0 +1,8 @@
+.chat { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--bordo); }
+.messaggi { display: grid; gap: 0.7rem; margin: 1.1rem 0; }
+.messaggi p { max-width: 60ch; padding: 0.75rem 1rem; border-radius: 10px; overflow-wrap: anywhere; white-space: pre-line; }
+.utente { justify-self: end; background: var(--denim); color: #fff; border-bottom-right-radius: 2px; }
+.assistente { justify-self: start; background: var(--carta); border: 1px solid var(--bordo); border-bottom-left-radius: 2px; }
+.suggerimenti { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.chat form { display: flex; gap: 0.6rem; }
+.chat input { flex: 1; min-width: 0; padding: 0.75rem 0.9rem; border: 1px solid var(--denim-medio); border-radius: 6px; background: var(--carta); }

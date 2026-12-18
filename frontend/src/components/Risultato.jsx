@@ -1,0 +1,29 @@
+import { euro } from "../lib/opzioni.js";
+import s from "./Risultato.module.css";
+
+export default function Risultato({ capo, foto, stima }) {
+  const { suggested_price: prezzo, range, motivation, selling_tips: consigli } = stima;
+  const posizione = range.max > range.min ? ((prezzo - range.min) / (range.max - range.min)) * 100 : 50;
+  return (
+    <section className={s.risultato} aria-live="polite">
+      <div className={s.cartellino}>
+        <span className={s.foro} aria-hidden="true" />
+        {foto && <img src={foto} alt={`${capo.categoria} ${capo.brand}`} />}
+        <p className={s.capo}><strong>{capo.brand}</strong>{capo.categoria}, {capo.stato}</p>
+        <p className={s.etichetta}>Prezzo consigliato</p>
+        <p className={s.prezzo}>{euro(prezzo)}</p>
+        <div className={s.forchetta}>
+          <div className={s.linea} aria-hidden="true"><i style={{ left: `${posizione}%` }} /></div>
+          <p><span>da {euro(range.min)}</span><span>a {euro(range.max)}</span></p>
+        </div>
+      </div>
+      <div className={s.testi}>
+        <h2>Perché questo prezzo</h2>
+        <p>{motivation}</p>
+        <h2>Per venderlo prima</h2>
+        <ul>{consigli.map((c) => <li key={c}>{c}</li>)}</ul>
+        <p className={s.nota}>È una stima dell'AI, non una garanzia di vendita. Lo storico delle vendite LookBook usato qui è simulato.</p>
+      </div>
+    </section>
+  );
+}

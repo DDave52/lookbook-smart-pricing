@@ -1,0 +1,20 @@
+.risultato { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 3.5rem); align-items: start; }
+.cartellino { position: relative; background: var(--denim); color: #fff; padding: 2.9rem 1.5rem 1.5rem; border-radius: 0 0 10px 10px; clip-path: polygon(18% 0, 82% 0, 100% 3.4rem, 100% 100%, 0 100%, 0 3.4rem); animation: entra 0.45s ease-out; }
+.foro { position: absolute; top: 1rem; left: 50%; width: 1.1rem; height: 1.1rem; margin-left: -0.55rem; border-radius: 50%; background: var(--sfondo); }
+.cartellino img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 4px; margin-bottom: 1rem; }
+.capo { color: #d3dcf0; }
+.capo strong { display: block; color: #fff; font: 650 1.2rem var(--titoli); overflow-wrap: anywhere; }
+.etichetta { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 2px solid var(--filo); color: #d3dcf0; }
+.prezzo { font: 750 clamp(3rem, 9vw, 4.2rem)/1 var(--titoli); font-variant-numeric: tabular-nums; }
+.forchetta { margin-top: 1.4rem; }
+.linea { position: relative; height: 4px; margin: 0 8px; border-radius: 2px; background: #7d8fbd; }
+.linea i { position: absolute; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #fff; border: 4px solid var(--filo); }
+.forchetta p { display: flex; justify-content: space-between; margin-top: 0.6rem; font-variant-numeric: tabular-nums; }
+.testi { display: grid; gap: 0.7rem; max-width: 62ch; }
+.testi h2 { font-size: 1.45rem; }
+.testi h2:not(:first-child) { margin-top: 1.1rem; }
+.testi ul { padding-left: 1.1rem; display: grid; gap: 0.5rem; }
+.testi li::marker { color: var(--filo); }
+.nota { font-size: 0.88rem; color: var(--tenue); margin-top: 0.6rem; }
+@keyframes entra { from { transform: translateY(-14px) rotate(-1.5deg); opacity: 0; } }
+@media (max-width: 720px) { .risultato { grid-template-columns: 1fr; } .cartellino { max-width: 22rem; width: 100%; margin: 0 auto; } }

@@ -1,0 +1,28 @@
+:root {
+  --denim: #1f2e55;
+  --denim-medio: #4a5d8f;
+  --denim-chiaro: #dfe6f3;
+  --sfondo: #f1f4f9;
+  --carta: #ffffff;
+  --filo: #c8283c; /* il filo rosso della cimosa */
+  --testo: #18213b;
+  --tenue: #56607c;
+  --bordo: #c6cfe0;
+  --titoli: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  color: var(--testo);
+  background: var(--sfondo);
+  font: 1rem/1.55 "Figtree Variable", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--titoli); line-height: 1.12; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+:focus-visible { outline: 3px solid var(--filo); outline-offset: 2px; }
+.primario { background: var(--denim); color: #fff; border: 0; border-radius: 6px; padding: 0.8rem 1.3rem; font-weight: 650; }
+.primario:hover:not(:disabled) { background: #2c4079; }
+.secondario { background: none; border: 1px solid var(--denim-medio); border-radius: 6px; padding: 0.5rem 0.9rem; font-weight: 600; color: var(--denim); }
+.secondario:hover:not(:disabled) { background: var(--denim-chiaro); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
