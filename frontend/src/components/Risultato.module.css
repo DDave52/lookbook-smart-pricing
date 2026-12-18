@@ -1,7 +1,7 @@
 .risultato { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 3.5rem); align-items: start; }
 .cartellino { position: relative; background: var(--denim); color: #fff; padding: 2.9rem 1.5rem 1.5rem; border-radius: 0 0 10px 10px; clip-path: polygon(18% 0, 82% 0, 100% 3.4rem, 100% 100%, 0 100%, 0 3.4rem); animation: entra 0.45s ease-out; }
 .foro { position: absolute; top: 1rem; left: 50%; width: 1.1rem; height: 1.1rem; margin-left: -0.55rem; border-radius: 50%; background: var(--sfondo); }
-.cartellino img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 4px; margin-bottom: 1rem; }
+.cartellino img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 4px; margin-bottom: 1rem; }
 .capo { color: #d3dcf0; }
 .capo strong { display: block; color: #fff; font: 650 1.2rem var(--titoli); overflow-wrap: anywhere; }
 .etichetta { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 2px solid var(--filo); color: #d3dcf0; }

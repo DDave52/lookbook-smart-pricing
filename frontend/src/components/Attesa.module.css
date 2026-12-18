@@ -1,3 +1,4 @@
-.attesa { margin: 1.2rem 0; padding: 1rem 1.2rem; background: var(--carta); border: 1px solid var(--bordo); border-radius: 8px; }
-.filo { display: block; height: 3px; margin-bottom: 0.8rem; background: repeating-linear-gradient(90deg, var(--filo) 0 14px, transparent 14px 22px); animation: cuci 0.7s linear infinite; }
-@keyframes cuci { to { background-position: 22px 0; } }
+.attesa { font-size: 0.95rem; }
+.filo { display: block; height: 3px; margin-bottom: 0.6rem; overflow: hidden; }
+.filo::before { content: ""; display: block; width: calc(100% + 22px); height: 100%; background: repeating-linear-gradient(90deg, var(--filo) 0 14px, transparent 14px 22px); animation: cuci 0.7s linear infinite; }
+@keyframes cuci { from { transform: translateX(-22px); } to { transform: none; } }

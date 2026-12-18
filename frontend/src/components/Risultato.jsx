@@ -5,11 +5,11 @@ export default function Risultato({ capo, foto, stima }) {
   const { suggested_price: prezzo, range, motivation, selling_tips: consigli } = stima;
   const posizione = range.max > range.min ? ((prezzo - range.min) / (range.max - range.min)) * 100 : 50;
   return (
-    <section className={s.risultato} aria-live="polite">
+    <section className={s.risultato}>
       <div className={s.cartellino}>
         <span className={s.foro} aria-hidden="true" />
-        {foto && <img src={foto} alt={`${capo.categoria} ${capo.brand}`} />}
-        <p className={s.capo}><strong>{capo.brand}</strong>{capo.categoria}, {capo.stato}</p>
+        {foto && <img src={foto} alt={`${capo.categoria} ${capo.brand}`} width="256" height="160" />}
+        <p className={s.capo}><strong translate="no">{capo.brand}</strong>{capo.categoria}, {capo.stato}</p>
         <p className={s.etichetta}>Prezzo consigliato</p>
         <p className={s.prezzo}>{euro(prezzo)}</p>
         <div className={s.forchetta}>
@@ -22,7 +22,7 @@ export default function Risultato({ capo, foto, stima }) {
         <p>{motivation}</p>
         <h2>Per venderlo prima</h2>
         <ul>{consigli.map((c) => <li key={c}>{c}</li>)}</ul>
-        <p className={s.nota}>È una stima dell'AI, non una garanzia di vendita. Lo storico delle vendite LookBook usato qui è simulato.</p>
+        <p className={s.nota}>È una stima dell’AI, non una garanzia di vendita. Lo storico delle vendite LookBook usato qui è simulato.</p>
       </div>
     </section>
   );

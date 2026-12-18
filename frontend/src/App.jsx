@@ -1,60 +1,80 @@
+import { useEffect, useRef, useState } from "react";
 import s from "./App.module.css";
 import Attesa from "./components/Attesa.jsx";
 import Chat from "./components/Chat.jsx";
+import Errore from "./components/Errore.jsx";
 import FormCapo from "./components/FormCapo.jsx";
 import Risultato from "./components/Risultato.jsx";
 import { useValutazione } from "./hooks/useValutazione.js";
 
+const VISIBILI = 4;
+
 export default function App() {
   const { conversazione, cronologia, attesa, errore, valuta, chiedi, apri, ricomincia } = useValutazione();
+  const [tutte, setTutte] = useState(false);
+  const titolo = useRef(null);
+  const prima = useRef(undefined);
+  const id = conversazione?.id;
   const stima = conversazione?.messaggi.findLast((m) => m.stima)?.stima;
+  const altre = cronologia.filter((c) => c.id !== id);
+  const erroreDi = (tipo) => (errore?.tipo === tipo ? errore : null);
+
+  // Quando cambia schermata si riparte dall'alto e il lettore di schermo legge il nuovo titolo.
+  useEffect(() => {
+    if (prima.current !== id) {
+      scrollTo(0, 0);
+      titolo.current?.focus({ preventScroll: true });
+    }
+    prima.current = id;
+  }, [id]);
+
+  function apriLink(e, idScelto) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // nuova scheda: ci pensa il browser
+    e.preventDefault();
+    apri(idScelto);
+  }
 
   return (
     <>
       <header className={s.testata}>
-        <span className={s.marchio}>LookBook</span>
+        <span className={s.marchio} translate="no">LookBook</span>
         {conversazione && <button className="secondario" onClick={ricomincia} disabled={!!attesa}>Valuta un altro capo</button>}
       </header>
 
       <main className={s.pagina}>
-        {!conversazione && (
-          <div className={s.intro}>
-            <h1>Quanto vale il tuo capo?</h1>
-            <p>Carica una foto, dimmi brand e stato. Ti propongo un prezzo realistico e ti spiego da dove arriva.</p>
-          </div>
-        )}
-
-        {attesa && attesa !== "risposta" && <Attesa tipo={attesa} />}
-        {errore && (
-          <div className={s.errore} role="alert">
-            <p>{errore.messaggio}</p>
-            <button className="secondario" onClick={errore.riprova} disabled={!!attesa}>Riprova</button>
-          </div>
-        )}
+        {attesa === "apro" && <Attesa tipo="apro" />}
+        {erroreDi("apro") && <div className={s.avviso}><Errore errore={errore} disabilitato={!!attesa} /></div>}
 
         {conversazione ? (
           <>
-            <h1 className={s.titoloStima}>La tua stima</h1>
+            <h1 ref={titolo} tabIndex={-1} className={s.titoloStima}>La tua stima</h1>
             <Risultato capo={conversazione.capo} foto={conversazione.foto} stima={stima} />
-            <Chat key={conversazione.id} messaggi={conversazione.messaggi} inAttesa={!!attesa} onChiedi={chiedi} />
+            <Chat key={id} messaggi={conversazione.messaggi} attesa={attesa} errore={erroreDi("risposta")} onChiedi={chiedi} />
           </>
         ) : (
-          <FormCapo onValuta={valuta} inAttesa={!!attesa} />
+          <>
+            <div className={s.intro}>
+              <h1 ref={titolo} tabIndex={-1}>Quanto vale il tuo capo?</h1>
+              <p>Carica una foto, scegli brand e stato. Ricevi un prezzo realistico e il perché.</p>
+            </div>
+            <FormCapo onValuta={valuta} attesa={attesa} errore={erroreDi("stima")} />
+          </>
         )}
 
-        {cronologia.some((c) => c.id !== conversazione?.id) && (
+        {altre.length > 0 && (
           <section className={s.cronologia} aria-labelledby="titolo-cronologia">
             <h2 id="titolo-cronologia">Le tue stime precedenti</h2>
             <ul>
-              {cronologia.filter((c) => c.id !== conversazione?.id).map((c) => (
+              {(tutte ? altre : altre.slice(0, VISIBILI)).map((c) => (
                 <li key={c.id}>
-                  <button onClick={() => apri(c.id)} disabled={!!attesa}>
-                    <strong>{c.capo.brand}</strong> {c.capo.categoria}, {c.capo.stato}
-                    <time dateTime={c.creata_il}>{new Date(c.creata_il).toLocaleDateString("it-IT", { day: "numeric", month: "long" })}</time>
-                  </button>
+                  <a href={`?c=${c.id}`} onClick={(e) => apriLink(e, c.id)}>
+                    <span><strong translate="no">{c.capo.brand}</strong> {c.capo.categoria}, {c.capo.stato}</span>
+                    <time dateTime={c.creata_il}>{new Date(c.creata_il).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</time>
+                  </a>
                 </li>
               ))}
             </ul>
+            {!tutte && altre.length > VISIBILI && <button className="secondario" onClick={() => setTutte(true)}>Mostra tutte ({altre.length})</button>}
           </section>
         )}
       </main>
