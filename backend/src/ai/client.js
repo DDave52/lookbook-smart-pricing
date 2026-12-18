@@ -3,6 +3,12 @@ import { zodTextFormat } from "openai/helpers/zod";
 import { LIMITI } from "../config.js";
 import { DEFINIZIONI_TOOL } from "./prompt.js";
 
+// L'SDK aggiunge alla risposta campi suoi (parsed, parsed_arguments) che l'API rifiuta se glieli rimandiamo.
+function senzaCampiSdk({ parsed_arguments: _a, ...voce }) {
+  if (Array.isArray(voce.content)) voce.content = voce.content.map(({ parsed: _p, ...parte }) => parte);
+  return voce;
+}
+
 // Unico file che conosce OpenAI. Per cambiare provider si riscrive solo questo.
 export function creaModello({ apiKey, modello, openai = new OpenAI({ apiKey, timeout: LIMITI.timeoutMs, maxRetries: 2 }) }) {
   return {
@@ -31,7 +37,7 @@ export function creaModello({ apiKey, modello, openai = new OpenAI({ apiKey, tim
         const chiamate = r.output.filter((o) => o.type === "function_call");
         if (!chiamate.length) return { dati: r.output_parsed ?? null, token, toolUsati };
 
-        conversazione.push(...r.output);
+        conversazione.push(...r.output.map(senzaCampiSdk));
         for (const c of chiamate) {
           const risultato = await eseguiTool(c.name, c.arguments);
           toolUsati.push({ nome: c.name, risultato });

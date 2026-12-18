@@ -1,0 +1,10 @@
+[
+  { "nome": "jeans", "categoria": "jeans", "brand": "Levi's", "stato": "buono", "descrizione": "jeans blu dritti in denim, stesi su un letto, pochi segni d'uso" },
+  { "nome": "cappotto", "categoria": "giacche e cappotti", "brand": "Zara", "stato": "buono", "descrizione": "cappotto lungo color cammello appeso a una gruccia" },
+  { "nome": "sneakers", "categoria": "scarpe", "brand": "Nike", "stato": "usato", "descrizione": "sneakers bianche da ginnastica con suola ingiallita e pieghe sulla punta, sul pavimento di legno" },
+  { "nome": "vestito", "categoria": "vestiti", "brand": "Zara", "stato": "nuovo", "descrizione": "vestito midi a fiori mai indossato, appeso a una porta" },
+  { "nome": "maglione", "categoria": "maglieria", "brand": "Benetton", "stato": "usato", "descrizione": "maglione di lana bordeaux con pallini di lana visibili, piegato su una sedia" },
+  { "nome": "borsa", "categoria": "borse", "brand": "Furla", "stato": "buono", "descrizione": "borsa a spalla in pelle nera, piccola, su un tavolo" },
+  { "nome": "tshirt", "categoria": "t-shirt e top", "brand": "H&M", "stato": "buono", "descrizione": "t-shirt bianca di cotone stesa su un letto" },
+  { "nome": "camicia", "categoria": "camicie", "brand": "Ralph Lauren", "stato": "buono", "descrizione": "camicia azzurra oxford a maniche lunghe appesa a una gruccia" }
+]

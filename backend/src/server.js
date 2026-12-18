@@ -2,15 +2,22 @@ import "dotenv/config";
 import { creaModello } from "./ai/client.js";
 import { creaApp } from "./app.js";
 import { creaArchivioMemoria } from "./db/archivioMemoria.js";
+import { creaArchivioPostgres } from "./db/archivioPostgres.js";
+import { creaPool } from "./db/connessione.js";
 import { creaServizio } from "./services/valutazione.js";
 
-const { OPENAI_API_KEY, OPENAI_MODEL = "gpt-6.2-sol", FRONTEND_ORIGIN = "http://localhost:5173", PORT = 3001 } = process.env;
+const { DATABASE_URL, NODE_ENV, OPENAI_API_KEY, OPENAI_MODEL = "gpt-6.2-sol", FRONTEND_ORIGIN = "http://localhost:5173", PORT = 3001 } = process.env;
 if (!OPENAI_API_KEY) {
   console.error("Manca OPENAI_API_KEY: copia .env.example in .env e inserisci la chiave.");
   process.exit(1);
 }
 
-const archivio = creaArchivioMemoria();
+if (!DATABASE_URL && NODE_ENV === "production") {
+  console.error("Manca DATABASE_URL: online le conversazioni devono essere salvate.");
+  process.exit(1);
+}
+
+const archivio = DATABASE_URL ? creaArchivioPostgres(creaPool(DATABASE_URL)) : creaArchivioMemoria();
 const modello = creaModello({ apiKey: OPENAI_API_KEY, modello: OPENAI_MODEL });
 creaApp({ servizio: creaServizio({ modello, archivio }), origine: FRONTEND_ORIGIN }).listen(PORT, () =>
   console.log(`LookBook API su http://localhost:${PORT} · modello ${OPENAI_MODEL} · archivio: ${archivio.tipo}`),

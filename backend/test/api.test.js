@@ -138,12 +138,13 @@ describe("tool", () => {
 
 describe("ciclo con OpenAI (client finto)", () => {
   it("si ferma dopo 2 giri di tool e all'ultimo li vieta", async () => {
-    const chiamata = { type: "function_call", name: "stagionalita", call_id: "c1", arguments: '{"categoria":"jeans"}' };
+    const chiamata = { type: "function_call", name: "stagionalita", call_id: "c1", arguments: '{"categoria":"jeans"}', parsed_arguments: null };
     const parse = vi.fn(async (p) => (p.tool_choice === "none" ? { output: [], output_parsed: ok } : { output: [chiamata] }));
     const modello = creaModello({ modello: "m", openai: { responses: { parse } } });
     const r = await modello.genera({ istruzioni: "", input: [], schema: OutputStima, nomeSchema: "stima", eseguiTool: async () => ({}) });
     expect(parse).toHaveBeenCalledTimes(3);
     expect(r.dati).toEqual(ok);
+    expect(JSON.stringify(parse.mock.calls.at(-1)[0].input)).not.toContain("parsed_arguments");
     expect(parse.mock.calls.every(([p]) => p.store === false)).toBe(true);
   });
 });
