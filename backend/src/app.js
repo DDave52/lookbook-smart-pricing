@@ -1,0 +1,37 @@
+import cors from "cors";
+import express from "express";
+import { rateLimit } from "express-rate-limit";
+import { LIMITI } from "./config.js";
+import { rottaValuta } from "./routes/valuta.js";
+
+export function creaApp({ servizio, origine, limite = LIMITI.richiesteOgni15Min, log = console.error }) {
+  const app = express();
+  app.set("trust proxy", 1); // Render sta davanti al server: serve per leggere l'IP vero
+  app.disable("x-powered-by");
+  app.use(cors({ origin: origine, exposedHeaders: ["x-client-id"] }));
+  app.use(express.json({ limit: "2.1mb" }));
+
+  const limitatore = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: limite,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { errore: { codice: "troppe_richieste", messaggio: "Hai fatto molte richieste. Riprova tra qualche minuto." } },
+  });
+  app.use(rottaValuta(servizio, limitatore));
+
+  app.use((_req, res) => res.status(404).json({ errore: { codice: "non_trovato", messaggio: "Indirizzo non trovato." } }));
+
+  app.use((err, _req, res, _next) => {
+    let [stato, codice, messaggio] = [500, "errore_interno", "Qualcosa non ha funzionato. Riprova tra poco."];
+    if (err.codice) [stato, codice, messaggio] = [err.stato, err.codice, err.message];
+    else if (err.type === "entity.too.large") [stato, codice, messaggio] = [413, "foto_troppo_grande", "La foto è troppo pesante."];
+    else if (err.type === "entity.parse.failed") [stato, codice, messaggio] = [400, "dati_non_validi", "Richiesta non valida."];
+    else if (err.status === 429) [stato, codice, messaggio] = [503, "ai_occupata", "Il servizio è molto richiesto. Riprova tra un minuto."];
+    else if (/Timeout|Connection/.test(err.constructor?.name)) [stato, codice, messaggio] = [504, "ai_lenta", "La stima sta impiegando troppo. Riprova."];
+    // Nel log solo tipo e stato dell'errore: mai foto, messaggi o chiavi.
+    if (stato >= 500) log(JSON.stringify({ quando: new Date().toISOString(), codice, tipo: err.constructor?.name, stato_esterno: err.status ?? null }));
+    res.status(stato).json({ errore: { codice, messaggio } });
+  });
+  return app;
+}

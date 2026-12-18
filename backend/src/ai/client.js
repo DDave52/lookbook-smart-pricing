@@ -1,0 +1,44 @@
+import OpenAI from "openai";
+import { zodTextFormat } from "openai/helpers/zod";
+import { LIMITI } from "../config.js";
+import { DEFINIZIONI_TOOL } from "./prompt.js";
+
+// Unico file che conosce OpenAI. Per cambiare provider si riscrive solo questo.
+export function creaModello({ apiKey, modello, openai = new OpenAI({ apiKey, timeout: LIMITI.timeoutMs, maxRetries: 2 }) }) {
+  return {
+    nome: modello,
+    async genera({ istruzioni, input, schema, nomeSchema, eseguiTool }) {
+      const conversazione = [...input];
+      const token = { input: 0, output: 0 };
+      const toolUsati = [];
+
+      for (let giro = 0; giro <= LIMITI.giriTool; giro++) {
+        const r = await openai.responses.parse({
+          model: modello,
+          instructions: istruzioni,
+          input: conversazione,
+          text: { format: zodTextFormat(schema, nomeSchema) },
+          tools: DEFINIZIONI_TOOL,
+          tool_choice: giro === LIMITI.giriTool ? "none" : "auto", // all'ultimo giro deve rispondere
+          reasoning: { effort: "low" },
+          max_output_tokens: 3000,
+          store: false, // OpenAI non conserva la risposta per riusarla
+          include: ["reasoning.encrypted_content"], // serve per continuare dopo un tool quando store è false
+        });
+        token.input += r.usage?.input_tokens ?? 0;
+        token.output += r.usage?.output_tokens ?? 0;
+
+        const chiamate = r.output.filter((o) => o.type === "function_call");
+        if (!chiamate.length) return { dati: r.output_parsed ?? null, token, toolUsati };
+
+        conversazione.push(...r.output);
+        for (const c of chiamate) {
+          const risultato = await eseguiTool(c.name, c.arguments);
+          toolUsati.push({ nome: c.name, risultato });
+          conversazione.push({ type: "function_call_output", call_id: c.call_id, output: JSON.stringify(risultato) });
+        }
+      }
+      return { dati: null, token, toolUsati };
+    },
+  };
+}
