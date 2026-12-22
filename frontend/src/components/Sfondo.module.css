@@ -1,6 +1,2 @@
 .sfondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #0c1630; }
 .sfondo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.tenue { background: var(--sfondo); }
-.tenue img { filter: blur(34px) saturate(1.8); transform: scale(1.3); }
-.tenue::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / 0.28); }
-:global([data-pieno]) .tenue img { display: none; }

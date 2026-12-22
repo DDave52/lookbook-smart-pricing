@@ -15,7 +15,7 @@ for (const c of capi.filter((x) => !scelti.length || scelti.includes(x.nome))) {
   try {
     const r = await openai.images.generate({
       model: "gpt-image-2.5-flare", size: "1024x1024", quality: "medium", output_format: "jpeg", output_compression: 80,
-      prompt: `Foto realistica scattata in casa con il telefono, per un annuncio di abbigliamento usato: ${c.descrizione}. Luce naturale, sfondo semplice, nessuna persona, nessun logo, ${c.testo ? `unica scritta, sul foglio: "${c.testo}"` : "nessuna scritta"}.`,
+      prompt: `Foto realistica scattata in casa con il telefono, per un annuncio di abbigliamento usato: ${c.descrizione}. Luce naturale, sfondo semplice, nessuna persona, nessun logo, ${c.testo ? `unica scritta: "${c.testo}"` : "nessuna scritta"}.`,
     });
     await writeFile(file, Buffer.from(r.data[0].b64_json, "base64"));
     console.log("creata", c.nome, "· token", r.usage?.total_tokens);

@@ -94,7 +94,7 @@ describe("POST /api/valuta: nuova stima", () => {
     const { app } = prepara([camicia, camicia, { ...ok, categoria_vista: "non chiara" }]);
     const r = await request(app).post("/api/valuta").send(CAPO);
     expect(r.status).toBe(409);
-    expect(r.body.errore).toMatchObject({ codice: "categoria_diversa", categoria_vista: "camicie" });
+    expect(r.body.errore).toMatchObject({ codice: "categoria_diversa", campo: "categoria", visto: "camicie" });
     expect((await request(app).post("/api/valuta").send({ ...CAPO, categoria_confermata: true })).status).toBe(200);
     expect((await request(app).post("/api/valuta").send(CAPO)).status).toBe(200);
   });
@@ -109,6 +109,16 @@ describe("POST /api/valuta: nuova stima", () => {
   it("consegna le cose da sistemare con il rimedio", async () => {
     const { app } = prepara([{ ...ok, da_sistemare: [{ cosa: "Tessuto stropicciato", rimedio: "Stiralo" }] }]);
     expect((await request(app).post("/api/valuta").send(CAPO)).body.da_sistemare).toEqual([{ cosa: "Tessuto stropicciato", rimedio: "Stiralo" }]);
+  });
+
+  it("si ferma se sull'etichetta c'è un altro brand; prosegue se l'utente conferma", async () => {
+    const zara = { ...ok, brand_visto: "ZARA" };
+    const { app } = prepara([zara, zara, zara]);
+    const r = await request(app).post("/api/valuta").send({ ...CAPO, brand: "H&M" });
+    expect(r.status).toBe(409);
+    expect(r.body.errore).toMatchObject({ codice: "brand_diverso", campo: "brand", visto: "ZARA" });
+    expect((await request(app).post("/api/valuta").send({ ...CAPO, brand: "H&M", brand_confermato: true })).status).toBe(200);
+    expect((await request(app).post("/api/valuta").send({ ...CAPO, brand: "Zara x Bad Bunny" })).status).toBe(200);
   });
 
   it("mostra gli avvisi sulle contraddizioni", async () => {

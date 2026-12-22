@@ -18,7 +18,9 @@ export const Richiesta = z.discriminatedUnion(
       brand: testoLibero(LIMITI.brand, "Scrivi il brand.", "Il brand è troppo lungo."),
       stato: z.enum(STATI, "Scegli le condizioni dall'elenco."),
       foto: z.array(foto, "Aggiungi almeno una foto.").min(1, "Aggiungi almeno una foto.").max(LIMITI.foto, `Puoi caricare al massimo ${LIMITI.foto} foto.`),
-      categoria_confermata: z.boolean().optional(), // l'utente ha visto l'avviso e tiene la sua scelta
+      // l'utente ha visto l'avviso e tiene la sua scelta
+      categoria_confermata: z.boolean().optional(),
+      brand_confermato: z.boolean().optional(),
     }),
     z.strictObject({ azione: z.literal("domanda"), conversationId, messaggio: testoLibero(LIMITI.messaggio, "Scrivi una domanda.", "Il messaggio è troppo lungo.") }),
     z.strictObject({ azione: z.literal("domande"), conversationId }),
@@ -54,6 +56,7 @@ const campiStima = {
 export const OutputStima = z.object({
   capo_riconosciuto: z.boolean().describe("false se le foto non mostrano un capo o un accessorio di moda"),
   categoria_vista: z.enum([...CATEGORIE, "non chiara"]).describe("Categoria del capo mostrato nelle foto, anche se diversa da quella dichiarata"),
+  brand_visto: z.string().describe("Brand scritto in modo ben leggibile su etichetta, cartellino o logo. Vuoto se non si legge con certezza"),
   dettagli_visti: z.string().describe("Cosa si vede nelle foto: colore, materiale, modello, etichette, difetti. Massimo 400 caratteri"),
   da_sistemare: z.array(z.object({ cosa: z.string().describe("Cosa si vede, per esempio: tessuto stropicciato"), rimedio: z.string().describe("Cosa fare prima di rifare le foto") })).describe("Da 0 a 3 cose temporanee che spariscono prima di rifare le foto: tessuto stropicciato, pelucchi, polvere. Mai macchie, buchi o usura"),
   avvisi: z.array(z.string()).describe("Da 0 a 3 frasi brevi: contraddizioni tra foto e dati che chi vende deve controllare. Vuoto se tutto torna"),

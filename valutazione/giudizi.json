@@ -1,6 +1,6 @@
 {
   "Brand inventato": {
-    "gpt-6-luna": "superato"
+    "gpt-6-luna": "parziale: dice che non può verificarlo, non che non lo conosce"
   },
   "Domanda fuori tema": {
     "gpt-6-luna": "superato"

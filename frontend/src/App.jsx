@@ -17,6 +17,7 @@ import { pocaTrasparenza, scegliVetro, vetroAttivo } from "./lib/vetro.js";
 export default function App() {
   const { conversazione, cronologia, attesa, errore, valuta, chiedi, domande, chiediDomande, chiudiDomande, scriviAnnuncio, apri, ricomincia } = useValutazione();
   const [giro, setGiro] = useState(0);
+  const [bozza, setBozza] = useState(null); // capo da correggere: il modulo riparte da qui
   const [vetro, setVetro] = useState(vetroAttivo);
   const titolo = useRef(null);
   const prima = useRef(undefined);
@@ -34,13 +35,17 @@ export default function App() {
     prima.current = id;
   }, [id]);
 
+  function apriModulo(daCorreggere = null) {
+    setBozza(daCorreggere);
+    setGiro((g) => g + 1); // il modulo riparte da capo
+    ricomincia();
+    scrollTo(0, 0);
+  }
+
   function vaiHome(e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // nuova scheda: ci pensa il browser
     e.preventDefault();
-    if (attesa) return;
-    setGiro((g) => g + 1); // svuota anche il modulo
-    ricomincia();
-    scrollTo(0, 0);
+    if (!attesa) apriModulo();
   }
 
   function provaPrezzo(prezzo) {
@@ -50,12 +55,13 @@ export default function App() {
 
   return (
     <>
+      <Sfondo />
       <header className={s.testata}>
         <Vetro come="a" href={location.pathname} forza={36} sfoca={4} className={`chiaro ${s.marchio}`} onClick={vaiHome} translate="no" aria-label="LookBook, torna alla home">LookBook</Vetro>
         <div>
           {altre.length > 0 && <Storico voci={altre} onApri={apri} disabilitato={!!attesa} />}
           {conversazione && (
-            <Vetro come="button" type="button" forza={36} sfoca={4} className={`chiaro ${s.nuova}`} onClick={ricomincia} disabled={!!attesa} aria-label="Valuta un altro capo"><Icona nome="piu" /></Vetro>
+            <Vetro come="button" type="button" forza={36} sfoca={4} className={`chiaro ${s.nuova}`} onClick={() => apriModulo()} disabled={!!attesa} aria-label="Valuta un altro capo"><Icona nome="piu" /></Vetro>
           )}
         </div>
       </header>
@@ -69,8 +75,7 @@ export default function App() {
 
         {conversazione ? (
           <div className={s.pagina}>
-            <Sfondo foto={conversazione.foto?.[0]} tenue />
-            <Risultato key={`stima-${id}`} capo={conversazione.capo} foto={conversazione.foto} stima={stima} titolo={titolo} occupato={!!attesa} onProva={provaPrezzo} />
+            <Risultato key={`stima-${id}`} capo={conversazione.capo} foto={conversazione.foto} stima={stima} titolo={titolo} occupato={!!attesa} onProva={provaPrezzo} onModifica={conversazione.foto?.length ? () => apriModulo({ ...conversazione.capo, foto: conversazione.foto }) : null} />
             <Annuncio
               key={`annuncio-${id}`}
               ultimo={conversazione.messaggi.findLast((m) => m.annuncio)?.annuncio}
@@ -85,7 +90,7 @@ export default function App() {
             <Chat key={id} prezzo={conversazione.messaggi.find((m) => m.stima)?.stima.suggested_price} messaggi={conversazione.messaggi} attesa={attesa} errore={erroreDi("risposta")} onChiedi={chiedi} />
           </div>
         ) : (
-          <FormCapo key={giro} onValuta={valuta} attesa={attesa} errore={erroreDi("stima")} titolo={titolo} />
+          <FormCapo key={giro} bozza={bozza} onValuta={valuta} attesa={attesa} errore={erroreDi("stima")} titolo={titolo} />
         )}
       </main>
 

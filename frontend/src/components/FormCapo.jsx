@@ -6,19 +6,20 @@ import Attesa from "./Attesa.jsx";
 import Errore from "./Errore.jsx";
 import Icona from "./Icona.jsx";
 import Lente from "./Lente.jsx";
+import Miniature from "./Miniature.jsx";
 import SceltaFoto from "./SceltaFoto.jsx";
-import SceltaCategoria from "./SceltaCategoria.jsx";
-import Sfondo from "./Sfondo.jsx";
+import SceltaDato from "./SceltaDato.jsx";
 import Vetro from "./Vetro.jsx";
 import s from "./FormCapo.module.css";
 
 const VUOTO = { categoria: "", brand: "", stato: "", foto: [] };
 const maiuscola = (t) => t[0].toUpperCase() + t.slice(1);
 
-export default function FormCapo({ onValuta, attesa, errore, titolo }) {
-  const [capo, setCapo] = useState(VUOTO);
+export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
+  const [capo, setCapo] = useState(bozza ?? VUOTO);
   const [scelta, setScelta] = useState(0); // foto mostrata in grande
   const [erroreFoto, setErroreFoto] = useState(null);
+  const [conferme, setConferme] = useState({});
   const [troppe, setTroppe] = useState(null); // file in attesa di scelta
   const [trascina, setTrascina] = useState(false);
   const palco = useRef(null);
@@ -28,7 +29,10 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
   const piene = capo.foto.length;
   const grande = capo.foto[Math.min(scelta, piene - 1)];
   const posto = STATI.findIndex((x) => x.valore === capo.stato);
-  const cambia = (e) => setCapo((c) => ({ ...c, [e.target.name]: e.target.value }));
+  const cambia = (e) => {
+    setCapo((c) => ({ ...c, [e.target.name]: e.target.value }));
+    setConferme({}); // dato cambiato: si ricontrolla
+  };
 
   // Sul telefono il modulo è lungo: si torna alla foto mentre l'agente guarda, e sul messaggio se c'è da decidere.
   useEffect(() => {
@@ -50,6 +54,15 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
     if (!file.length || inAttesa) return;
     if (file.length > MAX_FOTO - piene) setTroppe(file);
     else carica(file);
+  }
+
+  function sposta(da, a) {
+    setCapo((c) => {
+      const foto = [...c.foto];
+      foto.splice(a, 0, ...foto.splice(da, 1));
+      return { ...c, foto };
+    });
+    setScelta(a);
   }
 
   async function carica(file, campi) {
@@ -83,9 +96,13 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
 
   // Si manda sempre quello che c'è nel modulo adesso, anche con "Riprova".
   const manda = (extra) => onValuta({ ...capo, brand: capo.brand.trim(), ...extra });
-  function scegliCategoria(categoria) {
-    setCapo((c) => ({ ...c, categoria }));
-    manda({ categoria, categoria_confermata: true }); // ha deciso l'utente: non lo si chiede due volte
+  function scegliDato(valore) {
+    const { campo } = errore;
+    // Ha deciso l'utente: non lo si chiede due volte. Se ha tenuto la categoria, vale anche al giro dopo sul brand.
+    const nuove = { ...conferme, [campo === "brand" ? "brand_confermato" : "categoria_confermata"]: true };
+    setConferme(nuove);
+    setCapo((c) => ({ ...c, [campo]: valore }));
+    manda({ [campo]: valore, ...nuove });
   }
 
   const trascinabile = {
@@ -111,7 +128,6 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
   if (!piene)
     return (
       <div className={s.apertura} {...trascinabile}>
-        <Sfondo />
         {scelteFoto}
         <div className={s.invito}>
           <h1 ref={titolo} tabIndex={-1}>Quanto vale il tuo capo?</h1>
@@ -142,29 +158,23 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
 
   return (
     <form className={s.form} onSubmit={(e) => { e.preventDefault(); manda(); }} aria-busy={inAttesa}>
-      <Sfondo foto={capo.foto[0]} tenue />
       {scelteFoto}
       <div className={s.lato}>
         <div ref={palco} className={`${s.palco} ${trascina ? s.sopra : ""}`} {...trascinabile}>
           <img className={s.grande} src={grande} alt="Foto del capo" width="900" height="1100" />
+          {!valuto && scelta > 0 && scelta < piene && <Vetro come="button" type="button" forza={36} sfoca={5} className={`chiaro ${s.principale}`} onClick={() => sposta(scelta, 0)}>Usa come principale</Vetro>}
           {valuto && <Lente foto={grande} />}
           {valuto && <Vetro forza={40} sfoca={6} className={`chiaro ${s.sto}`}><Attesa tipo="stima" /></Vetro>}
         </div>
-        <ul className={s.miniature} aria-label={`Foto scelte: ${piene} di ${MAX_FOTO}`}>
-          {capo.foto.map((f, i) => (
-            <li key={f.slice(-40) + i}>
-              <button type="button" className={s.mini} onClick={() => setScelta(i)} aria-pressed={f === grande} aria-label={`Mostra la foto ${i + 1}`}><img src={f} alt="" width="64" height="64" /></button>
-              <button type="button" className={s.togli} onClick={() => togli(i)} disabled={inAttesa} aria-label={`Togli la foto ${i + 1}`}><Icona nome="chiudi" /></button>
-            </li>
-          ))}
+        <Miniature foto={capo.foto} scelta={Math.min(scelta, piene - 1)} onScegli={setScelta} onSposta={sposta} onTogli={togli} disabilitato={inAttesa}>
           {piene < MAX_FOTO && <li><label className={s.altra}>{ingresso}<Icona nome="piu" /></label></li>}
-        </ul>
-        <p className={s.consiglio} role="status">{piene < MAX_FOTO ? `${piene} di ${MAX_FOTO} foto. Retro, etichetta e difetti rendono la stima più precisa.` : `${piene} foto, sei al massimo.`}</p>
+        </Miniature>
+        <p className={s.consiglio} role="status">{piene < MAX_FOTO ? `${piene} di ${MAX_FOTO} foto. ${piene > 1 ? "Trascinale per cambiare l’ordine." : "Retro, etichetta e difetti rendono la stima più precisa."}` : `${piene} foto, sei al massimo.`}</p>
         {avvisoFoto}
       </div>
 
       <div className={`foglio ${s.campi}`}>
-        <h1 ref={titolo} tabIndex={-1}>Raccontami il capo</h1>
+        <h1 ref={titolo} tabIndex={-1}>{bozza ? "Correggi il capo" : "Raccontami il capo"}</h1>
         <fieldset className={s.gruppo} disabled={inAttesa}>
           <legend>Che cos’è?</legend>
           <div className={s.categorie}>
@@ -195,12 +205,12 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
         </fieldset>
 
         <div className={s.invio} ref={esito}>
-          {errore?.categoriaVista ? (
-            <SceltaCategoria messaggio={errore.messaggio} vista={errore.categoriaVista} scelta={capo.categoria} onScegli={scegliCategoria} />
+          {errore?.campo ? (
+            <SceltaDato messaggio={errore.messaggio} visto={errore.visto} scelta={capo[errore.campo]} onScegli={scegliDato} />
           ) : (
             errore && <Errore errore={{ ...errore, riprova: () => manda() }} disabilitato={inAttesa} />
           )}
-          {!errore?.categoriaVista && <button className={`primario ${s.valuta}`} disabled={inAttesa}>{valuto ? "Guardo le foto…" : "Scopri il prezzo"}</button>}
+          {!errore?.campo && <button className={`primario ${s.valuta}`} disabled={inAttesa}>{valuto ? "Guardo le foto…" : "Scopri il prezzo"}</button>}
         </div>
         <p className={s.privacy}>Le foto vengono inviate a OpenAI per la stima. Sui nostri server non le salviamo: conserviamo dati del capo, stima, una breve descrizione di cosa mostrano e i messaggi. Una copia resta solo in questo browser.</p>
       </div>

@@ -17,6 +17,13 @@ const annuncioPubblico = (a) => a && { titolo: a.titolo, descrizione: a.descrizi
 // Il prezzo da nuovo trovato dalla ricerca, con la pagina da cui viene.
 const prezzoNuovoDa = (tool) => tool.findLast((t) => t.riservato?.prezzo_nuovo)?.riservato.prezzo_nuovo;
 
+// "Zara x Bad Bunny" e "ZARA" vanno d'accordo, "H&M" e "Zara" no.
+const semplice = (t) => t.normalize("NFD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+export function brandDiverso(dichiarato, letto) {
+  const [a, b] = [semplice(dichiarato), semplice(letto)];
+  return !!b && !a.includes(b) && !b.includes(a);
+}
+
 export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore }) {
   const eseguiTool = creaEsecutoreTool(archivio, prezzoDaNuovo);
 
@@ -48,7 +55,7 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
   }
 
   const azioni = {
-    async stima({ foto, azione: _a, categoria_confermata: confermata, ...capo }, proprietario) {
+    async stima({ foto, azione: _a, categoria_confermata: categoriaOk, brand_confermato: brandOk, ...capo }, proprietario) {
       const immagini = foto.map((f) => ({ type: "input_image", image_url: f, detail: "auto" }));
       const { dati, meta } = await generaControllata({
         schema: OutputStima,
@@ -58,8 +65,11 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
       });
       // L'AI dice cosa vede, il codice decide: con una categoria diversa ci si ferma e si chiede a chi vende.
       const vista = dati.categoria_vista;
-      if (!confermata && vista && vista !== "non chiara" && vista !== capo.categoria)
-        throw new ErroreApp(409, "categoria_diversa", `Hai scelto “${capo.categoria}”, ma nelle foto vedo “${vista}”. Qual è quella giusta?`, { categoria_vista: vista });
+      if (!categoriaOk && vista && vista !== "non chiara" && vista !== capo.categoria)
+        throw new ErroreApp(409, "categoria_diversa", `Hai scelto “${capo.categoria}”, ma nelle foto vedo “${vista}”. Qual è quella giusta?`, { campo: "categoria", visto: vista });
+      const letto = (dati.brand_visto ?? "").trim().slice(0, LIMITI.brand);
+      if (!brandOk && brandDiverso(capo.brand, letto))
+        throw new ErroreApp(409, "brand_diverso", `Hai scritto “${capo.brand}”, ma nelle foto leggo “${letto}”. Qual è quello giusto?`, { campo: "brand", visto: letto });
       const nuovo = prezzoNuovoDa(meta.tool);
       const puliti = (elenco) => (elenco ?? []).filter((a) => a.trim()).slice(0, 3);
       const avvisi = puliti(dati.avvisi);

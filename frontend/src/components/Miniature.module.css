@@ -1,0 +1,12 @@
+.miniature { display: flex; flex-wrap: wrap; gap: 0.75rem 0.7rem; padding: 0; list-style: none; }
+.miniature li { position: relative; }
+.mini { display: block; width: 4rem; height: 4rem; padding: 0; border: 0; border-radius: 1.1rem; overflow: hidden; background: #fff; box-shadow: 0 0.3rem 1rem rgb(20 23 31 / 0.25); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.mini img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.mini[aria-pressed="true"] { outline: 3px solid #fff; outline-offset: 2px; }
+.mini:focus-visible { outline: 3px solid var(--comando); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+.vuoto { opacity: 0.35; }
+.mano { position: fixed; z-index: 20; width: 5.4rem; height: 5.4rem; object-fit: cover; border-radius: 1.4rem; transform: translate(-50%, -50%) rotate(-3deg); box-shadow: 0 1.2rem 2.6rem rgb(10 12 20 / 0.5), 0 0 0 2px #fff; pointer-events: none; }
+.prima { position: absolute; left: 0.3rem; bottom: 0.3rem; padding: 0 0.45rem; border-radius: 99px; background: rgb(255 255 255 / 0.9); font-size: 0.85rem; font-weight: 680; pointer-events: none; }
+.togli { position: absolute; top: -0.5rem; right: -0.5rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; padding: 0; border: 0; border-radius: 50%; background: var(--comando); color: #fff; }
+.togli::before { content: ""; position: absolute; inset: -0.45rem; }
+.togli :global(.icona) { width: 0.9rem; height: 0.9rem; stroke-width: 2.4; }

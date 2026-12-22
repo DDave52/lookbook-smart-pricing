@@ -25,16 +25,9 @@
 .palco.sopra { outline: 4px solid var(--comando); outline-offset: 4px; }
 .grande { width: 100%; height: 100%; object-fit: cover; view-transition-name: capo; }
 .sto { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; padding: 0.9rem 1.3rem; border-radius: 1.5rem; }
-.miniature { display: flex; flex-wrap: wrap; gap: 0.7rem 0.55rem; padding: 0; list-style: none; }
-.miniature li { position: relative; }
-.mini, .altra { display: grid; place-items: center; width: 3.7rem; height: 3.7rem; padding: 0; border: 0; border-radius: 1.1rem; overflow: hidden; background: rgb(255 255 255 / 0.8); cursor: pointer; }
-.mini img { width: 100%; height: 100%; object-fit: cover; }
-.mini[aria-pressed="true"] { outline: 3px solid var(--comando); outline-offset: 2px; }
-.altra { position: relative; border: 1.5px dashed #5f6b8a; color: var(--comando); }
+.altra { position: relative; display: grid; place-items: center; width: 4rem; height: 4rem; border: 1.5px dashed rgb(20 23 31 / 0.6); border-radius: 1.1rem; background: rgb(255 255 255 / 0.8); cursor: pointer; }
 .altra:has(:focus-visible) { outline: 3px solid var(--comando); outline-offset: 2px; }
-.togli { position: absolute; top: -0.55rem; right: -0.55rem; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; padding: 0; border: 0; border-radius: 50%; background: var(--inchiostro); color: #fff; }
-.togli::before { content: ""; position: absolute; inset: -0.5rem; }
-.togli :global(.icona) { width: 0.95rem; height: 0.95rem; stroke-width: 2.4; }
+.principale { position: absolute; left: 1rem; bottom: 1rem; min-height: 44px; padding: 0 1.15rem; border: 0; font-weight: 620; }
 .consiglio { justify-self: start; padding: 0.5rem 1rem; border-radius: 1.2rem; background: rgb(255 255 255 / 0.66); font-size: 0.97rem; }
 
 .campi { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }

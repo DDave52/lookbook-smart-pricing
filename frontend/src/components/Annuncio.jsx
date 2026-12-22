@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Attesa from "./Attesa.jsx";
 import Errore from "./Errore.jsx";
+import Icona from "./Icona.jsx";
 import Microfono from "./Microfono.jsx";
 import s from "./Annuncio.module.css";
 
@@ -22,7 +23,8 @@ function Copia({ testo, etichetta }) {
     }
   }
   return (
-    <button type="button" className="secondario" onClick={copia} aria-label={`Copia ${etichetta}`}>
+    <button type="button" className="piccolo" onClick={copia} aria-label={`Copia ${etichetta}`}>
+      <Icona nome={fatto ? "spunta" : "copia"} />
       <span aria-live="polite">{fatto ? "Copiato" : "Copia"}</span>
     </button>
   );
@@ -62,7 +64,7 @@ export default function Annuncio({ ultimo, domande, daSistemare, attesa, errore,
       {daSistemare?.length > 0 && (
         <div className={s.sistema} role="note">
           <h3>Prima di pubblicare, sistema il capo e rifai le foto</h3>
-          <ul>{daSistemare.map((x) => <li key={x.cosa}>{x.cosa}. {x.rimedio}</li>)}</ul>
+          <ul>{daSistemare.map((x) => <li key={x.cosa}>{x.cosa.replace(/[.\s]+$/, "")}. {x.rimedio}</li>)}</ul>
           <p>Nell’annuncio non lo scrivo, perché si risolve. Le foto da pubblicare però devono mostrarlo a posto.</p>
           {ultimo && !domande && (
             <button type="button" className="secondario" disabled={occupato} onClick={() => riscrivi(`Questo resta, dichiaralo come difetto: ${daSistemare.map((x) => x.cosa).join(", ")}`.slice(0, 200))}>Non si sistema: scrivilo nell’annuncio</button>

@@ -24,7 +24,7 @@ export function useValutazione() {
       await azione();
       return true;
     } catch (e) {
-      setErrore({ tipo, messaggio: e.message, categoriaVista: e.categoriaVista, riprova: () => esegui(tipo, azione) });
+      setErrore({ tipo, messaggio: e.message, campo: e.campo, visto: e.visto, riprova: () => esegui(tipo, azione) });
       return false;
     } finally {
       occupato.current = false;
@@ -64,7 +64,7 @@ export function useValutazione() {
   const valuta = (dati) =>
     esegui("stima", async () => {
       const { conversationId: id, ...stima } = await invia({ azione: "stima", ...dati });
-      const { foto, categoria_confermata: _c, ...capo } = dati;
+      const { foto, categoria_confermata: _c, brand_confermato: _b, ...capo } = dati;
       transizione(() => setConversazione({ id, capo, foto, messaggi: [{ ruolo: "assistente", testo: null, stima }] }));
       vaiA(id);
       tieniFoto(id, foto).catch(() => {}); // senza copia, riaprendo si vede solo lo sfondo

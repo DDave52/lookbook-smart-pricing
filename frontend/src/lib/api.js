@@ -16,7 +16,7 @@ async function chiama(url, opzioni = {}) {
   } catch (e) {
     throw new Error(e.name === "TimeoutError" ? "La risposta sta impiegando troppo. Riprova." : "Non riesco a raggiungere il server. Controlla la connessione e riprova.");
   }
-  if (!r.ok) throw Object.assign(new Error(corpo.errore?.messaggio ?? "Qualcosa non ha funzionato. Riprova."), { categoriaVista: corpo.errore?.categoria_vista });
+  if (!r.ok) throw Object.assign(new Error(corpo.errore?.messaggio ?? "Qualcosa non ha funzionato. Riprova."), { campo: corpo.errore?.campo, visto: corpo.errore?.visto });
   const nuovo = r.headers.get("x-client-id");
   if (nuovo) localStorage.setItem(CHIAVE, nuovo);
   return corpo;

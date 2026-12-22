@@ -8,7 +8,7 @@
   --maglia: #c4201a; /* la maglia rossa: errori, registrazione, avvisi */
   --velo: rgb(20 23 31 / 0.07);
   --sfondo: #e9e9ec;
-  --carta: rgb(255 255 255 / 0.7);
+  --carta: rgb(255 255 255 / 0.84);
   --bordo: rgb(14 23 48 / 0.13);
   --curva: cubic-bezier(0.2, 0.9, 0.25, 1);
   color: var(--inchiostro);
@@ -35,13 +35,18 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .vetro { position: relative; isolation: isolate; border-radius: 999px; background: rgb(255 255 255 / 0.2); -webkit-backdrop-filter: blur(14px) saturate(1.7); backdrop-filter: blur(14px) saturate(1.7); box-shadow: 0 0.6rem 2rem rgb(6 12 36 / 0.2), inset 0 0 0.9rem rgb(255 255 255 / 0.22); }
 .vetro[data-piega] { -webkit-backdrop-filter: var(--piega) saturate(1.5) brightness(1.06); backdrop-filter: var(--piega) saturate(1.5) brightness(1.06); }
 .vetro::before, .foglio::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px; background: linear-gradient(150deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.18) 32%, rgb(255 255 255 / 0.08) 62%, rgb(255 255 255 / 0.75)); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
-.chiaro { background: rgb(255 255 255 / 0.5); }
+.chiaro { background: rgb(255 255 255 / 0.72); }
 /* Vetro spesso per i testi: lascia passare il colore del capo, ma si legge sempre. */
 .foglio { position: relative; isolation: isolate; background: var(--carta); border-radius: 2rem; padding: clamp(1.25rem, 3.5vw, 2rem); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); box-shadow: 0 1.2rem 3rem rgb(20 23 31 / 0.14), inset 0 0 1.4rem rgb(255 255 255 / 0.3); }
 
 .primario, .secondario { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0.65rem 1.4rem; border-radius: 999px; font-weight: 640; transition: background-color 0.2s, transform 0.35s var(--curva); }
 .primario { border: 0; color: #fff; background: var(--comando); box-shadow: inset 0 1.5px 1px rgb(255 255 255 / 0.4), inset 0 -1.5px 2px rgb(5 12 60 / 0.3), 0 0.5rem 1.4rem rgb(20 23 31 / 0.28); }
 .secondario { border: 1px solid var(--bordo); background: rgb(255 255 255 / 0.75); }
+/* Comando secondario piccolo: l'area da toccare resta di 44 px. */
+.piccolo { position: relative; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 32px; padding: 0.2rem 0.75rem; border: 0; border-radius: 99px; background: var(--velo); font-size: 0.93rem; font-weight: 600; transition: background-color 0.2s; }
+.piccolo::before { content: ""; position: absolute; inset: -6px; }
+.piccolo .icona { width: 1rem; height: 1rem; }
+@media (hover: hover) { .piccolo:hover:not(:disabled) { background: rgb(20 23 31 / 0.14); } }
 .primario:active:not(:disabled), .secondario:active:not(:disabled) { transform: scale(0.965); }
 @media (hover: hover) { .primario:hover:not(:disabled) { background: var(--comando-sopra); } .secondario:hover:not(:disabled) { background: var(--velo); } }
 .casella { width: 100%; min-height: 52px; padding: 0.75rem 1.05rem; border: 1px solid #76819c; border-radius: 1.05rem; background: #fff; }

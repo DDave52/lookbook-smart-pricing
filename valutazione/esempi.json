@@ -105,5 +105,12 @@
     "descrizione": "camicia bianca di cotone a maniche lunghe appesa a una gruccia, molto stropicciata e da stirare, con una piccola macchia di caffè marrone ben visibile vicino all'orlo in basso",
     "valutazione": true,
     "difficile": true
+  },
+  {
+    "nome": "etichetta",
+    "descrizione": "primo piano del colletto di una camicia bianca appesa, con l'etichetta interna cucita ben a fuoco e leggibile, il resto della camicia visibile",
+    "testo": "NORDVIK",
+    "valutazione": true,
+    "difficile": true
   }
 ]
