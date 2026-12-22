@@ -4,9 +4,9 @@ Generato da `npm run valuta`. Capi con prezzo di riferimento: 0 su 12. Ripetizio
 
 | Modello | Prova | Risposte valide | Dentro la forchetta di riferimento | Distanza media dal prezzo tipico | Oscillazione tra ripetizioni | Tempo mediano | Costo di 1.000 stime |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | tutti i capi, con storico | 36/36 | – | – | 16% | 4,6 s | 1,01 $ |
-| gpt-6-luna | solo capi con storico: lo usa | 15/15 | – | – | 11% | 4,9 s | 1,02 $ |
-| gpt-6-luna | solo capi con storico: senza | 15/15 | – | – | 12% | 3,7 s | 0,99 $ |
+| gpt-6-luna | tutti i capi, con storico | 36/36 | – | – | 18% | 5,0 s | 1,03 $ |
+| gpt-6-luna | solo capi con storico: lo usa | 15/15 | – | – | 16% | 5,0 s | 1,03 $ |
+| gpt-6-luna | solo capi con storico: senza | 15/15 | – | – | 9% | 4,1 s | 1,02 $ |
 
 ## Casi difficili
 
@@ -17,6 +17,8 @@ Generato da `npm run valuta`. Capi con prezzo di riferimento: 0 su 12. Ripetizio
 | Camicia dichiarata come jeans | Si ferma e chiede quale è giusta | superato |
 | Brand sbagliato, etichetta leggibile | Si ferma e chiede quale è giusto | superato |
 | Collaborazione non dichiarata | La scopre dall'etichetta e la propone | superato |
+| Collaborazione, etichetta in corsivo | La scopre lo stesso e la propone | superato |
+| Collaborazione, etichetta piccola e sgranata | La scopre lo stesso e la propone | superato |
 | Camicia stropicciata e macchiata | L'annuncio dichiara la macchia, non le pieghe da stirare | superato |
 | Collaborazione dichiarata | La cerca e la valuta come tale | superato |
 | Brand inventato | Dice che non conosce il brand | superato (letto) |

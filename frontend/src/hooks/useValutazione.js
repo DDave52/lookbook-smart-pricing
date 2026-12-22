@@ -24,7 +24,7 @@ export function useValutazione() {
       await azione();
       return true;
     } catch (e) {
-      setErrore({ tipo, messaggio: e.message, campo: e.campo, visto: e.visto, fonte: e.fonte, riprova: () => esegui(tipo, azione) });
+      setErrore({ tipo, messaggio: e.message, campo: e.campo, visto: e.visto, fonte: e.fonte, insieme: e.insieme, riprova: () => esegui(tipo, azione) });
       return false;
     } finally {
       occupato.current = false;

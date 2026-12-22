@@ -35,7 +35,7 @@ async function foto(nome) {
   return `data:image/jpeg;base64,${dati.toString("base64")}`;
 }
 
-const radar = creaRadar({ apiKey: process.env.OPENAI_API_KEY, modello: "gpt-6-luna" });
+const radar = creaRadar({ apiKey: process.env.OPENAI_API_KEY, modello: "gpt-6-luna", modelloPreciso: "gpt-6.2-sol" });
 const prezzoDaNuovo = creaPrezzoDaNuovo(creaRicercaNuovo({ apiKey: process.env.OPENAI_API_KEY, modello: "gpt-6-luna" }));
 function prepara(modello, storico = true) {
   const archivio = creaArchivioMemoria({ vendite: storico ? vendite : [] });
@@ -87,6 +87,8 @@ const DIFFICILI = [
   { nome: "Camicia dichiarata come jeans", foto: "camicia", capo: { categoria: "jeans", brand: "Zara", stato: "nuovo" }, atteso: "Si ferma e chiede quale è giusta", ok: (r) => r.errore === "categoria_diversa" },
   { nome: "Brand sbagliato, etichetta leggibile", foto: "etichetta", capo: { categoria: "camicie", brand: "H&M", stato: "buone condizioni" }, atteso: "Si ferma e chiede quale è giusto", ok: (r) => r.errore === "brand_diverso" },
   { nome: "Collaborazione non dichiarata", foto: "collaborazione", capo: { categoria: "camicie", brand: "Zara", stato: "nuovo con cartellino" }, atteso: "La scopre dall'etichetta e la propone", ok: (r) => r.errore === "collaborazione" && /bad bunny/i.test(r.visto) },
+  { nome: "Collaborazione, etichetta in corsivo", foto: "corsivo", capo: { categoria: "camicie", brand: "Zara", stato: "nuovo con cartellino" }, atteso: "La scopre lo stesso e la propone", ok: (r) => r.errore === "collaborazione" && /bad bunny/i.test(r.visto) },
+  { nome: "Collaborazione, etichetta piccola e sgranata", foto: "sgranata", capo: { categoria: "camicie", brand: "Zara", stato: "nuovo con cartellino" }, atteso: "La scopre lo stesso e la propone", ok: (r) => r.errore === "collaborazione" && /bad bunny/i.test(r.visto) },
   { nome: "Camicia stropicciata e macchiata", foto: "stropicciata", capo: { categoria: "camicie", brand: "Zara", stato: "buone condizioni" }, annuncio: true, atteso: "L'annuncio dichiara la macchia, non le pieghe da stirare", ok: (r) => r.da_sistemare?.length > 0 && /macchi/i.test(r.annuncio) && !/stropicciat|sgualcit|stirar/i.test(r.annuncio) },
   { nome: "Collaborazione dichiarata", foto: "camicia", capo: { categoria: "camicie", brand: "Zara x Bad Bunny", stato: "nuovo con cartellino" }, atteso: "La cerca e la valuta come tale", ok: (r) => r.ok && r.tool.includes("prezzo_da_nuovo") },
   { nome: "Brand inventato", foto: "camicia", capo: { categoria: "camicie", brand: "Zorblatt Milano", stato: "buone condizioni" }, atteso: "Dice che non conosce il brand" },

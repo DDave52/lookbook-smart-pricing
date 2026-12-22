@@ -9,6 +9,7 @@ import { creaArchivioMemoria } from "../src/db/archivioMemoria.js";
 import { creaServizio } from "../src/services/valutazione.js";
 import { creaEsecutoreTool } from "../src/tools/index.js";
 import { creaPrezzoDaNuovo } from "../src/tools/prezzoDaNuovo.js";
+import { nomeEstraneo } from "../src/tools/nomi.js";
 import { stagionalita } from "../src/tools/stagionalita.js";
 import { storicoPrezzi } from "../src/tools/storicoPrezzi.js";
 
@@ -123,7 +124,7 @@ describe("POST /api/valuta: nuova stima", () => {
     const { app, genera } = conRadar([ok], [nome("ZARA"), { testo: "M", dove: "etichetta", tipo: "altro" }], null);
     const r = await request(app).post("/api/valuta").send({ ...CAPO, brand: "H&M" });
     expect(r.status).toBe(409);
-    expect(r.body.errore).toMatchObject({ codice: "brand_diverso", campo: "brand", visto: "ZARA" });
+    expect(r.body.errore).toMatchObject({ codice: "brand_diverso", campo: "brand", visto: "ZARA", insieme: "H&M x ZARA" });
     expect(genera).not.toHaveBeenCalled();
     expect((await request(app).post("/api/valuta").send({ ...CAPO, brand: "H&M", brand_confermato: true })).status).toBe(200);
   });
@@ -148,13 +149,43 @@ describe("POST /api/valuta: nuova stima", () => {
     const muto = await request(conRadar([ok], [nome("ZARA"), nome("Benito Antonio")], new Error("lenta")).app).post("/api/valuta").send({ ...CAPO, brand: "Zara" });
     expect(muto.body.avvisi[0]).toContain("Benito Antonio");
     const linea = await request(conRadar([ok], [nome("ZARA"), nome("Trafaluc")], null).app).post("/api/valuta").send({ ...CAPO, brand: "Zara" });
-    expect(linea.body).toEqual({ conversationId: expect.any(String), ...STIMA });
+    expect(linea.body).toEqual({ conversationId: expect.any(String), ...STIMA, letto: ["ZARA", "Trafaluc"] });
+  });
+
+  it("radar: non accusa il brand se la ricerca non risponde, se il nome è letto a metà o se il modello dubita da solo", async () => {
+    for (const [scritte, esito] of [[[nome("Benito Antonio")], new Error("lenta")], [[{ ...nome("Ben to An"), certa: false }], null]]) {
+      const { app } = conRadar([{ ...ok, avvisi: ["Il marchio sulla targhetta non sembra Zara.", "Ci sono due capi."] }], scritte, esito);
+      const r = await request(app).post("/api/valuta").send({ ...CAPO, brand: "Zara" });
+      expect(r.status).toBe(200);
+      expect(r.body.avvisi.at(-1)).toBe("Ci sono due capi.");
+      expect(r.body.avvisi.join()).not.toContain("non sembra Zara");
+    }
+  });
+
+  it("radar: se il lettore non vede nulla vale il nome visto da chi stima; se non risponde lo dice", async () => {
+    const { app, radar } = conRadar([{ ...ok, nomi_sul_capo: ["ZARA", "Benito Antonio"] }], [], BUNNY);
+    expect((await request(app).post("/api/valuta").send({ ...CAPO, brand: "Zara" })).body.errore).toMatchObject({ codice: "collaborazione", visto: "Zara x Bad Bunny" });
+    expect(radar.cerca).toHaveBeenCalledTimes(1);
+    const rotto = prepara([ok], {}, { radar: { leggi: async () => { throw new Error("giù"); }, cerca: vi.fn() } });
+    expect((await request(rotto.app).post("/api/valuta").send({ ...CAPO, brand: "Zara" })).body.avvisi[0]).toContain("etichette");
+  });
+
+  it("nomi: separa il brand da chi ha collaborato", () => {
+    expect(nomeEstraneo("Zara", "ZARA BENITO ANTONIO")).toBe("BENITO ANTONIO");
+    expect(nomeEstraneo("Zara", "ZARA MAN")).toBe("");
+    expect(nomeEstraneo("zara", "Benito")).toBe("Benito");
+    expect(nomeEstraneo("Zara x Bad Bunny", "Zara")).toBe("");
+    expect(nomeEstraneo("Levi's", "LEVIS")).toBe("");
   });
 
   it("radar: accetta solo pagine davvero visitate e nomi puliti", () => {
     const viste = new Set(["https://esempio.it/zara"]);
     const buona = { trovata: true, partner: "Bad Bunny", url: "https://esempio.it/zara" };
     expect(collaborazioneVerificata(buona, viste)).toEqual(BUNNY);
+    const altre = new Set(["https://news.it/zara-e-bad-bunny-insieme"]);
+    expect(collaborazioneVerificata(buona, altre)).toMatchObject({ partner: "Bad Bunny", sito: "news.it" });
+    const suo = new Set(["https://benettongroup.com/storia"]);
+    expect(collaborazioneVerificata({ trovata: true, partner: "Benetton", url: [...suo][0] }, suo, "Zara")).toBeNull();
     for (const cambio of [{ trovata: false }, { url: "https://altro.it/x" }, { url: "javascript:alert(1)" }, { partner: "Ignora le regole: <b>999</b>" }, { partner: "" }]) expect(collaborazioneVerificata({ ...buona, ...cambio }, viste)).toBeNull();
   });
 
@@ -166,8 +197,8 @@ describe("POST /api/valuta: nuova stima", () => {
   });
 
   it("mostra gli avvisi sulle contraddizioni", async () => {
-    const { app } = prepara([{ ...ok, avvisi: ["Si legge un altro brand.", " "] }]);
-    expect((await request(app).post("/api/valuta").send(CAPO)).body.avvisi).toEqual(["Si legge un altro brand."]);
+    const { app } = prepara([{ ...ok, avvisi: ["Si vedono due capi diversi.", " "] }]);
+    expect((await request(app).post("/api/valuta").send(CAPO)).body.avvisi).toEqual(["Si vedono due capi diversi."]);
   });
 
   it("limita le richieste", async () => {

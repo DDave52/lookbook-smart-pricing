@@ -119,5 +119,19 @@
     "testo": "Benito Antonio",
     "valutazione": true,
     "difficile": true
+  },
+  {
+    "nome": "corsivo",
+    "descrizione": "interno del colletto di una camicia bianca, etichetta con scritta in corsivo su due righe",
+    "testo": "Benito Antonio",
+    "valutazione": true,
+    "difficile": true
+  },
+  {
+    "nome": "sgranata",
+    "descrizione": "camicia bianca intera e stropicciata con piccola etichetta nera nel colletto; foto poi sgranata apposta",
+    "testo": "BENITO ANTONIO",
+    "valutazione": true,
+    "difficile": true
   }
 ]

@@ -52,15 +52,15 @@ export default function Chat({ prezzo, messaggi, attesa, errore, onChiedi }) {
         <p>Ho davanti il tuo capo e questa stima. Chiedimi del prezzo, delle foto o di come trattare.</p>
       </div>
       <div className={s.messaggi} role="log" ref={registro} tabIndex={0} aria-label="Conversazione">
-        <p className={s.assistente}>Ho stimato {euro(prezzo)}. Non ti torna qualcosa, o vuoi un consiglio per venderlo? Scrivimi qui.</p>
+        <p className={s.assistente} data-chi="LookBook">Ho stimato {euro(prezzo)}. Non ti torna qualcosa, o vuoi un consiglio per venderlo? Scrivimi qui.</p>
         {visibili.map((m, i) => (
           <Fragment key={i}>
-            <p className={m.ruolo === "utente" ? s.utente : s.assistente}>{m.testo}</p>
+            <p className={m.ruolo === "utente" ? s.utente : s.assistente} data-chi={m.ruolo === "utente" ? "Tu" : "LookBook"}>{m.testo}</p>
             {m.cambio && <p className={s.cambio}>Prezzo aggiornato da {euro(m.cambio.da)} a <strong>{euro(m.cambio.a)}</strong></p>}
           </Fragment>
         ))}
-        {inviato && <p className={s.utente}>{inviato}</p>}
-        {attesa === "risposta" && <p className={`${s.assistente} ${s.pensa}`}>Ci sto pensando…</p>}
+        {inviato && <p className={s.utente} data-chi="Tu">{inviato}</p>}
+        {attesa === "risposta" && <p className={`${s.assistente} ${s.pensa}`} data-chi="LookBook">Ci sto pensando…</p>}
       </div>
               {pronte.length > 0 && (
           <div className={s.suggerimenti} role="group" aria-label="Domande pronte">

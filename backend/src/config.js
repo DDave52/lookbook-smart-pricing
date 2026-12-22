@@ -14,7 +14,7 @@ export const STATI = Object.keys(CONDIZIONI);
 export const AZIONI = ["stima", "domanda", "domande", "annuncio", "trascrivi"];
 
 export const LIMITI = {
-  brand: 60,
+  brand: 80, // con il nome della collaborazione
   messaggio: 500,
   foto: 10,
   fotoBase64: 1_000_000, // circa 0,7 MB per foto, già rimpicciolita nel browser

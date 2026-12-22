@@ -61,3 +61,16 @@
   .lato { position: static; }
   .palco { height: 46dvh; }
 }
+.con { justify-self: start; }
+label.con { justify-self: stretch; margin-top: -0.4rem; }
+/* Foto in arrivo da iCloud */
+.arrivo { display: grid; gap: 0.7rem; justify-self: start; max-width: 34rem; padding: 0.9rem 1.1rem; border-radius: 1.2rem; background: rgb(255 255 255 / 0.9); color: var(--inchiostro); }
+.arrivo p { max-width: none; font-size: 0.97rem; line-height: 1.45; }
+.arrivo div { display: flex; flex-wrap: wrap; gap: 1rem; }
+.gira { display: inline-block; width: 1.05em; height: 1.05em; margin-right: 0.5em; vertical-align: -0.15em; border: 2.5px solid rgb(20 23 31 / 0.2); border-top-color: var(--comando); border-radius: 50%; animation: gira 0.9s linear infinite; }
+@keyframes gira { to { transform: rotate(1turn); } }
+.posto { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.1rem; background: rgb(255 255 255 / 0.7); }
+.posto .gira { width: 1.5rem; height: 1.5rem; margin: 0; }
+.fermo { background: rgb(255 226 160 / 0.95); color: #432b00; font-weight: 720; font-size: 1.3rem; }
+.ancora { overflow: hidden; cursor: pointer; }
+.ancora input { position: absolute; inset: 0; opacity: 0; font-size: 0; cursor: pointer; }

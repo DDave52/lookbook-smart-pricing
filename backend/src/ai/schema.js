@@ -56,6 +56,7 @@ const campiStima = {
 export const OutputStima = z.object({
   capo_riconosciuto: z.boolean().describe("false se le foto non mostrano un capo o un accessorio di moda"),
   categoria_vista: z.enum([...CATEGORIE, "non chiara"]).describe("Categoria del capo mostrato nelle foto, anche se diversa da quella dichiarata"),
+  nomi_sul_capo: z.array(z.string()).describe("Nomi di marchi, linee o persone che vedi su etichette e cartellini, copiati come sono scritti. Vuoto se non ce ne sono"),
   dettagli_visti: z.string().describe("Cosa si vede nelle foto: colore, materiale, modello, etichette, difetti. Massimo 400 caratteri"),
   da_sistemare: z.array(z.object({ cosa: z.string().describe("Cosa si vede, per esempio: tessuto stropicciato"), rimedio: z.string().describe("Cosa fare prima di rifare le foto") })).describe("Da 0 a 3 cose temporanee che spariscono prima di rifare le foto: tessuto stropicciato, pelucchi, polvere. Mai macchie, buchi o usura"),
   avvisi: z.array(z.string()).describe("Da 0 a 3 frasi brevi: contraddizioni tra foto e dati che chi vende deve controllare. Vuoto se tutto torna"),
