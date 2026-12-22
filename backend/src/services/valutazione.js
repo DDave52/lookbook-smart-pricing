@@ -1,59 +1,71 @@
 import { LIMITI } from "../config.js";
 import { ErroreApp } from "../errori.js";
-import { contestoDomanda, messaggioStima, SYSTEM_PROMPT, VERSIONE_PROMPT } from "../ai/prompt.js";
-import { OutputDomanda, OutputStima, problemaNellaStima } from "../ai/schema.js";
+import { contestoDomanda, messaggioAnnuncio, messaggioStima, SYSTEM_ANNUNCIO, SYSTEM_PROMPT, VERSIONE_PROMPT } from "../ai/prompt.js";
+import { OutputAnnuncio, OutputDomanda, OutputDomande, OutputStima, problemaNellAnnuncio, problemaNelleDomande, problemaNellaStima } from "../ai/schema.js";
 import { creaEsecutoreTool } from "../tools/index.js";
 
 const oggi = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
-const soloStima = ({ suggested_price, range, motivation, selling_tips }) => ({ suggested_price, range, motivation, selling_tips });
 const nonTrovata = () => new ErroreApp(404, "non_trovata", "Non trovo questa conversazione.");
+// La domanda sul motivo della vendita la fa sempre l'app: non dipende dal modello.
+export const DOMANDA_MOTIVO = { testo: "Come mai lo vendi?", esempio: "Non lo metto più, cambio taglia, regalo doppio…" };
+
+// DTO: cosa esce verso il front end. Restano fuori i dati interni (cosa ha visto il modello, token, strumenti).
+const soloStima = ({ suggested_price, range, motivation, selling_tips }) => ({ suggested_price, range, motivation, selling_tips });
+const stimaPubblica = (s) => s && { ...soloStima(s), ...(s.prezzo_nuovo && { prezzo_nuovo: s.prezzo_nuovo }) };
+const annuncioPubblico = (a) => a && { titolo: a.titolo, descrizione: a.descrizione, risposte: a.risposte, stile: a.stile ?? null };
 
 // Il prezzo da nuovo trovato dalla ricerca, con la pagina da cui viene.
 const prezzoNuovoDa = (tool) => tool.findLast((t) => t.riservato?.prezzo_nuovo)?.riservato.prezzo_nuovo;
 
-export function creaServizio({ modello, archivio, prezzoDaNuovo }) {
+export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore }) {
   const eseguiTool = creaEsecutoreTool(archivio, prezzoDaNuovo);
 
-  // Chiama il modello, controlla la stima e ritenta una sola volta spiegando cosa non andava.
-  async function generaControllata(richiesta) {
+  // Chiama il modello, controlla il risultato e ritenta una sola volta spiegando cosa non andava.
+  async function generaControllata({ input, controlla, istruzioni = SYSTEM_PROMPT, ...richiesta }) {
     const token = { input: 0, output: 0 };
     const toolUsati = [];
-    let input = richiesta.input;
-    for (let tentativo = 1; tentativo <= 2; tentativo++) {
-      const r = await modello.genera({ ...richiesta, input, istruzioni: SYSTEM_PROMPT, eseguiTool });
-      toolUsati.push(...r.toolUsati);
+    let tentativo = input;
+    for (let giro = 1; giro <= 2; giro++) {
+      const r = await modello.genera({ ...richiesta, input: tentativo, istruzioni, eseguiTool });
       token.input += r.token.input;
       token.output += r.token.output;
+      toolUsati.push(...r.toolUsati);
       if (r.dati?.capo_riconosciuto === false)
-        throw new ErroreApp(422, "capo_non_riconosciuto", "Nella foto non riconosco un capo. Prova con un'altra foto, ben illuminata.");
-      const problema = r.dati ? problemaNellaStima(r.dati) : "La risposta non rispettava il formato.";
+        throw new ErroreApp(422, "capo_non_riconosciuto", "Nelle foto non riconosco un capo. Prova con altre foto, ben illuminate.");
+      const problema = r.dati ? controlla(r.dati) : "La risposta non rispettava il formato.";
       if (!problema) return { dati: r.dati, meta: { modello: modello.nome, versione_prompt: VERSIONE_PROMPT, token, tool: toolUsati } };
-      input = [...richiesta.input, { role: "user", content: `La risposta precedente non era valida: ${problema} Riprova.` }];
+      tentativo = [...input, { role: "user", content: `La risposta precedente non era valida: ${problema} Riprova.` }];
     }
-    throw new ErroreApp(502, "stima_non_valida", "Non sono riuscito a fare una stima affidabile. Riprova tra poco.");
+    throw new ErroreApp(502, "risposta_non_valida", "Non sono riuscito a darti una risposta affidabile. Riprova tra poco.");
   }
 
-  return {
-    async nuovaStima({ foto, ...capo }, proprietario) {
+  async function leggi(conversationId, proprietario) {
+    const c = await archivio.leggiConversazione(conversationId, proprietario);
+    if (!c) throw nonTrovata();
+    const primaStima = c.messaggi.find((m) => m.stima)?.stima;
+    return { ...c, dettagliVisti: primaStima?.dettagli_visti ?? null, ultimaStima: c.messaggi.findLast((m) => m.stima)?.stima };
+  }
+
+  const azioni = {
+    async stima({ foto, azione: _a, ...capo }, proprietario) {
+      const immagini = foto.map((f) => ({ type: "input_image", image_url: f, detail: "auto" }));
       const { dati, meta } = await generaControllata({
         schema: OutputStima,
         nomeSchema: "stima",
-        input: [{ role: "user", content: [{ type: "input_text", text: messaggioStima(capo, oggi()) }, { type: "input_image", image_url: foto, detail: "auto" }] }],
+        controlla: problemaNellaStima,
+        input: [{ role: "user", content: [{ type: "input_text", text: messaggioStima(capo, oggi()) }, ...immagini] }],
       });
       const nuovo = prezzoNuovoDa(meta.tool);
-      const stima = { ...soloStima(dati), ...(nuovo && { prezzo_nuovo: nuovo }) };
-      // La foto non viene salvata: restano i dati del capo e la stima.
+      // Le foto non si salvano. Resta la descrizione oggettiva di cosa mostravano, che serve per l'annuncio.
+      const stima = { ...soloStima(dati), dettagli_visti: dati.dettagli_visti.slice(0, 600), ...(nuovo && { prezzo_nuovo: nuovo }) };
       const conversationId = await archivio.creaConversazione({ proprietario, capo, messaggi: [{ ruolo: "assistente", testo: null, stima, meta }] });
-      return { conversationId, ...stima };
+      return { conversationId, ...stimaPubblica(stima) };
     },
 
     async domanda({ conversationId, messaggio }, proprietario) {
-      const c = await archivio.leggiConversazione(conversationId, proprietario);
-      if (!c) throw nonTrovata();
+      const c = await leggi(conversationId, proprietario);
       if (c.messaggi.filter((m) => m.ruolo === "utente").length >= LIMITI.messaggiPerConversazione)
         throw new ErroreApp(409, "conversazione_piena", "Questa conversazione è arrivata al limite. Fai una nuova stima.");
-
-      const ultimaStima = c.messaggi.findLast((m) => m.stima).stima;
       const recenti = c.messaggi
         .filter((m) => m.testo)
         .slice(-LIMITI.cronologia)
@@ -61,21 +73,84 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo }) {
       const { dati, meta } = await generaControllata({
         schema: OutputDomanda,
         nomeSchema: "risposta",
-        input: [{ role: "user", content: contestoDomanda(c.capo, soloStima(ultimaStima), oggi()) }, ...recenti, { role: "user", content: messaggio }],
+        controlla: problemaNellaStima,
+        input: [{ role: "user", content: contestoDomanda(c.capo, c.dettagliVisti, soloStima(c.ultimaStima), oggi()) }, ...recenti, { role: "user", content: messaggio }],
       });
-      const nuovo = prezzoNuovoDa(meta.tool) ?? ultimaStima.prezzo_nuovo;
+      const nuovo = prezzoNuovoDa(meta.tool) ?? c.ultimaStima.prezzo_nuovo;
       const stima = { ...soloStima(dati), ...(nuovo && { prezzo_nuovo: nuovo }) };
       await archivio.aggiungiMessaggi(conversationId, [
         { ruolo: "utente", testo: messaggio, stima: null, meta: null },
         { ruolo: "assistente", testo: dati.reply, stima, meta },
       ]);
-      return { conversationId, reply: dati.reply, ...stima };
+      return { conversationId, reply: dati.reply, ...stimaPubblica(stima) };
     },
 
+    // Le domande per l'annuncio: le sceglie il modello in base al capo, più quella fissa sul motivo della vendita.
+    async domande({ conversationId }, proprietario) {
+      const c = await leggi(conversationId, proprietario);
+      const { dati } = await generaControllata({
+        istruzioni: SYSTEM_ANNUNCIO,
+        tool: [],
+        schema: OutputDomande,
+        nomeSchema: "domande",
+        controlla: problemaNelleDomande,
+        input: [{ role: "user", content: messaggioAnnuncio("domande", { capo: c.capo, dettagliVisti: c.dettagliVisti }) }],
+      });
+      return { conversationId, domande: [...dati.domande.map(({ testo, esempio }) => ({ testo, esempio })), DOMANDA_MOTIVO] };
+    },
+
+    // Scrive l'annuncio, o lo riscrive seguendo una richiesta di stile ("più professionale", "più breve").
+    async annuncio({ conversationId, risposte, stile }, proprietario) {
+      const c = await leggi(conversationId, proprietario);
+      const fatti = c.messaggi.filter((m) => m.annuncio);
+      if (fatti.length >= LIMITI.annunciPerConversazione)
+        throw new ErroreApp(409, "troppi_annunci", "Hai già scritto molti annunci per questo capo. Copia quello che ti piace di più.");
+      const precedente = stile ? fatti.at(-1)?.annuncio : undefined;
+      if (stile && !precedente) throw new ErroreApp(400, "dati_non_validi", "Prima scrivi l'annuncio, poi puoi chiedere di modificarlo.");
+      const daUsare = risposte.filter((r) => r.risposta);
+      const { dati, meta } = await generaControllata({
+        istruzioni: SYSTEM_ANNUNCIO,
+        tool: [],
+        schema: OutputAnnuncio,
+        nomeSchema: "annuncio",
+        controlla: problemaNellAnnuncio,
+        input: [
+          {
+            role: "user",
+            content: messaggioAnnuncio("annuncio", {
+              capo: c.capo,
+              dettagliVisti: c.dettagliVisti,
+              stima: c.ultimaStima,
+              risposte: daUsare,
+              precedente: precedente && { titolo: precedente.titolo, descrizione: precedente.descrizione },
+              stile,
+            }),
+          },
+        ],
+      });
+      const annuncio = { titolo: dati.titolo.trim(), descrizione: dati.descrizione.trim(), risposte: daUsare, ...(stile && { stile }) };
+      await archivio.aggiungiMessaggi(conversationId, [{ ruolo: "assistente", testo: null, stima: null, annuncio, meta }]);
+      return { conversationId, annuncio: annuncioPubblico(annuncio) };
+    },
+
+    async trascrivi({ audio }) {
+      if (!trascrittore) throw new ErroreApp(503, "voce_non_disponibile", "La dettatura non è disponibile. Scrivi la risposta.");
+      const testo = await trascrittore.trascrivi(audio);
+      if (!testo) throw new ErroreApp(422, "voce_vuota", "Non ho sentito nulla. Riprova parlando più vicino al microfono.");
+      return { testo };
+    },
+  };
+
+  return {
+    esegui: (richiesta, proprietario) => azioni[richiesta.azione](richiesta, proprietario),
+
     async rileggi(conversationId, proprietario) {
-      const c = await archivio.leggiConversazione(conversationId, proprietario);
-      if (!c) throw nonTrovata();
-      return { conversationId: c.id, capo: c.capo, messaggi: c.messaggi.map(({ ruolo, testo, stima }) => ({ ruolo, testo, stima })) };
+      const c = await leggi(conversationId, proprietario);
+      return {
+        conversationId: c.id,
+        capo: c.capo,
+        messaggi: c.messaggi.map(({ ruolo, testo, stima, annuncio }) => ({ ruolo, testo, stima: stimaPubblica(stima) ?? null, annuncio: annuncioPubblico(annuncio) ?? null })),
+      };
     },
 
     elenco: async (proprietario) => ({ conversazioni: await archivio.elenco(proprietario) }),

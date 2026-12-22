@@ -12,7 +12,7 @@ import { stagionalita } from "../src/tools/stagionalita.js";
 import { storicoPrezzi } from "../src/tools/storicoPrezzi.js";
 
 const FOTO = "data:image/jpeg;base64,AAAA";
-const CAPO = { categoria: "jeans", brand: "Levi's", stato: "buono", foto: FOTO };
+const CAPO = { azione: "stima", categoria: "jeans", brand: "Levi's", stato: "buone condizioni", foto: [FOTO] };
 const STIMA = { suggested_price: 22, range: { min: 18, max: 27 }, motivation: "Motivo.", selling_tips: ["Uno", "Due"] };
 
 function prepara(risposte, opzioni = {}) {
@@ -27,7 +27,7 @@ function prepara(risposte, opzioni = {}) {
   const app = creaApp({ servizio: creaServizio({ modello: { nome: "finto", genera }, archivio }), origine: "http://localhost:5173", log, ...opzioni });
   return { app, genera, log };
 }
-const ok = { capo_riconosciuto: true, ...STIMA };
+const ok = { capo_riconosciuto: true, dettagli_visti: "Jeans blu, nessun difetto visibile.", ...STIMA };
 
 describe("POST /api/valuta: nuova stima", () => {
   it("restituisce i 4 campi della traccia e manda la foto al modello", async () => {
@@ -38,11 +38,21 @@ describe("POST /api/valuta: nuova stima", () => {
     expect(genera.mock.calls[0][0].input[0].content[1].image_url).toBe(FOTO);
   });
 
+  it("manda al modello tutte le foto, fino a 5", async () => {
+    const { app, genera } = prepara([ok]);
+    const foto = ["jpeg", "png", "webp"].map((t) => `data:image/${t};base64,AAAA`);
+    expect((await request(app).post("/api/valuta").send({ ...CAPO, foto })).status).toBe(200);
+    expect(genera.mock.calls[0][0].input[0].content.slice(1).map((c) => c.image_url)).toEqual(foto);
+  });
+
   it.each([
     ["brand vuoto", { brand: "  " }],
-    ["stato fuori elenco", { stato: "ottimo" }],
+    ["stato fuori elenco", { stato: "buono" }],
+    ["nessuna foto", { foto: [] }],
+    ["sei foto", { foto: Array(6).fill(FOTO) }],
+    ["azione sconosciuta", { azione: "cancella" }],
     ["categoria fuori elenco", { categoria: "barche" }],
-    ["file non immagine", { foto: "data:application/pdf;base64,AAAA" }],
+    ["file non immagine", { foto: ["data:application/pdf;base64,AAAA"] }],
     ["campo in più", { prezzo: 1 }],
   ])("rifiuta: %s", async (_n, cambio) => {
     const { app, genera } = prepara([ok]);
@@ -62,7 +72,7 @@ describe("POST /api/valuta: nuova stima", () => {
     const { app, genera } = prepara([null, { ...ok, selling_tips: [] }]);
     const r = await request(app).post("/api/valuta").send(CAPO);
     expect(r.status).toBe(502);
-    expect(r.body.errore.codice).toBe("stima_non_valida");
+    expect(r.body.errore.codice).toBe("risposta_non_valida");
     expect(genera).toHaveBeenCalledTimes(2);
   });
 
@@ -73,7 +83,7 @@ describe("POST /api/valuta: nuova stima", () => {
 
   it("foto troppo pesante: 413; errore interno: generico e senza dettagli nel log", async () => {
     const { app, log } = prepara([new Error("chiave segreta sk-123")]);
-    expect((await request(app).post("/api/valuta").send({ ...CAPO, foto: "data:image/png;base64," + "A".repeat(2_300_000) })).status).toBe(413);
+    expect((await request(app).post("/api/valuta").send({ ...CAPO, foto: Array(5).fill("data:image/png;base64," + "A".repeat(1_700_000)) })).status).toBe(413);
     const r = await request(app).post("/api/valuta").send(CAPO);
     expect(r.status).toBe(500);
     expect(JSON.stringify(r.body) + log.mock.calls.flat().join()).not.toContain("sk-123");
@@ -93,7 +103,7 @@ describe("conversazione", () => {
     const prima = await request(app).post("/api/valuta").send(CAPO);
     const id = prima.headers["x-client-id"];
     const { conversationId } = prima.body;
-    const seconda = await request(app).post("/api/valuta").set("x-client-id", id).send({ conversationId, messaggio: "E a 25 €?" });
+    const seconda = await request(app).post("/api/valuta").set("x-client-id", id).send({ azione: "domanda", conversationId, messaggio: "E a 25 €?" });
     expect(seconda.body).toEqual({ conversationId, reply: "Puoi provare a 25 €.", ...nuova });
     expect(genera.mock.calls[1][0].input.at(-1).content).toBe("E a 25 €?");
 
@@ -109,7 +119,7 @@ describe("conversazione", () => {
     const { conversationId } = (await request(app).post("/api/valuta").send(CAPO)).body;
     const altro = "11111111-1111-4111-8111-111111111111";
     expect((await request(app).get("/api/valuta").query({ conversationId }).set("x-client-id", altro)).status).toBe(404);
-    expect((await request(app).post("/api/valuta").set("x-client-id", altro).send({ conversationId, messaggio: "ciao" })).status).toBe(404);
+    expect((await request(app).post("/api/valuta").set("x-client-id", altro).send({ azione: "domanda", conversationId, messaggio: "ciao" })).status).toBe(404);
     expect(genera).toHaveBeenCalledTimes(1);
   });
 });
@@ -185,7 +195,7 @@ describe("prezzo da nuovo", () => {
     const app = creaApp({ servizio: creaServizio({ modello, archivio: creaArchivioMemoria(), prezzoDaNuovo: creaPrezzoDaNuovo(ricerca(trovato)) }), origine: "x" });
     const r = await request(app).post("/api/valuta").send(CAPO);
     expect(r.body.prezzo_nuovo).toEqual(trovato);
-    const d = await request(app).post("/api/valuta").set("x-client-id", r.headers["x-client-id"]).send({ conversationId: r.body.conversationId, messaggio: "E a 25?" });
+    const d = await request(app).post("/api/valuta").set("x-client-id", r.headers["x-client-id"]).send({ azione: "domanda", conversationId: r.body.conversationId, messaggio: "E a 25?" });
     expect(d.body.prezzo_nuovo).toEqual(trovato);
     const inviato = JSON.stringify(parse.mock.calls);
     expect(inviato).toMatch(/prezzo_da_nuovo\\+":110/); // dentro l'output del tool, che è JSON in una stringa
@@ -195,5 +205,84 @@ describe("prezzo da nuovo", () => {
   it("se la ricerca fallisce la stima può proseguire", async () => {
     const esegui = creaEsecutoreTool(creaArchivioMemoria(), creaPrezzoDaNuovo({ cerca: async () => { throw new Error("lenta"); } }));
     expect(await esegui("prezzo_da_nuovo", JSON.stringify(capo))).toHaveProperty("errore");
+  });
+});
+
+describe("annuncio per i marketplace", () => {
+  const DOMANDE = { domande: [{ testo: "Che taglia è?", esempio: "M" }, { testo: "Ci sono difetti?", esempio: "Nessuno" }] };
+  const ANNUNCIO = { titolo: "Jeans Levi's blu dritti, taglia M", descrizione: "Jeans Levi's blu dal taglio dritto. ".repeat(6).trim() };
+  const RISPOSTE = [{ domanda: "Che taglia è?", risposta: "M" }, { domanda: "Come mai lo vendi?", risposta: "" }];
+
+  async function conStima(risposte) {
+    const p = prepara([ok, ...risposte]);
+    const r = await request(p.app).post("/api/valuta").send(CAPO);
+    const id = r.headers["x-client-id"];
+    const manda = (corpo) => request(p.app).post("/api/valuta").set("x-client-id", id).send({ conversationId: r.body.conversationId, ...corpo });
+    return { ...p, id, conversationId: r.body.conversationId, manda };
+  }
+
+  it("la stima non espone cosa ha visto il modello, ma lo usa per le domande; la domanda sul motivo c'è sempre", async () => {
+    const { manda, genera } = await conStima([DOMANDE]);
+    const r = await manda({ azione: "domande" });
+    expect(r.body.domande.map((d) => d.testo)).toEqual(["Che taglia è?", "Ci sono difetti?", "Come mai lo vendi?"]);
+    const chiamata = genera.mock.calls[1][0];
+    expect(chiamata.tool).toEqual([]);
+    expect(chiamata.istruzioni).toMatch(/Aiuti chi vende/);
+    expect(chiamata.input[0].content).toContain("nessun difetto visibile");
+  });
+
+  it("scrive l'annuncio, lo salva, lo rigenera con uno stile e lo ritrova alla rilettura", async () => {
+    const breve = { ...ANNUNCIO, titolo: "Jeans Levi's taglia M" };
+    const { app, manda, genera, id, conversationId } = await conStima([ANNUNCIO, breve]);
+    const primo = await manda({ azione: "annuncio", risposte: RISPOSTE });
+    expect(primo.body.annuncio).toMatchObject({ ...ANNUNCIO, risposte: [RISPOSTE[0]] });
+    const secondo = await manda({ azione: "annuncio", risposte: RISPOSTE, stile: "Più breve" });
+    expect(secondo.body.annuncio).toMatchObject({ titolo: breve.titolo, stile: "Più breve" });
+    expect(genera.mock.calls[2][0].input[0].content).toContain("annuncio_precedente");
+    const letta = await request(app).get("/api/valuta").query({ conversationId }).set("x-client-id", id);
+    expect(letta.body.messaggi.filter((m) => m.annuncio)).toHaveLength(2);
+    expect(JSON.stringify(letta.body)).not.toMatch(/dettagli_visti|token/);
+  });
+
+  it("rifiuta un annuncio con contatti o troppo corto e ritenta una volta", async () => {
+    const { manda, genera } = await conStima([{ ...ANNUNCIO, descrizione: ANNUNCIO.descrizione + " Scrivimi al 333 123 4567" }, { ...ANNUNCIO, descrizione: "corta" }]);
+    const r = await manda({ azione: "annuncio", risposte: [] });
+    expect(r.status).toBe(502);
+    expect(genera.mock.calls[2][0].input.at(-1).content).toMatch(/contatti|caratteri/);
+  });
+
+  it("non rigenera senza un annuncio di partenza, e nega l'annuncio a chi non è il proprietario", async () => {
+    const { app, manda, conversationId, genera } = await conStima([]);
+    expect((await manda({ azione: "annuncio", risposte: [], stile: "Più professionale" })).status).toBe(400);
+    const altro = "11111111-1111-4111-8111-111111111111";
+    expect((await request(app).post("/api/valuta").set("x-client-id", altro).send({ azione: "domande", conversationId })).status).toBe(404);
+    expect(genera).toHaveBeenCalledTimes(1);
+  });
+
+  it("valida risposte e stile", async () => {
+    const { manda } = await conStima([]);
+    expect((await manda({ azione: "annuncio", risposte: [{ domanda: "x", risposta: "a".repeat(501) }] })).status).toBe(400);
+    expect((await manda({ azione: "annuncio", risposte: Array(7).fill(RISPOSTE[0]) })).status).toBe(400);
+    expect((await manda({ azione: "annuncio", risposte: [], stile: "s".repeat(201) })).status).toBe(400);
+  });
+});
+
+describe("voce", () => {
+  const AUDIO = "data:audio/webm;codecs=opus;base64,AAAA";
+  const conVoce = (trascrivi) =>
+    creaApp({ servizio: creaServizio({ modello: { nome: "m", genera: vi.fn() }, archivio: creaArchivioMemoria(), trascrittore: { trascrivi } }), origine: "x" });
+
+  it("trascrive senza salvare nulla", async () => {
+    const trascrivi = vi.fn(async () => "Taglia M, mai messi");
+    const r = await request(conVoce(trascrivi)).post("/api/valuta").send({ azione: "trascrivi", audio: AUDIO });
+    expect(r.body).toEqual({ testo: "Taglia M, mai messi" });
+    expect(trascrivi).toHaveBeenCalledWith(AUDIO);
+  });
+
+  it("rifiuta formati non audio e registrazioni troppo lunghe; avvisa se non sente nulla", async () => {
+    const app = conVoce(async () => "");
+    expect((await request(app).post("/api/valuta").send({ azione: "trascrivi", audio: "data:text/html;base64,AAAA" })).status).toBe(400);
+    expect((await request(app).post("/api/valuta").send({ azione: "trascrivi", audio: "data:audio/webm;base64," + "A".repeat(1_500_000) })).status).toBe(400);
+    expect((await request(app).post("/api/valuta").send({ azione: "trascrivi", audio: AUDIO })).status).toBe(422);
   });
 });

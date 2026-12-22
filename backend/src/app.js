@@ -9,7 +9,7 @@ export function creaApp({ servizio, origine, limite = LIMITI.richiesteOgni15Min,
   app.set("trust proxy", 1); // Render sta davanti al server: serve per leggere l'IP vero
   app.disable("x-powered-by");
   app.use(cors({ origin: origine, exposedHeaders: ["x-client-id"] }));
-  app.use(express.json({ limit: "2.1mb" }));
+  app.use(express.json({ limit: LIMITI.corpoRichiesta }));
 
   const limitatore = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -25,7 +25,7 @@ export function creaApp({ servizio, origine, limite = LIMITI.richiesteOgni15Min,
   app.use((err, _req, res, _next) => {
     let [stato, codice, messaggio] = [500, "errore_interno", "Qualcosa non ha funzionato. Riprova tra poco."];
     if (err.codice) [stato, codice, messaggio] = [err.stato, err.codice, err.message];
-    else if (err.type === "entity.too.large") [stato, codice, messaggio] = [413, "foto_troppo_grande", "La foto è troppo pesante."];
+    else if (err.type === "entity.too.large") [stato, codice, messaggio] = [413, "richiesta_troppo_grande", "Foto o registrazione troppo pesanti."];
     else if (err.type === "entity.parse.failed") [stato, codice, messaggio] = [400, "dati_non_validi", "Richiesta non valida."];
     else if (err.status === 429) [stato, codice, messaggio] = [503, "ai_occupata", "Il servizio è molto richiesto. Riprova tra un minuto."];
     else if (/Timeout|Connection/.test(err.constructor?.name)) [stato, codice, messaggio] = [504, "ai_lenta", "La stima sta impiegando troppo. Riprova."];

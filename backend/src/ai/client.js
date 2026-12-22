@@ -24,8 +24,7 @@ export function creaModello({ apiKey, modello, openai = new OpenAI({ apiKey, tim
           instructions: istruzioni,
           input: conversazione,
           text: { format: zodTextFormat(schema, nomeSchema) },
-          tools: tool,
-          tool_choice: giro === LIMITI.giriTool ? "none" : "auto", // all'ultimo giro deve rispondere
+          ...(tool.length && { tools: tool, tool_choice: giro === LIMITI.giriTool ? "none" : "auto" }), // all'ultimo giro deve rispondere
           reasoning: { effort: "low" },
           max_output_tokens: 3000,
           store: false, // OpenAI non conserva la risposta per riusarla

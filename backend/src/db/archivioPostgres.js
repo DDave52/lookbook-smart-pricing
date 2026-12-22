@@ -1,5 +1,5 @@
 // Archivio su Postgres (Neon). Solo query con parametri: nessun dato finisce dentro il testo SQL.
-const CAMPI = "m.v->>'ruolo', m.v->>'testo', nullif(m.v->'stima', 'null'::jsonb), nullif(m.v->'meta', 'null'::jsonb)";
+const CAMPI = "m.v->>'ruolo', m.v->>'testo', nullif(m.v->'stima', 'null'::jsonb), nullif(m.v->'annuncio', 'null'::jsonb), nullif(m.v->'meta', 'null'::jsonb)";
 const righe = (n) => `jsonb_array_elements($${n}::jsonb) with ordinality as m(v, n)`;
 
 export function creaArchivioPostgres(db) {
@@ -13,7 +13,7 @@ export function creaArchivioPostgres(db) {
     async creaConversazione({ proprietario, capo, messaggi }) {
       const { rows } = await db.query(
         `with c as (insert into conversazioni (proprietario, capo) values ($1, $2::jsonb) returning id),
-              i as (insert into messaggi (conversazione_id, ruolo, testo, stima, meta)
+              i as (insert into messaggi (conversazione_id, ruolo, testo, stima, annuncio, meta)
                     select c.id, ${CAMPI} from c, ${righe(3)} order by m.n)
          select id from c`,
         [proprietario, JSON.stringify(capo), JSON.stringify(messaggi)],
@@ -23,12 +23,12 @@ export function creaArchivioPostgres(db) {
     async leggiConversazione(id, proprietario) {
       const c = await db.query("select id, capo, creata_il from conversazioni where id = $1 and proprietario = $2", [id, proprietario]);
       if (!c.rows.length) return null;
-      const m = await db.query("select ruolo, testo, stima, meta from messaggi where conversazione_id = $1 order by id", [id]);
+      const m = await db.query("select ruolo, testo, stima, annuncio, meta from messaggi where conversazione_id = $1 order by id", [id]);
       return { ...c.rows[0], messaggi: m.rows };
     },
     async aggiungiMessaggi(id, messaggi) {
       await db.query(
-        `insert into messaggi (conversazione_id, ruolo, testo, stima, meta)
+        `insert into messaggi (conversazione_id, ruolo, testo, stima, annuncio, meta)
          select $1::uuid, ${CAMPI} from ${righe(2)} order by m.n`,
         [id, JSON.stringify(messaggi)],
       );

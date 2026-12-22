@@ -23,10 +23,13 @@ describe("archivio Postgres", () => {
     await archivio.aggiungiMessaggi(id, [
       { ruolo: "utente", testo: "E a 25 €?", stima: null, meta: null },
       { ruolo: "assistente", testo: "Sì", stima, meta: null },
+      { ruolo: "assistente", testo: null, stima: null, annuncio: { titolo: "T", descrizione: "D" }, meta: null },
     ]);
     const c = await archivio.leggiConversazione(id, "p1");
     expect(c.capo).toEqual(capo);
-    expect(c.messaggi.map((m) => m.testo)).toEqual([null, "E a 25 €?", "Sì"]);
+    expect(c.messaggi.map((m) => m.testo)).toEqual([null, "E a 25 €?", "Sì", null]);
+    expect(c.messaggi[3].annuncio).toEqual({ titolo: "T", descrizione: "D" });
+    expect(c.messaggi[0].annuncio).toBeNull();
     expect(c.messaggi[0].stima).toEqual(stima);
     expect(c.messaggi[1].stima).toBeNull();
     expect(await archivio.leggiConversazione(id, "p2")).toBeNull();

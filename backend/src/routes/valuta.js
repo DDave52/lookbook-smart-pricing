@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { Router } from "express";
-import { Domanda, IdConversazione, NuovaStima } from "../ai/schema.js";
+import { IdConversazione, Richiesta } from "../ai/schema.js";
 import { ErroreApp } from "../errori.js";
 
 const UUID = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -12,19 +12,15 @@ function valida(schema, dati) {
   return r.data;
 }
 
-// Un solo indirizzo: POST chiede una stima o continua la conversazione, GET la rilegge.
+// Un solo indirizzo. POST esegue un'azione (stima, domanda, domande, annuncio, trascrivi), GET rilegge.
 export function rottaValuta(servizio, limitatore) {
   const rotta = Router();
 
   rotta.post("/api/valuta", limitatore, async (req, res) => {
-    const corpo = req.body ?? {};
     const inviato = req.get("x-client-id");
     // L'id anonimo nasce nel server. Nell'archivio finisce solo la sua impronta.
     const clientId = UUID.test(inviato ?? "") ? inviato : randomUUID();
-    const risposta =
-      "conversationId" in corpo
-        ? await servizio.domanda(valida(Domanda, corpo), impronta(clientId))
-        : await servizio.nuovaStima(valida(NuovaStima, corpo), impronta(clientId));
+    const risposta = await servizio.esegui(valida(Richiesta, req.body ?? {}), impronta(clientId));
     res.set("x-client-id", clientId).json(risposta);
   });
 
