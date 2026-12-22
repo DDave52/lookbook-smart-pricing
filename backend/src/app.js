@@ -4,7 +4,7 @@ import { rateLimit } from "express-rate-limit";
 import { LIMITI } from "./config.js";
 import { rottaValuta } from "./routes/valuta.js";
 
-export function creaApp({ servizio, origine, limite = LIMITI.richiesteOgni15Min, log = console.error }) {
+export function creaApp({ servizio, origine, limite = LIMITI.richiesteOgni15Min, limiteGiorno = LIMITI.richiesteAlGiorno, log = console.error }) {
   const app = express();
   app.set("trust proxy", 1); // Render sta davanti al server: serve per leggere l'IP vero
   app.disable("x-powered-by");
@@ -17,8 +17,16 @@ export function creaApp({ servizio, origine, limite = LIMITI.richiesteOgni15Min,
     legacyHeaders: false,
     message: { errore: { codice: "troppe_richieste", messaggio: "Hai fatto molte richieste. Riprova tra qualche minuto." } },
   });
+  const tetto = rateLimit({
+    windowMs: 24 * 60 * 60 * 1000,
+    limit: limiteGiorno,
+    keyGenerator: () => "tutti",
+    standardHeaders: false,
+    legacyHeaders: false,
+    message: { errore: { codice: "tetto_giornaliero", messaggio: "Per oggi la demo ha raggiunto il limite di richieste. Riprova domani." } },
+  });
   // Prima il limite, poi la lettura del corpo: chi esagera non fa caricare 10 MB al server.
-  app.use(rottaValuta(servizio, { scrittura: [limita(limite), express.json({ limit: LIMITI.corpoRichiesta })], lettura: limita(LIMITI.lettureOgni15Min) }));
+  app.use(rottaValuta(servizio, { scrittura: [limita(limite), tetto, express.json({ limit: LIMITI.corpoRichiesta })], lettura: limita(LIMITI.lettureOgni15Min) }));
 
   app.use((_req, res) => res.status(404).json({ errore: { codice: "non_trovato", messaggio: "Indirizzo non trovato." } }));
 

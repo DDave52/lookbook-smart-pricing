@@ -1,0 +1,26 @@
+# Back end su Render, piano gratuito. Le chiavi (sync: false) si inseriscono solo nel pannello di Render.
+services:
+  - type: web
+    name: lookbook-prezzi-ai-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.22.3
+      - key: OPENAI_MODEL
+        value: gpt-6-luna
+      - key: OPENAI_MODEL_ETICHETTE
+        value: gpt-6.2-sol
+      - key: FRONTEND_ORIGIN
+        value: https://lookbook-prezzi-ai.netlify.app
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false

@@ -201,6 +201,13 @@ describe("POST /api/valuta: nuova stima", () => {
     expect((await request(app).post("/api/valuta").send(CAPO)).body.avvisi).toEqual(["Si vedono due capi diversi."]);
   });
 
+  it("si ferma al tetto giornaliero, anche se le richieste arrivano da indirizzi diversi", async () => {
+    const { app } = prepara([ok, ok], { limiteGiorno: 1 });
+    expect((await request(app).post("/api/valuta").set("x-forwarded-for", "1.1.1.1").send(CAPO)).status).toBe(200);
+    const r = await request(app).post("/api/valuta").set("x-forwarded-for", "2.2.2.2").send(CAPO);
+    expect([r.status, r.body.errore.codice]).toEqual([429, "tetto_giornaliero"]);
+  });
+
   it("limita le richieste", async () => {
     const { app } = prepara([ok, ok], { limite: 1 });
     await request(app).post("/api/valuta").send(CAPO);
