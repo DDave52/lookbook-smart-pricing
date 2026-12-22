@@ -5,12 +5,12 @@
 .dentro { padding: 1.4rem; }
 .dentro header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem; }
 .dentro h2 { font-size: 1.6rem; }
-.chiudi { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--cotone); }
+.chiudi { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--velo); }
 .dentro ul { display: grid; padding: 0; list-style: none; }
 .dentro li + li { border-top: 1px solid var(--bordo); }
 .dentro a { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 0.9rem; align-items: center; padding: 0.85rem 0.6rem; border-radius: 0.9rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
 .dentro a img { grid-row: 1 / 4; width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: 0.9rem; }
-.dentro a:hover { background: var(--cotone); }
+.dentro a:hover { background: var(--velo); }
 .dentro strong { font-weight: 660; }
 .dentro time { font-size: 0.93rem; color: var(--tenue); }
 @keyframes sali { from { opacity: 0; transform: translateY(3rem) scale(0.96); } }

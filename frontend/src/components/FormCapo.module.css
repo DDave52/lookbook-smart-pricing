@@ -21,21 +21,21 @@
 
 .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; max-width: 74rem; margin: 0 auto; padding: 6rem clamp(0.75rem, 3vw, 2rem) 3rem; }
 .lato { position: sticky; top: 6rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; min-width: 0; }
-.palco { position: relative; overflow: hidden; height: min(68dvh, 40rem); border-radius: 2rem; background: var(--cotone); box-shadow: 0 1.6rem 3.5rem rgb(12 24 70 / 0.22); }
-.palco.sopra { outline: 4px solid var(--raso); outline-offset: 4px; }
+.palco { position: relative; overflow: hidden; height: min(68dvh, 40rem); border-radius: 2rem; background: var(--velo); box-shadow: 0 1.6rem 3.5rem rgb(12 24 70 / 0.22); }
+.palco.sopra { outline: 4px solid var(--comando); outline-offset: 4px; }
 .grande { width: 100%; height: 100%; object-fit: cover; view-transition-name: capo; }
 .sto { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; padding: 0.9rem 1.3rem; border-radius: 1.5rem; }
 .miniature { display: flex; flex-wrap: wrap; gap: 0.7rem 0.55rem; padding: 0; list-style: none; }
 .miniature li { position: relative; }
 .mini, .altra { display: grid; place-items: center; width: 3.7rem; height: 3.7rem; padding: 0; border: 0; border-radius: 1.1rem; overflow: hidden; background: rgb(255 255 255 / 0.8); cursor: pointer; }
 .mini img { width: 100%; height: 100%; object-fit: cover; }
-.mini[aria-pressed="true"] { outline: 3px solid var(--raso); outline-offset: 2px; }
-.altra { position: relative; border: 1.5px dashed #5f6b8a; color: var(--raso); }
-.altra:has(:focus-visible) { outline: 3px solid var(--raso); outline-offset: 2px; }
+.mini[aria-pressed="true"] { outline: 3px solid var(--comando); outline-offset: 2px; }
+.altra { position: relative; border: 1.5px dashed #5f6b8a; color: var(--comando); }
+.altra:has(:focus-visible) { outline: 3px solid var(--comando); outline-offset: 2px; }
 .togli { position: absolute; top: -0.55rem; right: -0.55rem; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; padding: 0; border: 0; border-radius: 50%; background: var(--inchiostro); color: #fff; }
 .togli::before { content: ""; position: absolute; inset: -0.5rem; }
 .togli :global(.icona) { width: 0.95rem; height: 0.95rem; stroke-width: 2.4; }
-.consiglio { font-size: 0.97rem; }
+.consiglio { justify-self: start; padding: 0.5rem 1rem; border-radius: 1.2rem; background: rgb(255 255 255 / 0.66); font-size: 0.97rem; }
 
 .campi { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
 .campi h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); }
@@ -46,13 +46,13 @@
 .categorie label, .scala label { position: relative; }
 .categorie input, .scala input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .categorie span { display: grid; place-items: center; min-height: 44px; padding: 0.4rem 1rem; border: 1px solid var(--bordo); border-radius: 99px; background: #fff; font-weight: 540; transition: background-color 0.2s, color 0.2s, transform 0.35s var(--curva); }
-.categorie input:checked + span { background: var(--raso); border-color: transparent; color: #fff; }
+.categorie input:checked + span { background: var(--comando); border-color: transparent; color: #fff; }
 .categorie input:active + span { transform: scale(0.95); }
-.categorie input:focus-visible + span, .scala input:focus-visible + span { outline: 3px solid var(--raso); outline-offset: 2px; }
-@media (hover: hover) { .categorie input:hover:not(:checked):not(:disabled) + span { background: var(--cotone); } }
-.scala { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0.3rem; border-radius: 99px; background: linear-gradient(90deg, #cfd6e4, #c3d3f3 55%, #a9bff5); }
+.categorie input:focus-visible + span, .scala input:focus-visible + span { outline: 3px solid var(--comando); outline-offset: 2px; }
+@media (hover: hover) { .categorie input:hover:not(:checked):not(:disabled) + span { background: var(--velo); } }
+.scala { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0.3rem; border-radius: 99px; background: rgb(20 23 31 / 0.1); }
 .scala span { position: relative; display: grid; place-items: center; min-height: 48px; border-radius: 99px; font-size: clamp(0.8rem, 2.4vw, 0.95rem); font-weight: 600; }
-.scala .cursore { position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0.3rem; width: calc((100% - 0.6rem) / 5); min-height: 0; background: linear-gradient(#fff, rgb(255 255 255 / 0.82)); box-shadow: 0 0.3rem 0.9rem rgb(14 28 80 / 0.25), inset 0 1.5px 0 #fff, inset 0 -2px 4px rgb(26 60 192 / 0.14); transform: translateX(calc(var(--posto) * 100%)); transition: transform 0.55s var(--curva); }
+.scala .cursore { position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0.3rem; width: calc((100% - 0.6rem) / 5); min-height: 0; background: linear-gradient(#fff, rgb(255 255 255 / 0.82)); box-shadow: 0 0.3rem 0.9rem rgb(14 28 80 / 0.25), inset 0 1.5px 0 #fff, inset 0 -2px 4px rgb(20 23 31 / 0.14); transform: translateX(calc(var(--posto) * 100%)); transition: transform 0.55s var(--curva); }
 .spiega { min-height: 3em; color: var(--tenue); }
 .spiega strong { color: var(--inchiostro); font-weight: 640; }
 .invio { display: grid; gap: 0.9rem; }

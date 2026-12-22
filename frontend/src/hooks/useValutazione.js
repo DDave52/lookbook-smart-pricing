@@ -38,8 +38,8 @@ export function useValutazione() {
     (id) =>
       esegui("apro", async () => {
         const c = await rileggi(id);
-        const foto = fotoDi(id);
-        setConversazione({ id, capo: c.capo, foto: foto ? [foto] : [], messaggi: c.messaggi });
+        const foto = await fotoDi(id);
+        setConversazione({ id, capo: c.capo, foto, messaggi: c.messaggi });
         setDomande(null);
         vaiA(id);
       }),
@@ -67,7 +67,7 @@ export function useValutazione() {
       const { foto, categoria_confermata: _c, ...capo } = dati;
       transizione(() => setConversazione({ id, capo, foto, messaggi: [{ ruolo: "assistente", testo: null, stima }] }));
       vaiA(id);
-      tieniFoto(id, foto[0]).catch(() => {}); // senza copia si vede solo lo sfondo
+      tieniFoto(id, foto).catch(() => {}); // senza copia, riaprendo si vede solo lo sfondo
       aggiornaCronologia();
     });
 

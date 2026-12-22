@@ -3,7 +3,6 @@ import { euro } from "../lib/opzioni.js";
 import Errore from "./Errore.jsx";
 import Icona from "./Icona.jsx";
 import Microfono from "./Microfono.jsx";
-import Vetro from "./Vetro.jsx";
 import s from "./Chat.module.css";
 
 const SUGGERIMENTI = ["E se volessi venderlo in una settimana?", "Che foto mi conviene fare?", "Quanto posso scendere se trattano?", "Quando mi conviene pubblicarlo?", "Come lo spedisco senza rovinarlo?"];
@@ -47,14 +46,11 @@ export default function Chat({ prezzo, messaggi, attesa, errore, onChiedi }) {
   const pronte = SUGGERIMENTI.filter((d) => !fatte.has(d) && d !== inviato);
 
   return (
-    <section id="chat" className={s.chat} aria-labelledby="titolo-chat">
-      <header className={s.testa}>
-        <Icona nome="chat" />
-        <div>
-          <h2 id="titolo-chat">Chatta con LookBook</h2>
-          <p>Conosce già il tuo capo</p>
-        </div>
-      </header>
+    <section id="chat" className={`foglio ${s.chat}`} aria-labelledby="titolo-chat">
+      <div className={s.testa}>
+        <h2 id="titolo-chat">Parliamone</h2>
+        <p>Ho davanti il tuo capo e questa stima. Chiedimi del prezzo, delle foto o di come trattare.</p>
+      </div>
       <div className={s.messaggi} role="log" ref={registro} tabIndex={0} aria-label="Conversazione">
         <p className={s.assistente}>Ho stimato {euro(prezzo)}. Non ti torna qualcosa, o vuoi un consiglio per venderlo? Scrivimi qui.</p>
         {visibili.map((m, i) => (
@@ -66,18 +62,18 @@ export default function Chat({ prezzo, messaggi, attesa, errore, onChiedi }) {
         {inviato && <p className={s.utente}>{inviato}</p>}
         {attesa === "risposta" && <p className={`${s.assistente} ${s.pensa}`}>Ci sto pensando…</p>}
       </div>
-      <div className={s.fondo}>
-        {errore && <Errore errore={errore} disabilitato={!!attesa} />}
-        {pronte.length > 0 && (
+              {pronte.length > 0 && (
           <div className={s.suggerimenti} role="group" aria-label="Domande pronte">
             {pronte.map((d) => <button key={d} type="button" disabled={!!attesa} onClick={() => manda(d)}>{d}</button>)}
           </div>
         )}
-        <Vetro come="form" forza={44} sfoca={5} className={`chiaro ${s.barra}`} onSubmit={(e) => { e.preventDefault(); manda(testo); }}>
+      <div className={s.scrivi}>
+        {errore && <Errore errore={errore} disabilitato={!!attesa} />}
+        <form className={s.barra} onSubmit={(e) => { e.preventDefault(); manda(testo); }}>
           <input name="domanda" aria-label="Il tuo messaggio" value={testo} onChange={(e) => setTesto(e.target.value)} maxLength={500} placeholder="Scrivi un messaggio…" autoComplete="off" required />
           <Microfono etichetta="il tuo messaggio" disabilitato={!!attesa} onTesto={(t) => setTesto((v) => (v ? `${v} ${t}` : t).slice(0, 500))} />
           <button className={`primario ${s.manda}`} disabled={!!attesa} aria-label="Invia"><Icona nome="invia" /></button>
-        </Vetro>
+        </form>
       </div>
     </section>
   );

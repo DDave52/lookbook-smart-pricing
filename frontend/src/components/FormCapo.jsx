@@ -202,7 +202,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
           )}
           {!errore?.categoriaVista && <button className={`primario ${s.valuta}`} disabled={inAttesa}>{valuto ? "Guardo le foto…" : "Scopri il prezzo"}</button>}
         </div>
-        <p className={s.privacy}>Le foto vengono inviate a OpenAI per la stima. Sui nostri server non le salviamo: conserviamo dati del capo, stima, una breve descrizione di cosa mostrano e i messaggi. Una copia piccola della prima resta solo in questo browser.</p>
+        <p className={s.privacy}>Le foto vengono inviate a OpenAI per la stima. Sui nostri server non le salviamo: conserviamo dati del capo, stima, una breve descrizione di cosa mostrano e i messaggi. Una copia resta solo in questo browser.</p>
       </div>
     </form>
   );

@@ -11,7 +11,7 @@
 .riga textarea, .riga input { flex: 1; min-width: 0; resize: none; field-sizing: content; }
 .comandi { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .testo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
-.scheda { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 1.3rem; border-radius: 1.4rem; background: #fff; border: 1px solid var(--bordo); }
+.scheda { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 1.3rem; border-radius: 1.4rem; background: rgb(255 255 255 / 0.72); }
 .testa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
 .testa h3 { font-size: 1rem; font-weight: 560; letter-spacing: 0; color: var(--tenue); }
 .titolo { font-size: 1.35rem; font-weight: 660; line-height: 1.25; letter-spacing: -0.015em; overflow-wrap: anywhere; }
@@ -22,10 +22,10 @@
 .altro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 .altro .riga { flex-wrap: wrap; }
 .altro .riga input { flex-basis: 12rem; }
-.link { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--raso); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.link { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--comando); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .nota { font-size: 0.92rem; color: var(--tenue); }
 @media (max-width: 760px) { .testo { grid-template-columns: minmax(0, 1fr); } .scheda { padding: 1.1rem; } }
-.sistema { display: grid; justify-items: start; gap: 0.6rem; padding: 1.2rem 1.35rem; border-radius: 1.4rem; background: #ffe9b8; color: #4a3000; }
+.sistema { display: grid; justify-items: start; gap: 0.6rem; padding: 1.2rem 1.35rem; border-radius: 1.4rem; background: rgb(255 226 160 / 0.8); color: #432b00; }
 .sistema h3 { font-size: 1.3rem; }
 .sistema ul { padding-left: 1.1rem; font-weight: 600; }
 .sistema :global(.secondario) { margin-top: 0.3rem; color: var(--inchiostro); }
