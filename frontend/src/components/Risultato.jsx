@@ -8,7 +8,7 @@ export default function Risultato({ capo, foto, stima }) {
     <section className={s.risultato}>
       <div className={s.cartellino}>
         <span className={s.foro} aria-hidden="true" />
-        {foto && <img src={foto} alt={`${capo.categoria} ${capo.brand}`} width="256" height="160" />}
+        {foto?.[0] && <img src={foto[0]} alt={`${capo.categoria} ${capo.brand}`} width="256" height="160" />}
         <p className={s.capo}><strong translate="no">{capo.brand}</strong>{capo.categoria}, {capo.stato}</p>
         <p className={s.etichetta}>Prezzo consigliato</p>
         <p className={s.prezzo}>{euro(prezzo)}</p>

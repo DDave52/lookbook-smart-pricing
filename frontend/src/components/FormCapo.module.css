@@ -7,6 +7,7 @@
 .invito { display: grid; align-content: center; justify-items: center; min-height: 9rem; color: var(--denim); border: 2px dashed var(--denim-medio); border-radius: 8px; transition: background-color 0.15s; }
 .invito:hover { background: #cbd7ed; }
 .invito strong { font: 700 1.45rem var(--titoli); }
+.invito span { max-width: 26ch; text-align: center; font-size: 0.95rem; }
 .foto input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .foto label:focus-within { outline: 3px solid var(--filo); outline-offset: 2px; }
 .azioni { position: relative; margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -22,12 +23,13 @@
 .campi { display: grid; gap: 1.2rem; align-content: center; padding: clamp(1.2rem, 3vw, 2.2rem); }
 .campo { display: grid; gap: 0.35rem; font-weight: 650; }
 .campo input, .campo select { width: 100%; min-height: 48px; padding: 0.6rem 0.8rem; font-weight: 400; color: var(--testo); background-color: var(--carta); border: 1px solid var(--denim-medio); border-radius: 6px; }
-.stati { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.stati { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 0.5rem; }
 .stati legend { font-weight: 650; padding: 0; margin-bottom: 0.35rem; }
 .stati label { position: relative; }
 .stati input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .stati span { display: grid; height: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--denim-medio); border-radius: 6px; font-size: 0.85rem; line-height: 1.35; color: var(--tenue); }
-.stati strong { font-size: 1rem; color: var(--testo); text-transform: capitalize; }
+.stati strong { font-size: 0.98rem; color: var(--testo); }
+.stati strong::first-letter { text-transform: uppercase; }
 .stati input:hover:not(:disabled) + span { background: var(--denim-chiaro); }
 .stati input:checked + span, .stati input:checked:hover + span { background: var(--denim); border-color: var(--denim); color: #d9e1f2; }
 .stati input:checked + span strong { color: #fff; }
@@ -36,3 +38,10 @@
 .privacy { font-size: 0.88rem; color: var(--tenue); }
 @media (max-width: 720px) { .form { grid-template-columns: minmax(0, 1fr); } .foto { min-height: 22rem; } .invito { min-height: 6.5rem; } }
 @media (hover: none) { .soloMouse { display: none; } }
+.miniature { position: relative; list-style: none; padding: 0; margin: 0 0 auto; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.miniature li { position: relative; }
+.miniature img { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 2px solid var(--carta); box-shadow: 0 1px 4px rgb(24 33 59 / 0.25); }
+.miniature li:first-child img { border-color: var(--filo); }
+.miniature button { position: absolute; top: -10px; right: -10px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--denim); color: #fff; }
+.miniature button::before { content: ""; position: absolute; inset: -6px; } /* area da toccare di 44 px */
+.miniature svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }

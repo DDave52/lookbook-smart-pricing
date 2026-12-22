@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { euro } from "../lib/opzioni.js";
 import Errore from "./Errore.jsx";
+import Microfono from "./Microfono.jsx";
 import s from "./Chat.module.css";
 
 const SUGGERIMENTI = ["E se volessi venderlo in una settimana?", "Che foto mi conviene fare?", "Quanto posso scendere se trattano?"];
@@ -60,6 +61,7 @@ export default function Chat({ messaggi, attesa, errore, onChiedi }) {
       )}
       <form onSubmit={(e) => { e.preventDefault(); manda(testo); }}>
         <input name="domanda" aria-label="La tua domanda" value={testo} onChange={(e) => setTesto(e.target.value)} maxLength={500} placeholder="Es. E se lo metto a 25 €…" autoComplete="off" required />
+        <Microfono etichetta="la tua domanda" disabilitato={!!attesa} onTesto={(t) => setTesto((v) => (v ? `${v} ${t}` : t).slice(0, 500))} />
         <button className="primario" disabled={!!attesa}>Chiedi</button>
       </form>
     </section>

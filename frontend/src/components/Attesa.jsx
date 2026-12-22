@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import s from "./Attesa.module.css";
 
-const TESTI = { stima: "Guardo la foto e cerco il prezzo da nuovo. Di solito bastano 15 secondi.", apro: "Riapro la conversazione…" };
+const TESTI = { stima: "Guardo la foto e cerco il prezzo da nuovo. Di solito bastano 15 secondi.", apro: "Riapro la conversazione…", domande: "Preparo qualche domanda sul tuo capo…", annuncio: "Scrivo l’annuncio…" };
 
 export default function Attesa({ tipo }) {
   const [lunga, setLunga] = useState(false);

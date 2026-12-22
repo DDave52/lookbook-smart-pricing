@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./App.module.css";
 import Attesa from "./components/Attesa.jsx";
+import Annuncio from "./components/Annuncio.jsx";
 import Chat from "./components/Chat.jsx";
 import Errore from "./components/Errore.jsx";
 import FormCapo from "./components/FormCapo.jsx";
@@ -10,7 +11,7 @@ import { useValutazione } from "./hooks/useValutazione.js";
 const VISIBILI = 4;
 
 export default function App() {
-  const { conversazione, cronologia, attesa, errore, valuta, chiedi, apri, ricomincia } = useValutazione();
+  const { conversazione, cronologia, attesa, errore, valuta, chiedi, domande, chiediDomande, chiudiDomande, scriviAnnuncio, apri, ricomincia } = useValutazione();
   const [tutte, setTutte] = useState(false);
   const titolo = useRef(null);
   const prima = useRef(undefined);
@@ -49,13 +50,23 @@ export default function App() {
           <>
             <h1 ref={titolo} tabIndex={-1} className={s.titoloStima}>La tua stima</h1>
             <Risultato capo={conversazione.capo} foto={conversazione.foto} stima={stima} />
+            <Annuncio
+              key={`annuncio-${id}`}
+              ultimo={conversazione.messaggi.findLast((m) => m.annuncio)?.annuncio}
+              attesa={attesa}
+              errore={erroreDi("domande") ?? erroreDi("annuncio")}
+              domande={domande}
+              onDomande={chiediDomande}
+              onChiudi={chiudiDomande}
+              onScrivi={scriviAnnuncio}
+            />
             <Chat key={id} messaggi={conversazione.messaggi} attesa={attesa} errore={erroreDi("risposta")} onChiedi={chiedi} />
           </>
         ) : (
           <>
             <div className={s.intro}>
               <h1 ref={titolo} tabIndex={-1}>Quanto vale il tuo capo?</h1>
-              <p>Carica una foto, scegli brand e stato. Ricevi un prezzo realistico e il perché.</p>
+              <p>Carica fino a 5 foto, scegli brand e condizioni. Ricevi un prezzo realistico, il perché e un annuncio pronto da pubblicare.</p>
             </div>
             <FormCapo onValuta={valuta} attesa={attesa} errore={erroreDi("stima")} />
           </>

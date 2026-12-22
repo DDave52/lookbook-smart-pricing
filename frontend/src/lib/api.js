@@ -22,6 +22,7 @@ async function chiama(url, opzioni = {}) {
   return corpo;
 }
 
+export const trascrivi = (audio) => chiama(URL_API, { method: "POST", body: JSON.stringify({ azione: "trascrivi", audio }) });
 export const invia = (dati) => chiama(URL_API, { method: "POST", body: JSON.stringify(dati) });
 export const rileggi = (id) => chiama(`${URL_API}?conversationId=${encodeURIComponent(id)}`);
 export const elenco = () => chiama(URL_API);

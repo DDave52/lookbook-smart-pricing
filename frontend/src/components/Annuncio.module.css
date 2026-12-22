@@ -1,0 +1,22 @@
+.annuncio { display: grid; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--bordo); }
+.intro { max-width: 60ch; color: var(--tenue); }
+.intro:focus { outline: none; }
+.annuncio > .primario { justify-self: start; }
+.domande, .testo { display: grid; gap: 1.1rem; max-width: 46rem; }
+.domanda { display: grid; gap: 0.35rem; }
+.domanda label, .altro label { font-weight: 650; }
+.riga { display: flex; align-items: flex-start; gap: 0.6rem; }
+.riga textarea, .riga input { flex: 1; min-width: 0; min-height: 48px; padding: 0.65rem 0.8rem; border: 1px solid var(--denim-medio); border-radius: 6px; background: var(--carta); resize: vertical; }
+.comandi { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.campo { background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 1rem 1.1rem; }
+.testa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; }
+.testa h3 { font-size: 0.95rem; font-family: inherit; font-weight: 650; color: var(--tenue); text-transform: uppercase; letter-spacing: 0.06em; }
+.titolo { font: 650 1.2rem var(--titoli); color: var(--denim); overflow-wrap: anywhere; }
+.descrizione { white-space: pre-line; overflow-wrap: anywhere; }
+.rigenera { display: grid; gap: 0.8rem; }
+.rigenera h3 { font-size: 1.2rem; }
+.stili { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.altro { display: grid; gap: 0.35rem; }
+.link { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--denim); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.nota { font-size: 0.88rem; color: var(--tenue); }
+@media (max-width: 520px) { .altro .riga { flex-direction: column; align-items: stretch; } }

@@ -10,6 +10,7 @@ export function useValutazione() {
   const [cronologia, setCronologia] = useState([]);
   const [attesa, setAttesa] = useState(() => (idNellUrl() ? "apro" : null)); // null | stima | risposta | apro
   const [errore, setErrore] = useState(null); // { tipo, messaggio, riprova }
+  const [domande, setDomande] = useState(null); // domande per l'annuncio, solo in pagina
   const occupato = useRef(false);
 
   const esegui = useCallback(async (tipo, azione) => {
@@ -35,7 +36,8 @@ export function useValutazione() {
     (id) =>
       esegui("apro", async () => {
         const c = await rileggi(id);
-        setConversazione({ id, capo: c.capo, foto: null, messaggi: c.messaggi });
+        setConversazione({ id, capo: c.capo, foto: [], messaggi: c.messaggi });
+        setDomande(null);
         vaiA(id);
       }),
     [esegui],
@@ -57,7 +59,7 @@ export function useValutazione() {
 
   const valuta = (dati) =>
     esegui("stima", async () => {
-      const { conversationId: id, ...stima } = await invia(dati);
+      const { conversationId: id, ...stima } = await invia({ azione: "stima", ...dati });
       const { foto, ...capo } = dati;
       setConversazione({ id, capo, foto, messaggi: [{ ruolo: "assistente", testo: null, stima }] });
       vaiA(id);
@@ -66,16 +68,31 @@ export function useValutazione() {
 
   const chiedi = (messaggio) =>
     esegui("risposta", async () => {
-      const { conversationId: id, reply, ...stima } = await invia({ conversationId: conversazione.id, messaggio });
+      const { conversationId: id, reply, ...stima } = await invia({ azione: "domanda", conversationId: conversazione.id, messaggio });
       const nuovi = [{ ruolo: "utente", testo: messaggio, stima: null }, { ruolo: "assistente", testo: reply, stima }];
       setConversazione((c) => (c?.id === id ? { ...c, messaggi: [...c.messaggi, ...nuovi] } : c));
     });
 
+  // Domande per l'annuncio: restano nella pagina, non nella conversazione salvata.
+  const chiediDomande = () =>
+    esegui("domande", async () => {
+      setDomande((await invia({ azione: "domande", conversationId: conversazione.id })).domande);
+    });
+  const chiudiDomande = () => setDomande(null);
+
+  const scriviAnnuncio = (risposte, stile) =>
+    esegui("annuncio", async () => {
+      const { conversationId: id, annuncio } = await invia({ azione: "annuncio", conversationId: conversazione.id, risposte, ...(stile && { stile }) });
+      setConversazione((c) => (c?.id === id ? { ...c, messaggi: [...c.messaggi, { ruolo: "assistente", testo: null, stima: null, annuncio }] } : c));
+      setDomande(null);
+    });
+
   const ricomincia = () => {
+    setDomande(null);
     setConversazione(null);
     setErrore(null);
     vaiA(null);
   };
 
-  return { conversazione, cronologia, attesa, errore, valuta, chiedi, apri, ricomincia };
+  return { conversazione, cronologia, attesa, errore, valuta, chiedi, domande, chiediDomande, chiudiDomande, scriviAnnuncio, apri, ricomincia };
 }
