@@ -20,3 +20,6 @@
 @media (max-width: 720px) { .risultato { grid-template-columns: 1fr; } .cartellino { max-width: 22rem; width: 100%; margin: 0 auto; } }
 .nuovo { padding: 0.55rem 0.8rem; border-left: 3px solid var(--filo); background: color-mix(in srgb, var(--denim) 6%, transparent); }
 .nuovo a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.avvisi { display: grid; gap: 0.5rem; padding: 0.9rem 1.1rem; background: var(--carta); border: 2px solid var(--filo); border-radius: 8px; }
+.avvisi h2 { font-size: 1.15rem; }
+.avvisi + h2 { margin-top: 1.1rem; }

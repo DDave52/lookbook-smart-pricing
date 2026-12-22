@@ -9,8 +9,12 @@ export const ISTRUZIONI_NUOVO = `# Compito
 Trova il prezzo di listino da nuovo in Italia, in euro, del capo descritto. Cerca sul sito ufficiale del brand o di un negozio
 che vende capi nuovi.
 
+Se il brand indica una collaborazione ("Marca x Artista"), controlla anche se esiste davvero.
+
 # Regole
 - certo = true solo se la pagina mostra lo stesso modello e il prezzo è scritto nella pagina. Un modello simile non basta. Altrimenti certo = false e prezzo null.
+- collaborazione: "confermata" solo se una pagina ne parla, "non trovata" se hai cercato e non c'è, "nessuna" se il brand non è una
+  collaborazione. È indipendente da certo.
 - Riporta l'indirizzo esatto della pagina da cui leggi il prezzo.
 - Se il capo è in saldo, riporta il prezzo pieno.
 - Non inventare e non completare a memoria.
@@ -20,6 +24,7 @@ const OutputNuovo = z.object({
   certo: z.boolean(),
   prezzo: z.number().nullable().describe("Prezzo pieno da nuovo in euro"),
   url: z.string(),
+  collaborazione: z.enum(["confermata", "non trovata", "nessuna"]),
 });
 
 export const indirizzoPulito = (u) => {
@@ -64,6 +69,7 @@ export function creaRicercaNuovo({ apiKey, modello, openai = new OpenAI({ apiKey
       );
       return {
         trovato: r.output_parsed ? prezzoVerificato(r.output_parsed, pagineViste(r.output)) : null,
+        collaborazione: r.output_parsed?.collaborazione ?? "nessuna",
         ricerche: r.output.filter((o) => o.type === "web_search_call").length,
         token: { input: r.usage?.input_tokens ?? 0, output: r.usage?.output_tokens ?? 0 },
       };

@@ -13,10 +13,10 @@ function valida(schema, dati) {
 }
 
 // Un solo indirizzo. POST esegue un'azione (stima, domanda, domande, annuncio, trascrivi), GET rilegge.
-export function rottaValuta(servizio, limitatore) {
+export function rottaValuta(servizio, { scrittura, lettura }) {
   const rotta = Router();
 
-  rotta.post("/api/valuta", limitatore, async (req, res) => {
+  rotta.post("/api/valuta", scrittura, async (req, res) => {
     const inviato = req.get("x-client-id");
     // L'id anonimo nasce nel server. Nell'archivio finisce solo la sua impronta.
     const clientId = UUID.test(inviato ?? "") ? inviato : randomUUID();
@@ -24,7 +24,7 @@ export function rottaValuta(servizio, limitatore) {
     res.set("x-client-id", clientId).json(risposta);
   });
 
-  rotta.get("/api/valuta", async (req, res) => {
+  rotta.get("/api/valuta", lettura, async (req, res) => {
     const clientId = req.get("x-client-id") ?? "";
     const { conversationId } = req.query;
     if (conversationId === undefined) return res.json(UUID.test(clientId) ? await servizio.elenco(impronta(clientId)) : { conversazioni: [] });

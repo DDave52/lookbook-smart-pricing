@@ -2,7 +2,7 @@ import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import { prezzoVerificato } from "../src/ai/ricercaNuovo.js";
 import { creaModello } from "../src/ai/client.js";
-import { OutputStima } from "../src/ai/schema.js";
+import { OutputStima, problemaNellAnnuncio } from "../src/ai/schema.js";
 import { creaApp } from "../src/app.js";
 import { creaArchivioMemoria } from "../src/db/archivioMemoria.js";
 import { creaServizio } from "../src/services/valutazione.js";
@@ -27,7 +27,7 @@ function prepara(risposte, opzioni = {}) {
   const app = creaApp({ servizio: creaServizio({ modello: { nome: "finto", genera }, archivio }), origine: "http://localhost:5173", log, ...opzioni });
   return { app, genera, log };
 }
-const ok = { capo_riconosciuto: true, dettagli_visti: "Jeans blu, nessun difetto visibile.", ...STIMA };
+const ok = { capo_riconosciuto: true, categoria_vista: "jeans", avvisi: [], dettagli_visti: "Jeans blu, nessun difetto visibile.", ...STIMA };
 
 describe("POST /api/valuta: nuova stima", () => {
   it("restituisce i 4 campi della traccia e manda la foto al modello", async () => {
@@ -87,6 +87,21 @@ describe("POST /api/valuta: nuova stima", () => {
     const r = await request(app).post("/api/valuta").send(CAPO);
     expect(r.status).toBe(500);
     expect(JSON.stringify(r.body) + log.mock.calls.flat().join()).not.toContain("sk-123");
+  });
+
+  it("si ferma se le foto mostrano un'altra categoria; prosegue se l'utente conferma o se non è chiara", async () => {
+    const camicia = { ...ok, categoria_vista: "camicie" };
+    const { app } = prepara([camicia, camicia, { ...ok, categoria_vista: "non chiara" }]);
+    const r = await request(app).post("/api/valuta").send(CAPO);
+    expect(r.status).toBe(409);
+    expect(r.body.errore).toMatchObject({ codice: "categoria_diversa", categoria_vista: "camicie" });
+    expect((await request(app).post("/api/valuta").send({ ...CAPO, categoria_confermata: true })).status).toBe(200);
+    expect((await request(app).post("/api/valuta").send(CAPO)).status).toBe(200);
+  });
+
+  it("mostra gli avvisi sulle contraddizioni", async () => {
+    const { app } = prepara([{ ...ok, avvisi: ["Si legge un altro brand.", " "] }]);
+    expect((await request(app).post("/api/valuta").send(CAPO)).body.avvisi).toEqual(["Si legge un altro brand."]);
   });
 
   it("limita le richieste", async () => {
@@ -242,6 +257,22 @@ describe("annuncio per i marketplace", () => {
     const letta = await request(app).get("/api/valuta").query({ conversationId }).set("x-client-id", id);
     expect(letta.body.messaggi.filter((m) => m.annuncio)).toHaveLength(2);
     expect(JSON.stringify(letta.body)).not.toMatch(/dettagli_visti|token/);
+  });
+
+  it("usa anche quello che l'utente ha detto in chat, senza il prezzo", async () => {
+    const { manda, genera } = await conStima([{ reply: "Ok", ...STIMA }, DOMANDE, ANNUNCIO]);
+    await manda({ azione: "domanda", messaggio: "È la collab con Bad Bunny" });
+    await manda({ azione: "domande" });
+    await manda({ azione: "annuncio", risposte: [] });
+    for (const i of [2, 3]) expect(genera.mock.calls[i][0].input[0].content).toContain("collab con Bad Bunny");
+    expect(genera.mock.calls[3][0].input[0].content).not.toContain("prezzo_stimato");
+  });
+
+  it.each(["Scrivimi su @davide", "mail a@b.it", "tel +39 333 1234567", "su Whats App"])("riconosce un contatto: %s", (t) => {
+    expect(problemaNellAnnuncio({ ...ANNUNCIO, descrizione: `${ANNUNCIO.descrizione} ${t}` })).toMatch(/contatti/);
+  });
+  it("non scambia misure e codici per contatti", () => {
+    expect(problemaNellAnnuncio({ ...ANNUNCIO, descrizione: `${ANNUNCIO.descrizione} W30 L32, codice 0050101143456, vita 38 cm` })).toBeNull();
   });
 
   it("rifiuta un annuncio con contatti o troppo corto e ritenta una volta", async () => {

@@ -29,7 +29,8 @@ export const LIMITI = {
   giriTool: 2,
   timeoutMs: 45_000,
   richiesteOgni15Min: 40,
-  descrizione: 80,
+  lettureOgni15Min: 300,
+  descrizione: 120,
   ricerchePerStima: 1,
   timeoutRicercaMs: 20_000,
 };

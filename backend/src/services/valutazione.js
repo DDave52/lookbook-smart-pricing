@@ -11,7 +11,7 @@ export const DOMANDA_MOTIVO = { testo: "Come mai lo vendi?", esempio: "Non lo me
 
 // DTO: cosa esce verso il front end. Restano fuori i dati interni (cosa ha visto il modello, token, strumenti).
 const soloStima = ({ suggested_price, range, motivation, selling_tips }) => ({ suggested_price, range, motivation, selling_tips });
-const stimaPubblica = (s) => s && { ...soloStima(s), ...(s.prezzo_nuovo && { prezzo_nuovo: s.prezzo_nuovo }) };
+const stimaPubblica = (s) => s && { ...soloStima(s), ...(s.prezzo_nuovo && { prezzo_nuovo: s.prezzo_nuovo }), ...(s.avvisi?.length && { avvisi: s.avvisi }) };
 const annuncioPubblico = (a) => a && { titolo: a.titolo, descrizione: a.descrizione, risposte: a.risposte, stile: a.stile ?? null };
 
 // Il prezzo da nuovo trovato dalla ricerca, con la pagina da cui viene.
@@ -43,11 +43,12 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
     const c = await archivio.leggiConversazione(conversationId, proprietario);
     if (!c) throw nonTrovata();
     const primaStima = c.messaggi.find((m) => m.stima)?.stima;
-    return { ...c, dettagliVisti: primaStima?.dettagli_visti ?? null, ultimaStima: c.messaggi.findLast((m) => m.stima)?.stima };
+    const dettoInChat = c.messaggi.filter((m) => m.ruolo === "utente").map((m) => m.testo);
+    return { ...c, dettoInChat, dettagliVisti: primaStima?.dettagli_visti ?? null, ultimaStima: c.messaggi.findLast((m) => m.stima)?.stima };
   }
 
   const azioni = {
-    async stima({ foto, azione: _a, ...capo }, proprietario) {
+    async stima({ foto, azione: _a, categoria_confermata: confermata, ...capo }, proprietario) {
       const immagini = foto.map((f) => ({ type: "input_image", image_url: f, detail: "auto" }));
       const { dati, meta } = await generaControllata({
         schema: OutputStima,
@@ -55,9 +56,14 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
         controlla: problemaNellaStima,
         input: [{ role: "user", content: [{ type: "input_text", text: messaggioStima(capo, oggi()) }, ...immagini] }],
       });
+      // L'AI dice cosa vede, il codice decide: con una categoria diversa ci si ferma e si chiede a chi vende.
+      const vista = dati.categoria_vista;
+      if (!confermata && vista && vista !== "non chiara" && vista !== capo.categoria)
+        throw new ErroreApp(409, "categoria_diversa", `Hai scelto “${capo.categoria}”, ma nelle foto vedo “${vista}”. Qual è quella giusta?`, { categoria_vista: vista });
       const nuovo = prezzoNuovoDa(meta.tool);
+      const avvisi = (dati.avvisi ?? []).filter((a) => a.trim()).slice(0, 3);
       // Le foto non si salvano. Resta la descrizione oggettiva di cosa mostravano, che serve per l'annuncio.
-      const stima = { ...soloStima(dati), dettagli_visti: dati.dettagli_visti.slice(0, 600), ...(nuovo && { prezzo_nuovo: nuovo }) };
+      const stima = { ...soloStima(dati), dettagli_visti: dati.dettagli_visti.slice(0, 600), avvisi, ...(nuovo && { prezzo_nuovo: nuovo }) };
       const conversationId = await archivio.creaConversazione({ proprietario, capo, messaggi: [{ ruolo: "assistente", testo: null, stima, meta }] });
       return { conversationId, ...stimaPubblica(stima) };
     },
@@ -77,7 +83,7 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
         input: [{ role: "user", content: contestoDomanda(c.capo, c.dettagliVisti, soloStima(c.ultimaStima), oggi()) }, ...recenti, { role: "user", content: messaggio }],
       });
       const nuovo = prezzoNuovoDa(meta.tool) ?? c.ultimaStima.prezzo_nuovo;
-      const stima = { ...soloStima(dati), ...(nuovo && { prezzo_nuovo: nuovo }) };
+      const stima = { ...soloStima(dati), avvisi: c.ultimaStima.avvisi ?? [], ...(nuovo && { prezzo_nuovo: nuovo }) };
       await archivio.aggiungiMessaggi(conversationId, [
         { ruolo: "utente", testo: messaggio, stima: null, meta: null },
         { ruolo: "assistente", testo: dati.reply, stima, meta },
@@ -94,7 +100,7 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
         schema: OutputDomande,
         nomeSchema: "domande",
         controlla: problemaNelleDomande,
-        input: [{ role: "user", content: messaggioAnnuncio("domande", { capo: c.capo, dettagliVisti: c.dettagliVisti }) }],
+        input: [{ role: "user", content: messaggioAnnuncio("domande", { capo: c.capo, dettagliVisti: c.dettagliVisti, dettoInChat: c.dettoInChat }) }],
       });
       return { conversationId, domande: [...dati.domande.map(({ testo, esempio }) => ({ testo, esempio })), DOMANDA_MOTIVO] };
     },
@@ -120,7 +126,7 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
             content: messaggioAnnuncio("annuncio", {
               capo: c.capo,
               dettagliVisti: c.dettagliVisti,
-              stima: c.ultimaStima,
+              dettoInChat: c.dettoInChat,
               risposte: daUsare,
               precedente: precedente && { titolo: precedente.titolo, descrizione: precedente.descrizione },
               stile,

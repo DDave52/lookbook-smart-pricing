@@ -18,6 +18,7 @@ export const Richiesta = z.discriminatedUnion(
       brand: testoLibero(LIMITI.brand, "Scrivi il brand.", "Il brand è troppo lungo."),
       stato: z.enum(STATI, "Scegli le condizioni dall'elenco."),
       foto: z.array(foto, "Aggiungi almeno una foto.").min(1, "Aggiungi almeno una foto.").max(LIMITI.foto, `Puoi caricare al massimo ${LIMITI.foto} foto.`),
+      categoria_confermata: z.boolean().optional(), // l'utente ha visto l'avviso e tiene la sua scelta
     }),
     z.strictObject({ azione: z.literal("domanda"), conversationId, messaggio: testoLibero(LIMITI.messaggio, "Scrivi una domanda.", "Il messaggio è troppo lungo.") }),
     z.strictObject({ azione: z.literal("domande"), conversationId }),
@@ -34,7 +35,7 @@ export const Richiesta = z.discriminatedUnion(
       audio: z
         .string()
         .max(LIMITI.audioBase64, "La registrazione è troppo lunga: massimo un minuto.")
-        .regex(/^data:audio\/(webm|mp4|ogg|mpeg|wav|x-m4a)(;codecs=[\w.]+)?;base64,[A-Za-z0-9+/]+=*$/, "Formato audio non supportato."),
+        .regex(/^data:audio\/(webm|mp4|ogg|mpeg|wav|x-m4a)(;\s?codecs="?[\w.,-]+"?)?;base64,[A-Za-z0-9+/]+=*$/, "Formato audio non supportato."),
     }),
   ],
   { error: (p) => (p.code === "invalid_union" ? `Azione non valida: usa ${AZIONI.join(", ")}.` : undefined) },
@@ -52,7 +53,9 @@ const campiStima = {
 
 export const OutputStima = z.object({
   capo_riconosciuto: z.boolean().describe("false se le foto non mostrano un capo o un accessorio di moda"),
+  categoria_vista: z.enum([...CATEGORIE, "non chiara"]).describe("Categoria del capo mostrato nelle foto, anche se diversa da quella dichiarata"),
   dettagli_visti: z.string().describe("Cosa si vede nelle foto: colore, materiale, modello, etichette, difetti. Massimo 400 caratteri"),
+  avvisi: z.array(z.string()).describe("Da 0 a 3 frasi brevi: contraddizioni tra foto e dati che chi vende deve controllare. Vuoto se tutto torna"),
   ...campiStima,
 });
 
@@ -67,7 +70,7 @@ export const OutputDomande = z.object({
 
 export const OutputAnnuncio = z.object({
   titolo: z.string().describe("Titolo dell'annuncio, massimo 70 caratteri"),
-  descrizione: z.string().describe("Testo dell'annuncio, da 300 a 1200 caratteri"),
+  descrizione: z.string().describe("Testo dell'annuncio, da 80 a 1200 caratteri"),
 });
 
 // Regole che lo schema di OpenAI non sa imporre: le controlla il codice, non il modello.
@@ -88,10 +91,10 @@ export function problemaNelleDomande({ domande }) {
 }
 
 // I marketplace vietano contatti e link fuori piattaforma: un annuncio che li contiene non si consegna.
-const CONTATTI = /https?:\/\/|www\.|@[a-z0-9-]+\.[a-z]|(\+?39)?[\s.-]?3\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}|whatsapp|telegram/i;
+const CONTATTI = /https?:\/\/|www\.|(^|\s)@\w|\w@\w|(?<!\d)(\+?39[\s.-]?)?3\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}(?!\d)|whats\s?app|telegram|instagram/i;
 export function problemaNellAnnuncio({ titolo, descrizione }) {
   if (!titolo.trim() || titolo.length > 80) return "Il titolo deve avere al massimo 70 caratteri.";
-  if (descrizione.trim().length < 150 || descrizione.length > 1500) return "La descrizione deve avere tra 300 e 1200 caratteri.";
+  if (descrizione.trim().length < 80 || descrizione.length > 1500) return "La descrizione deve avere tra 80 e 1200 caratteri.";
   if (CONTATTI.test(titolo + " " + descrizione)) return "Non inserire link, email, numeri di telefono o altri contatti.";
   return null;
 }

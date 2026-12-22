@@ -1,0 +1,3 @@
+.scelta { display: grid; gap: 0.8rem; padding: 1rem 1.1rem; background: var(--carta); border: 2px solid var(--filo); border-radius: 8px; }
+.scelta p { font-weight: 600; }
+.scelta div { display: flex; flex-wrap: wrap; gap: 0.6rem; }

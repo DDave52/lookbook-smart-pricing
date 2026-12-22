@@ -13,8 +13,12 @@ export default function Microfono({ onTesto, disabilitato, etichetta }) {
   const [errore, setErrore] = useState(null);
   const registratore = useRef(null);
   const timer = useRef(null);
+  const chiuso = useRef(false);
 
-  useEffect(() => () => { clearTimeout(timer.current); registratore.current?.stop(); }, []);
+  useEffect(() => {
+    chiuso.current = false;
+    return () => { chiuso.current = true; clearTimeout(timer.current); registratore.current?.stop(); };
+  }, []);
   if (!supportato()) return null; // si può sempre scrivere
 
   async function avvia() {
@@ -26,6 +30,7 @@ export default function Microfono({ onTesto, disabilitato, etichetta }) {
       setErrore("Non ho accesso al microfono. Controlla i permessi del browser, oppure scrivi.");
       return;
     }
+    if (chiuso.current) return flusso.getTracks().forEach((t) => t.stop());
     const pezzi = [];
     const r = new MediaRecorder(flusso, formato() ? { mimeType: formato() } : undefined);
     r.ondataavailable = (e) => e.data.size && pezzi.push(e.data);
@@ -33,6 +38,7 @@ export default function Microfono({ onTesto, disabilitato, etichetta }) {
       clearTimeout(timer.current);
       flusso.getTracks().forEach((t) => t.stop());
       registratore.current = null;
+      if (chiuso.current) return; // pagina cambiata: non si trascrive
       setStato("trascrivo");
       try {
         const { testo } = await trascrivi(await comeDataUrl(new Blob(pezzi, { type: r.mimeType })));

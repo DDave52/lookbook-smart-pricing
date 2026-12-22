@@ -22,7 +22,7 @@ export function useValutazione() {
       await azione();
       return true;
     } catch (e) {
-      setErrore({ tipo, messaggio: e.message, riprova: () => esegui(tipo, azione) });
+      setErrore({ tipo, messaggio: e.message, categoriaVista: e.categoriaVista, riprova: () => esegui(tipo, azione) });
       return false;
     } finally {
       occupato.current = false;
@@ -48,6 +48,7 @@ export function useValutazione() {
     const segui = () => {
       const id = idNellUrl();
       setErrore(null);
+      setDomande(null);
       if (id) apri(id);
       else setConversazione(null);
     };
@@ -60,7 +61,7 @@ export function useValutazione() {
   const valuta = (dati) =>
     esegui("stima", async () => {
       const { conversationId: id, ...stima } = await invia({ azione: "stima", ...dati });
-      const { foto, ...capo } = dati;
+      const { foto, categoria_confermata: _c, ...capo } = dati;
       setConversazione({ id, capo, foto, messaggi: [{ ruolo: "assistente", testo: null, stima }] });
       vaiA(id);
       aggiornaCronologia();

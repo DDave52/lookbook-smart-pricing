@@ -2,7 +2,7 @@ import { euro } from "../lib/opzioni.js";
 import s from "./Risultato.module.css";
 
 export default function Risultato({ capo, foto, stima }) {
-  const { suggested_price: prezzo, range, motivation, selling_tips: consigli, prezzo_nuovo: nuovo } = stima;
+  const { suggested_price: prezzo, range, motivation, selling_tips: consigli, prezzo_nuovo: nuovo, avvisi } = stima;
   const posizione = range.max > range.min ? ((prezzo - range.min) / (range.max - range.min)) * 100 : 50;
   return (
     <section className={s.risultato}>
@@ -18,6 +18,12 @@ export default function Risultato({ capo, foto, stima }) {
         </div>
       </div>
       <div className={s.testi}>
+        {avvisi?.length > 0 && (
+          <div className={s.avvisi}>
+            <h2>Da controllare</h2>
+            <ul>{avvisi.map((a) => <li key={a}>{a}</li>)}</ul>
+          </div>
+        )}
         <h2>Perché questo prezzo</h2>
         <p>{motivation}</p>
         {nuovo && (

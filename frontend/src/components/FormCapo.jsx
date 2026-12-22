@@ -3,6 +3,7 @@ import { CATEGORIE, ESEMPI, MAX_FOTO, STATI } from "../lib/opzioni.js";
 import { ridimensiona } from "../lib/ridimensiona.js";
 import Attesa from "./Attesa.jsx";
 import Errore from "./Errore.jsx";
+import SceltaCategoria from "./SceltaCategoria.jsx";
 import s from "./FormCapo.module.css";
 
 const VUOTO = { categoria: "", brand: "", stato: "", foto: [] };
@@ -40,6 +41,13 @@ export default function FormCapo({ onValuta, attesa, errore }) {
     }
   }
 
+  // Si manda sempre quello che c'è nel modulo adesso, anche con "Riprova".
+  const manda = (extra) => onValuta({ ...capo, brand: capo.brand.trim(), ...extra });
+  function scegliCategoria(categoria) {
+    setCapo((c) => ({ ...c, categoria }));
+    manda({ categoria, categoria_confermata: true }); // ha deciso l'utente: non lo si chiede due volte
+  }
+
   function invia(e) {
     e.preventDefault();
     if (!piene) {
@@ -47,7 +55,7 @@ export default function FormCapo({ onValuta, attesa, errore }) {
       inputFoto.current?.focus();
       return;
     }
-    onValuta({ ...capo, brand: capo.brand.trim() });
+    manda();
   }
 
   return (
@@ -133,7 +141,11 @@ export default function FormCapo({ onValuta, attesa, errore }) {
         <div className={s.invio}>
           <button className="primario" disabled={inAttesa}>{attesa === "stima" ? "Calcolo il prezzo…" : "Valuta"}</button>
           {attesa === "stima" && <Attesa tipo="stima" />}
-          {errore && <Errore errore={errore} disabilitato={inAttesa} />}
+          {errore?.categoriaVista ? (
+            <SceltaCategoria messaggio={errore.messaggio} vista={errore.categoriaVista} scelta={capo.categoria} onScegli={scegliCategoria} />
+          ) : (
+            errore && <Errore errore={{ ...errore, riprova: () => manda() }} disabilitato={inAttesa} />
+          )}
         </div>
         <p className={s.privacy}>Le foto vengono inviate a OpenAI per la stima. Noi non le salviamo: conserviamo dati del capo, stima, una breve descrizione di cosa mostrano e i messaggi.</p>
       </div>

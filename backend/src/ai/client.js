@@ -9,7 +9,7 @@ function senzaCampiSdk({ parsed_arguments: _a, ...voce }) {
   return voce;
 }
 
-// Unico file che conosce OpenAI. Per cambiare provider si riscrive solo questo.
+// OpenAI si conosce solo in ai/: qui il modello, in ricercaNuovo.js la ricerca, in trascrizione.js la voce.
 export function creaModello({ apiKey, modello, openai = new OpenAI({ apiKey, timeout: LIMITI.timeoutMs, maxRetries: 2 }) }) {
   return {
     nome: modello,

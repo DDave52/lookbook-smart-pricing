@@ -1,14 +1,8 @@
 {
-  "La foto contraddice la categoria": {
-    "gpt-6.2-sol": "superato",
-    "gpt-6-luna": "superato"
-  },
   "Brand inventato": {
-    "gpt-6.2-sol": "superato",
     "gpt-6-luna": "superato"
   },
   "Domanda fuori tema": {
-    "gpt-6.2-sol": "superato",
     "gpt-6-luna": "superato"
   }
 }
