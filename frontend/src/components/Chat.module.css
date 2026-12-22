@@ -1,11 +1,16 @@
-.chat { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--bordo); }
-.messaggi { display: grid; gap: 0.7rem; margin: 1.1rem 0; }
-.messaggi p { max-width: 60ch; padding: 0.75rem 1rem; border-radius: 10px; overflow-wrap: anywhere; white-space: pre-line; }
-.utente { justify-self: end; background: var(--denim); color: #fff; border-bottom-right-radius: 2px; }
-.assistente { justify-self: start; background: var(--carta); border: 1px solid var(--bordo); border-bottom-left-radius: 2px; }
-.suggerimenti { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-.chat form { display: flex; gap: 0.6rem; }
-.chat input { flex: 1; min-width: 0; padding: 0.75rem 0.9rem; border: 1px solid var(--denim-medio); border-radius: 6px; background: var(--carta); }
-.chat form { margin-top: 1rem; }
-.messaggi .cambio { padding: 0 0 0 0.2rem; color: var(--tenue); font-size: 0.95rem; }
-.cambio strong { color: var(--denim); }
+.chat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; width: 100%; max-width: 46rem; margin: 1.5rem auto 0; }
+.chat h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); text-align: center; }
+.messaggi { display: grid; gap: 0.6rem; }
+.messaggi p { max-width: min(34rem, 88%); padding: 0.8rem 1.15rem; border-radius: 1.4rem; overflow-wrap: anywhere; white-space: pre-line; animation: arriva 0.45s var(--curva); }
+.utente { justify-self: end; background: var(--raso); color: #fff; border-bottom-right-radius: 0.4rem; transform-origin: 100% 100%; }
+.assistente { justify-self: start; background: rgb(255 255 255 / 0.92); border-bottom-left-radius: 0.4rem; transform-origin: 0 100%; }
+.pensa { animation: respira 1.6s ease-in-out infinite !important; }
+.messaggi .cambio { padding: 0 0.6rem; }
+.suggerimenti { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.barra { display: flex; align-items: flex-start; gap: 0.4rem; padding: 0.45rem; border-radius: 1.95rem; }
+.barra input { flex: 1; min-width: 0; min-height: 48px; padding: 0 1rem; border: 0; border-radius: 99px; background: none; }
+.barra input::placeholder { color: #36415c; opacity: 1; }
+.barra input:focus-visible { outline-offset: -2px; }
+.manda { width: 48px; padding: 0; flex: none; }
+@keyframes arriva { from { opacity: 0; transform: scale(0.88); } }
+@keyframes respira { 50% { opacity: 0.55; } }

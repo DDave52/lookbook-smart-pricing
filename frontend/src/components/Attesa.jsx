@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import s from "./Attesa.module.css";
 
-const TESTI = { stima: "Guardo le foto e calcolo il prezzo. Di solito bastano 15 secondi.", apro: "Riapro la conversazione…", domande: "Preparo qualche domanda sul tuo capo…", annuncio: "Scrivo l’annuncio…" };
+const TESTI = { stima: "Guardo le foto e calcolo il prezzo. Bastano circa 15 secondi.", apro: "Riapro la conversazione…", domande: "Preparo qualche domanda sul tuo capo…", annuncio: "Scrivo l’annuncio…" };
 
 export default function Attesa({ tipo }) {
   const [lunga, setLunga] = useState(false);
@@ -11,7 +11,7 @@ export default function Attesa({ tipo }) {
   }, []);
   return (
     <div className={s.attesa} role="status">
-      <span className={s.filo} aria-hidden="true" />
+      <span className={s.goccia} aria-hidden="true" />
       <p>{TESTI[tipo]}{lunga && " Il server gratuito si spegne quando nessuno lo usa: per ripartire può impiegare un minuto."}</p>
     </div>
   );

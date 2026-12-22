@@ -1,0 +1,12 @@
+// Icone disegnate con lo stesso tratto, un solo colore.
+const TRATTI = {
+  foto: "M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.2-1.8h6.2L16.3 6h1.2A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.500zM15.400 12.300a3.400 3.400 0 1 1-6.800 0 3.400 3.400 0 0 1 6.800 0z",
+  piu: "M12 5v14M5 12h14",
+  chiudi: "M6 6l12 12M18 6 6 18",
+  storico: "M4.500 12a7.500 7.500 0 1 0 2.300-5.400L4.500 8.800M4.500 4.500v4.300h4.300M12 8v4.300l2.800 1.700",
+  invia: "M12 19V5M6 11l6-6 6 6",
+  spunta: "M5 12.500l4.500 4.500L19 7.500",
+};
+export default function Icona({ nome }) {
+  return <svg className="icona" viewBox="0 0 24 24" aria-hidden="true"><path d={TRATTI[nome]} /></svg>;
+}

@@ -1,17 +1,10 @@
-.testata { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; padding: 0.6rem clamp(1rem, 4vw, 3rem); background: var(--carta); border-bottom: 3px solid var(--filo); }
-.marchio { font: 750 1.35rem var(--titoli); color: var(--denim); }
-.pagina { max-width: 68rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 2.6rem) clamp(1rem, 4vw, 2rem) 4rem; }
-.intro { margin-bottom: 2rem; }
-.intro h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 750; color: var(--denim); letter-spacing: -0.02em; }
-.intro p { margin-top: 0.7rem; max-width: 52ch; font-size: 1.1rem; color: var(--tenue); }
-.titoloStima { font-size: 1.9rem; color: var(--denim); margin-bottom: 1.5rem; }
-.avviso { margin-bottom: 1.5rem; }
-.pagina h1:focus { outline: none; } /* riceve il focus solo dal codice, non è un comando */
-.cronologia { margin-top: 3rem; }
-.cronologia ul { list-style: none; padding: 0; margin-top: 0.8rem; border-top: 1px solid var(--bordo); }
-.cronologia a { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; width: 100%; padding: 0.8rem 0.3rem; border-bottom: 1px solid var(--bordo); color: inherit; text-decoration: none; }
-.cronologia span { min-width: 0; overflow-wrap: anywhere; }
-.cronologia ul + button { margin-top: 1rem; }
-.cronologia a:hover { background: var(--denim-chiaro); }
-.cronologia time { margin-left: auto; color: var(--tenue); }
-.piede { padding: 1.5rem clamp(1rem, 4vw, 3rem); border-top: 1px solid var(--bordo); color: var(--tenue); font-size: 0.9rem; text-align: center; }
+.testata { position: fixed; z-index: 10; top: max(0.8rem, env(safe-area-inset-top)); left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 clamp(0.75rem, 3vw, 2rem); pointer-events: none; }
+.testata::before { content: ""; position: absolute; z-index: -1; inset: -2rem 0 auto; height: 6.6rem; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); mask: linear-gradient(#000 45%, transparent); }
+.testata > * { pointer-events: auto; }
+.testata > div:last-child { display: flex; gap: 0.6rem; }
+.marchio { display: grid; place-items: center; min-height: 48px; padding: 0 1.25rem; font-size: 1.2rem; font-weight: 720; letter-spacing: -0.03em; }
+.nuova { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; }
+.pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); max-width: 74rem; margin: 0 auto; padding: 6rem clamp(0.75rem, 3vw, 2rem) 3rem; }
+.avviso { position: fixed; z-index: 9; top: 5rem; left: 50%; width: min(32rem, calc(100vw - 1.5rem)); transform: translateX(-50%); background: #fff; }
+.piede { padding: 1.2rem 1.25rem max(1.2rem, env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.86); color: var(--tenue); font-size: 0.92rem; text-align: center; text-wrap: balance; }
+.vetro { display: block; min-height: 44px; margin: 0.2rem auto 0; padding: 0 0.6rem; border: 0; background: none; color: var(--raso); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

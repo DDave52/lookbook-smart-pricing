@@ -17,7 +17,7 @@ export function creaApp({ servizio, origine, limite = LIMITI.richiesteOgni15Min,
     legacyHeaders: false,
     message: { errore: { codice: "troppe_richieste", messaggio: "Hai fatto molte richieste. Riprova tra qualche minuto." } },
   });
-  // Prima il limite, poi la lettura del corpo: chi esagera non fa caricare 8 MB al server.
+  // Prima il limite, poi la lettura del corpo: chi esagera non fa caricare 10 MB al server.
   app.use(rottaValuta(servizio, { scrittura: [limita(limite), express.json({ limit: LIMITI.corpoRichiesta })], lettura: limita(LIMITI.lettureOgni15Min) }));
 
   app.use((_req, res) => res.status(404).json({ errore: { codice: "non_trovato", messaggio: "Indirizzo non trovato." } }));

@@ -1,22 +1,27 @@
-.annuncio { display: grid; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--bordo); }
+.annuncio { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+.annuncio > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
 .intro { max-width: 60ch; color: var(--tenue); }
 .intro:focus { outline: none; }
-.annuncio > .primario { justify-self: start; }
-.domande, .testo { display: grid; gap: 1.1rem; max-width: 46rem; }
-.domanda { display: grid; gap: 0.35rem; }
-.domanda label, .altro label { font-weight: 650; }
+.annuncio > :global(.primario) { justify-self: start; }
+.domande { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 2rem; }
+@media (min-width: 900px) { .domande { grid-template-columns: repeat(2, minmax(0, 1fr)); } .domande > .intro, .comandi { grid-column: 1 / -1; } }
+.domanda { display: grid; gap: 0.5rem; }
+.domanda label, .altro label { font-weight: 640; }
 .riga { display: flex; align-items: flex-start; gap: 0.6rem; }
-.riga textarea, .riga input { flex: 1; min-width: 0; min-height: 48px; padding: 0.65rem 0.8rem; border: 1px solid var(--denim-medio); border-radius: 6px; background: var(--carta); resize: vertical; }
+.riga textarea, .riga input { flex: 1; min-width: 0; resize: none; field-sizing: content; }
 .comandi { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.campo { background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 1rem 1.1rem; }
-.testa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; }
-.testa h3 { font-size: 0.95rem; font-family: inherit; font-weight: 650; color: var(--tenue); text-transform: uppercase; letter-spacing: 0.06em; }
-.titolo { font: 650 1.2rem var(--titoli); color: var(--denim); overflow-wrap: anywhere; }
+.testo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.scheda { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 1.3rem; border-radius: 1.4rem; background: #fff; border: 1px solid var(--bordo); }
+.testa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
+.testa h3 { font-size: 1rem; font-weight: 560; letter-spacing: 0; color: var(--tenue); }
+.titolo { font-size: 1.35rem; font-weight: 660; line-height: 1.25; letter-spacing: -0.015em; overflow-wrap: anywhere; }
 .descrizione { white-space: pre-line; overflow-wrap: anywhere; }
-.rigenera { display: grid; gap: 0.8rem; }
-.rigenera h3 { font-size: 1.2rem; }
+.rigenera { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.rigenera h3 { font-size: 1.35rem; }
 .stili { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.altro { display: grid; gap: 0.35rem; }
-.link { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--denim); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.nota { font-size: 0.88rem; color: var(--tenue); }
-@media (max-width: 520px) { .altro .riga { flex-direction: column; align-items: stretch; } }
+.altro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.altro .riga { flex-wrap: wrap; }
+.altro .riga input { flex-basis: 12rem; }
+.link { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--raso); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.nota { font-size: 0.92rem; color: var(--tenue); }
+@media (max-width: 760px) { .testo { grid-template-columns: minmax(0, 1fr); } .scheda { padding: 1.1rem; } }

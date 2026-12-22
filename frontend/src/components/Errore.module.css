@@ -1,2 +1,2 @@
-.errore { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.9rem 1.1rem; background: #fdecee; border: 1px solid #e3a3ab; border-radius: 8px; color: #7d1422; }
-.errore p { flex: 1 1 14rem; }
+.errore { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 1rem 1.2rem; background: #fdeae8; border-radius: 1.4rem; color: #7e130f; }
+.errore p { flex: 1 1 14rem; font-weight: 580; }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { elenco, invia, rileggi } from "../lib/api.js";
+import { transizione } from "../lib/transizione.js";
 
 const idNellUrl = () => new URLSearchParams(location.search).get("c");
 const vaiA = (id) => idNellUrl() !== id && history.pushState(null, "", id ? `?c=${id}` : location.pathname);
@@ -62,7 +63,7 @@ export function useValutazione() {
     esegui("stima", async () => {
       const { conversationId: id, ...stima } = await invia({ azione: "stima", ...dati });
       const { foto, categoria_confermata: _c, ...capo } = dati;
-      setConversazione({ id, capo, foto, messaggi: [{ ruolo: "assistente", testo: null, stima }] });
+      transizione(() => setConversazione({ id, capo, foto, messaggi: [{ ruolo: "assistente", testo: null, stima }] }));
       vaiA(id);
       aggiornaCronologia();
     });
@@ -90,8 +91,8 @@ export function useValutazione() {
 
   const ricomincia = () => {
     setDomande(null);
-    setConversazione(null);
     setErrore(null);
+    transizione(() => setConversazione(null));
     vaiA(null);
   };
 

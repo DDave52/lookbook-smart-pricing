@@ -1,3 +1,6 @@
-.scelta { display: grid; gap: 0.8rem; padding: 1rem 1.1rem; background: var(--carta); border: 2px solid var(--filo); border-radius: 8px; }
-.scelta p { font-weight: 600; }
+.scelta { display: grid; gap: 1rem; padding: 1.2rem 1.25rem; background: #fdeae8; border-radius: 1.4rem; color: #7e130f; animation: arriva 0.5s var(--curva); }
+.scelta p { font-size: 1.1rem; font-weight: 640; }
 .scelta div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.scelta button { flex: 1 1 auto; }
+.scelta :global(.secondario) { color: var(--inchiostro); }
+@keyframes arriva { from { opacity: 0; transform: scale(0.95); } }

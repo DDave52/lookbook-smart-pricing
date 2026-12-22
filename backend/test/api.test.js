@@ -49,7 +49,7 @@ describe("POST /api/valuta: nuova stima", () => {
     ["brand vuoto", { brand: "  " }],
     ["stato fuori elenco", { stato: "buono" }],
     ["nessuna foto", { foto: [] }],
-    ["sei foto", { foto: Array(6).fill(FOTO) }],
+    ["nove foto", { foto: Array(9).fill(FOTO) }],
     ["azione sconosciuta", { azione: "cancella" }],
     ["categoria fuori elenco", { categoria: "barche" }],
     ["file non immagine", { foto: ["data:application/pdf;base64,AAAA"] }],
@@ -83,7 +83,7 @@ describe("POST /api/valuta: nuova stima", () => {
 
   it("foto troppo pesante: 413; errore interno: generico e senza dettagli nel log", async () => {
     const { app, log } = prepara([new Error("chiave segreta sk-123")]);
-    expect((await request(app).post("/api/valuta").send({ ...CAPO, foto: Array(5).fill("data:image/png;base64," + "A".repeat(1_700_000)) })).status).toBe(413);
+    expect((await request(app).post("/api/valuta").send({ ...CAPO, foto: Array(5).fill("data:image/png;base64," + "A".repeat(2_300_000)) })).status).toBe(413);
     const r = await request(app).post("/api/valuta").send(CAPO);
     expect(r.status).toBe(500);
     expect(JSON.stringify(r.body) + log.mock.calls.flat().join()).not.toContain("sk-123");
@@ -97,6 +97,13 @@ describe("POST /api/valuta: nuova stima", () => {
     expect(r.body.errore).toMatchObject({ codice: "categoria_diversa", categoria_vista: "camicie" });
     expect((await request(app).post("/api/valuta").send({ ...CAPO, categoria_confermata: true })).status).toBe(200);
     expect((await request(app).post("/api/valuta").send(CAPO)).status).toBe(200);
+  });
+
+  it("accetta otto foto pesanti", async () => {
+    const { app, genera } = prepara([ok]);
+    const pesante = "data:image/jpeg;base64," + "A".repeat(1_190_000);
+    expect((await request(app).post("/api/valuta").send({ ...CAPO, foto: Array(8).fill(pesante) })).status).toBe(200);
+    expect(genera.mock.calls[0][0].input[0].content).toHaveLength(9);
   });
 
   it("mostra gli avvisi sulle contraddizioni", async () => {

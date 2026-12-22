@@ -1,0 +1,16 @@
+.tasto { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.1rem; border: 0; font-weight: 600; }
+.foglio { width: min(30rem, calc(100vw - 1.5rem)); max-height: min(80dvh, 44rem); margin: auto; padding: 0; border: 0; border-radius: 2rem; color: inherit; background: rgb(255 255 255 / 0.9); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); box-shadow: 0 2rem 5rem rgb(4 10 40 / 0.4); overscroll-behavior: contain; }
+.foglio[open] { animation: sali 0.5s var(--curva); }
+.foglio::backdrop { background: rgb(6 12 36 / 0.4); }
+.dentro { padding: 1.4rem; }
+.dentro header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem; }
+.dentro h2 { font-size: 1.6rem; }
+.chiudi { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--cotone); }
+.dentro ul { display: grid; padding: 0; list-style: none; }
+.dentro li + li { border-top: 1px solid var(--bordo); }
+.dentro a { display: grid; padding: 0.85rem 0.6rem; border-radius: 0.9rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.dentro a:hover { background: var(--cotone); }
+.dentro strong { font-weight: 660; }
+.dentro time { font-size: 0.93rem; color: var(--tenue); }
+@keyframes sali { from { opacity: 0; transform: translateY(3rem) scale(0.96); } }
+@media (max-width: 760px) { .foglio { margin-bottom: max(0.75rem, env(safe-area-inset-bottom)); } }

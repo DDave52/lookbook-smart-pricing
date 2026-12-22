@@ -1,7 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { euro } from "../lib/opzioni.js";
 import Errore from "./Errore.jsx";
+import Icona from "./Icona.jsx";
 import Microfono from "./Microfono.jsx";
+import Vetro from "./Vetro.jsx";
 import s from "./Chat.module.css";
 
 const SUGGERIMENTI = ["E se volessi venderlo in una settimana?", "Che foto mi conviene fare?", "Quanto posso scendere se trattano?"];
@@ -42,7 +44,7 @@ export default function Chat({ messaggi, attesa, errore, onChiedi }) {
   }
 
   return (
-    <section className={s.chat} aria-labelledby="titolo-chat">
+    <section id="chat" className={s.chat} aria-labelledby="titolo-chat">
       <h2 id="titolo-chat">Hai un dubbio su questo prezzo?</h2>
       <div className={s.messaggi} role="log">
         {visibili.map((m, i) => (
@@ -52,18 +54,18 @@ export default function Chat({ messaggi, attesa, errore, onChiedi }) {
           </Fragment>
         ))}
         {inviato && <p className={s.utente}>{inviato}</p>}
-        {attesa === "risposta" && <p className={s.assistente}>Ci sto pensando…</p>}
+        {attesa === "risposta" && <p className={`${s.assistente} ${s.pensa}`}>Ci sto pensando…</p>}
         <span ref={fondo} />
       </div>
       {errore && <Errore errore={errore} disabilitato={!!attesa} />}
       {!visibili.length && !inviato && (
         <div className={s.suggerimenti}>{SUGGERIMENTI.map((d) => <button key={d} type="button" className="secondario" disabled={!!attesa} onClick={() => manda(d)}>{d}</button>)}</div>
       )}
-      <form onSubmit={(e) => { e.preventDefault(); manda(testo); }}>
+      <Vetro come="form" forza={44} sfoca={5} className={`chiaro ${s.barra}`} onSubmit={(e) => { e.preventDefault(); manda(testo); }}>
         <input name="domanda" aria-label="La tua domanda" value={testo} onChange={(e) => setTesto(e.target.value)} maxLength={500} placeholder="Es. E se lo metto a 25 €…" autoComplete="off" required />
         <Microfono etichetta="la tua domanda" disabilitato={!!attesa} onTesto={(t) => setTesto((v) => (v ? `${v} ${t}` : t).slice(0, 500))} />
-        <button className="primario" disabled={!!attesa}>Chiedi</button>
-      </form>
+        <button className={`primario ${s.manda}`} disabled={!!attesa} aria-label="Chiedi"><Icona nome="invia" /></button>
+      </Vetro>
     </section>
   );
 }

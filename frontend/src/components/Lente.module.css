@@ -1,0 +1,9 @@
+@property --lx { syntax: "<number>"; inherits: true; initial-value: 50; }
+@property --ly { syntax: "<number>"; inherits: true; initial-value: 45; }
+.campo { position: absolute; inset: 0; container-type: size; background: rgb(8 14 32 / 0.28); animation: velo 0.5s ease-out; }
+.lente { --r: clamp(4.6rem, 21cqw, 7.5rem); --zoom: 1.75; position: absolute; top: 0; left: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; overflow: hidden; transform: translate(calc(var(--lx) * 1cqw - var(--r)), calc(var(--ly) * 1cqh - var(--r))); animation: esplora 9s cubic-bezier(0.65, 0, 0.35, 1) infinite; box-shadow: 0 1.4rem 3rem rgb(4 9 26 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.5); }
+.lente img { position: absolute; top: 0; left: 0; width: 100cqw; height: 100cqh; max-width: none; object-fit: cover; transform-origin: 0 0; transform: translate(calc(var(--r) - var(--lx) * 1cqw * var(--zoom)), calc(var(--r) - var(--ly) * 1cqh * var(--zoom))) scale(var(--zoom)); }
+.lente::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 1.6rem rgb(255 255 255 / 0.55), inset 0.35rem 0.5rem 0.7rem rgb(255 255 255 / 0.6), inset -0.3rem -0.5rem 0.9rem rgb(10 20 60 / 0.28); }
+@keyframes velo { from { opacity: 0; } }
+@keyframes esplora { 0%, 100% { --lx: 50; --ly: 40; } 22% { --lx: 28; --ly: 28; } 45% { --lx: 70; --ly: 36; } 66% { --lx: 60; --ly: 72; } 84% { --lx: 32; --ly: 64; } }
+@media (prefers-reduced-motion: reduce) { .lente { animation: none; } }

@@ -56,7 +56,7 @@ export default function Annuncio({ ultimo, domande, attesa, errore, onDomande, o
   };
 
   return (
-    <section className={s.annuncio} aria-labelledby="titolo-annuncio">
+    <section className={`foglio ${s.annuncio}`} aria-labelledby="titolo-annuncio">
       <h2 id="titolo-annuncio">{ultimo ? "Il tuo annuncio" : "Pronto a pubblicarlo?"}</h2>
 
       {!ultimo && !domande && (
@@ -74,6 +74,7 @@ export default function Annuncio({ ultimo, domande, attesa, errore, onDomande, o
               <label htmlFor={`risposta-${i}`}>{d.testo}</label>
               <div className={s.riga}>
                 <textarea
+                  className="casella"
                   id={`risposta-${i}`}
                   rows={2}
                   maxLength={500}
@@ -99,13 +100,15 @@ export default function Annuncio({ ultimo, domande, attesa, errore, onDomande, o
 
       {ultimo && !domande && (
         <div className={s.testo}>
-          <div className={s.campo}>
+          <div className={s.scheda}>
+          <div>
             <div className={s.testa}><h3>Titolo</h3><Copia testo={ultimo.titolo} etichetta="il titolo" /></div>
             <p className={s.titolo}>{ultimo.titolo}</p>
           </div>
-          <div className={s.campo}>
+          <div>
             <div className={s.testa}><h3>Descrizione</h3><Copia testo={ultimo.descrizione} etichetta="la descrizione" /></div>
             <p className={s.descrizione}>{ultimo.descrizione}</p>
+          </div>
           </div>
 
           <div className={s.rigenera}>
@@ -116,13 +119,13 @@ export default function Annuncio({ ultimo, domande, attesa, errore, onDomande, o
             <form className={s.altro} onSubmit={(e) => { e.preventDefault(); if (altro.trim()) riscrivi(altro.trim()); }}>
               <label htmlFor="stile-libero">Oppure scrivi come lo vuoi</label>
               <div className={s.riga}>
-                <input id="stile-libero" value={altro} onChange={(e) => setAltro(e.target.value)} maxLength={200} placeholder="Es. metti in evidenza che è della collezione 2021" disabled={occupato} autoComplete="off" />
+                <input className="casella" id="stile-libero" value={altro} onChange={(e) => setAltro(e.target.value)} maxLength={200} placeholder="Es. metti in evidenza che è della collezione 2021" disabled={occupato} autoComplete="off" />
                 <button className="primario" disabled={occupato || !altro.trim()}>Riscrivi</button>
               </div>
             </form>
             <button type="button" className={s.link} onClick={onDomande} disabled={occupato}>Cambia le risposte alle domande</button>
+            {ultimo.stile && <p className={s.nota}>Ultima modifica: “{ultimo.stile}”.</p>}
           </div>
-          {ultimo.stile && <p className={s.nota}>Ultima modifica: “{ultimo.stile}”.</p>}
         </div>
       )}
 

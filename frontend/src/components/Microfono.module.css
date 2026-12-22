@@ -1,11 +1,11 @@
 .voce { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
-.tasto { display: inline-grid; place-items: center; width: 48px; height: 48px; flex: none; border: 1px solid var(--denim-medio); border-radius: 50%; background: var(--carta); color: var(--denim); transition: background-color 0.15s; }
-.tasto:hover:not(:disabled) { background: var(--denim-chiaro); }
+.tasto { display: inline-grid; place-items: center; width: 48px; height: 48px; flex: none; padding: 0; border: 0; border-radius: 50%; background: var(--cotone); color: var(--raso); transition: background-color 0.2s, transform 0.35s var(--curva); }
+.tasto:hover:not(:disabled) { background: #c8daf5; }
+.tasto:active:not(:disabled) { transform: scale(0.92); }
 .tasto svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.attivo { background: var(--filo); border-color: var(--filo); color: #fff; animation: battito 1.2s ease-in-out infinite; }
-.attivo:hover:not(:disabled) { background: #a81f31; }
+.attivo, .attivo:hover:not(:disabled) { background: var(--maglia); color: #fff; animation: battito 1.4s ease-in-out infinite; }
 .attivo svg { fill: currentColor; stroke: none; }
-.stato { font-size: 0.9rem; color: var(--tenue); }
+.stato { font-size: 0.93rem; color: var(--tenue); }
 .stato:empty { display: none; }
-.errore { flex-basis: 100%; font-size: 0.9rem; color: #7d1422; font-weight: 600; }
-@keyframes battito { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--filo) 25%, transparent); } }
+.errore { flex-basis: 100%; font-size: 0.93rem; color: #7e130f; font-weight: 600; }
+@keyframes battito { 50% { box-shadow: 0 0 0 9px rgb(196 32 26 / 0.18); } }

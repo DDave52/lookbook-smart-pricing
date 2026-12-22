@@ -1,13 +1,14 @@
 // Stessi valori di backend/src/config.js: il back end li ricontrolla sempre.
 export const CATEGORIE = ["maglieria", "t-shirt e top", "camicie", "pantaloni", "jeans", "gonne", "vestiti", "giacche e cappotti", "scarpe", "borse", "accessori"];
+// In ordine dal più usato al nuovo: "breve" è l'etichetta sul cursore.
 export const STATI = [
-  { valore: "nuovo con cartellino", aiuto: "Mai indossato, cartellino attaccato" },
-  { valore: "nuovo senza cartellino", aiuto: "Mai indossato, senza cartellino" },
-  { valore: "ottime condizioni", aiuto: "Indossato poche volte, nessun segno" },
-  { valore: "buone condizioni", aiuto: "Indossato, piccoli segni d’uso" },
-  { valore: "discrete condizioni", aiuto: "Segni evidenti o piccoli difetti" },
+  { valore: "discrete condizioni", breve: "Discrete", aiuto: "Segni evidenti o piccoli difetti" },
+  { valore: "buone condizioni", breve: "Buone", aiuto: "Indossato, piccoli segni d’uso" },
+  { valore: "ottime condizioni", breve: "Ottime", aiuto: "Indossato poche volte, nessun segno" },
+  { valore: "nuovo senza cartellino", breve: "Nuovo", aiuto: "Mai indossato, senza cartellino" },
+  { valore: "nuovo con cartellino", breve: "Cartellino", aiuto: "Mai indossato, cartellino ancora attaccato" },
 ];
-export const MAX_FOTO = 5;
+export const MAX_FOTO = 8;
 export const ESEMPI = [
   { nome: "jeans", categoria: "jeans", brand: "Levi's", stato: "buone condizioni" },
   { nome: "cappotto", categoria: "giacche e cappotti", brand: "Zara", stato: "ottime condizioni" },
