@@ -1,12 +1,13 @@
 .risultato { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
-.palco { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; min-height: min(78dvh, 44rem); padding: 1rem; border-radius: 2rem; overflow: hidden; background: var(--cotone); box-shadow: 0 1.6rem 3.5rem rgb(12 24 70 / 0.22); }
-.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; view-transition-name: capo; }
-.cartellino { padding: 1.3rem 1.5rem 1.2rem; border-radius: 1.6rem; animation: posa 0.8s 0.25s var(--curva) backwards; }
+/* La foto resta intera sopra; il cartellino sta sotto e ne copre solo il bordo, che si vede attraverso il vetro. */
+.palco { display: grid; grid-template-columns: minmax(0, 1fr); }
+.foto { width: 100%; height: clamp(18rem, calc(100dvh - 24rem), 34rem); object-fit: cover; border-radius: 2rem; background: var(--cotone); box-shadow: 0 1.6rem 3.5rem rgb(12 24 70 / 0.22); view-transition-name: capo; }
+.cartellino { margin: -2.4rem 0.9rem 0; padding: 1.3rem 1.5rem 1.2rem; border-radius: 1.6rem; animation: posa 0.8s 0.25s var(--curva) backwards; }
 @keyframes posa { from { opacity: 0; transform: translateY(2.5rem) scale(0.94); } }
 .cartellino h1 { display: grid; gap: 0.1rem; }
 .capo { font-size: 1.1rem; font-weight: 520; letter-spacing: 0; line-height: 1.35; overflow-wrap: anywhere; }
 .capo strong { font-weight: 700; }
-.prezzo { font-size: clamp(4.2rem, 11vw, 6.2rem); line-height: 1; letter-spacing: -0.045em; font-weight: 700; }
+.prezzo { font-size: clamp(4rem, 9vw, 5.4rem); line-height: 1; letter-spacing: -0.045em; font-weight: 700; }
 .prova { display: grid; gap: 0.2rem; margin-top: 0.8rem; }
 .prova b { font-variant-numeric: tabular-nums; }
 .prova input { --t: 2.1rem; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; }
@@ -30,5 +31,5 @@
 .avvisi h2 { font-size: 1.2rem; }
 .avvisi ul { padding-left: 1.1rem; }
 .nota { margin-top: 0.6rem; font-size: 0.92rem; color: var(--tenue); }
-@media (max-width: 760px) { .risultato { grid-template-columns: minmax(0, 1fr); } .palco { min-height: 74dvh; padding: 0.75rem; } }
+@media (max-width: 760px) { .risultato { grid-template-columns: minmax(0, 1fr); } .foto { height: max(52dvh, min(86vw, 34rem)); } }
 @media (min-width: 761px) { .palco { position: sticky; top: 6rem; } }

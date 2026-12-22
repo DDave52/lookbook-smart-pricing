@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { fotoDi } from "../lib/fotoLocali.js";
 import Icona from "./Icona.jsx";
 import Vetro from "./Vetro.jsx";
 import s from "./Storico.module.css";
@@ -28,6 +29,7 @@ export default function Storico({ voci, onApri, disabilitato }) {
             {voci.map((c) => (
               <li key={c.id}>
                 <a href={`?c=${c.id}`} onClick={(e) => apri(e, c.id)}>
+                  <img src={fotoDi(c.id) ?? "/sfondi/tessuti-alto.webp"} alt="" width="56" height="56" loading="lazy" />
                   <strong translate="no">{c.capo.brand}</strong>
                   <span>{c.capo.categoria}, {c.capo.stato}</span>
                   <time dateTime={c.creata_il}>{new Date(c.creata_il).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</time>
