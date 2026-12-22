@@ -28,10 +28,11 @@ const annuncioPubblico = (a) => a && { titolo: a.titolo, descrizione: a.descrizi
 const prezzoNuovoDa = (tool) => tool.findLast((t) => t.riservato?.prezzo_nuovo)?.riservato.prezzo_nuovo;
 
 // Cosa si può dire di una collaborazione: letta sul capo e trovata sul web, solo trovata sul web, o non trovata.
-function statoCollaborazione(brand, letta, tool) {
+function statoCollaborazione(brand, letta, tool, partnerLetto) {
   if (parti(brand).length < 2) return null;
   if (letta) return { stato: "confermata", url: letta.url, sito: letta.sito };
   const esiste = tool.findLast((t) => t.nome === "prezzo_da_nuovo" && t.risultato?.collaborazione_esiste !== undefined)?.risultato.collaborazione_esiste;
+  if (esiste && partnerLetto) return { stato: "confermata" };
   return { stato: esiste === undefined ? "dichiarata" : esiste ? "esiste" : "non trovata" };
 }
 
@@ -75,7 +76,10 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore, r
     const scritte = radar ? await radar.leggi(foto).catch(() => null) : null;
     const nomi = (scritte ?? []).filter((x) => x.tipo === "nome");
     const estranei = nomi.map((x) => ({ ...x, testo: nomeEstraneo(brand, x.testo) })).filter((x) => x.testo);
-    return { scritte, nomi, estranei, brandLetto: nomi.some((x) => !brandDiverso(brand, x.testo)) };
+    // Il partner già dichiarato non è un nome estraneo, ma se si legge sul capo la collaborazione è confermata.
+    const [, ...altri] = parti(brand);
+    const partner = altri.length ? nomi.filter((x) => !brandDiverso(altri.join(" "), x.testo)) : [];
+    return { scritte, nomi, estranei, partner, brandLetto: nomi.some((x) => !brandDiverso(brand, x.testo)) };
   }
 
   // Il radar propone, chi vende decide.
@@ -94,10 +98,10 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore, r
 
   const azioni = {
     async stima({ foto, azione: _a, categoria_confermata: categoriaOk, brand_confermato: brandOk, ...capo }, proprietario) {
-      const { scritte, nomi, estranei, brandLetto } = await leggiEtichette(foto, capo.brand);
-      let { trovata, muto } = await cercaCollaborazione(capo.brand, estranei.map((x) => x.testo));
+      const { scritte, nomi, estranei, partner, brandLetto } = await leggiEtichette(foto, capo.brand);
+      let { trovata, muto } = await cercaCollaborazione(capo.brand, (estranei.length ? estranei : partner).map((x) => x.testo));
       const giaDetta = (t) => !!t && parti(capo.brand).length > 1 && !brandDiverso(parti(capo.brand).slice(1).join(" "), t.partner);
-      if (!brandOk && trovata && !giaDetta(trovata)) throw proponi(capo.brand, trovata, estranei[0].testo);
+      if (!brandOk && trovata && estranei.length && !giaDetta(trovata)) throw proponi(capo.brand, trovata, estranei[0].testo);
       // Un altro brand si propone solo se è scritto chiaro, il brand dichiarato non si legge e la ricerca ha davvero risposto.
       const certo = estranei.find((x) => x.certa !== false);
       if (!brandOk && !trovata && !muto && certo && !brandLetto && parti(capo.brand).length < 2)
@@ -125,12 +129,12 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore, r
       const puliti = (elenco) => (elenco ?? []).filter((a) => a.trim()).slice(0, 3);
       const avvisi = puliti(
         [
-          muto && `Sul capo leggo anche “${estranei[0]?.testo ?? sfuggiti[0]}”: potrebbe essere una collaborazione, ma ora la ricerca non risponde. Riprova tra poco.`,
+          muto && !partner.length && `Sul capo leggo anche “${estranei[0]?.testo ?? sfuggiti[0]}”: potrebbe essere una collaborazione, ma ora la ricerca non risponde. Riprova tra poco.`,
           radar && !scritte && "Ora non riesco a leggere le etichette: se è una collaborazione, indicala tu con Modifica.",
           ...(dati.avvisi ?? []).filter((a) => !SUL_BRAND.test(a)),
         ].filter(Boolean),
       );
-      const collaborazione = statoCollaborazione(capo.brand, giaDetta(trovata) && trovata, meta.tool);
+      const collaborazione = statoCollaborazione(capo.brand, giaDetta(trovata) && trovata, meta.tool, partner.length > 0);
       const ordine = ordineValido(dati.ordine_foto, foto.length);
       const da_sistemare = (dati.da_sistemare ?? []).filter((x) => x.cosa.trim()).slice(0, 3);
       // Le foto non si salvano. Resta la descrizione oggettiva di cosa mostravano, che serve per l'annuncio.
@@ -153,14 +157,15 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore, r
         controlla: problemaNellaStima,
         input: [{ role: "user", content: contestoDomanda(c.capo, c.dettagliVisti, soloStima(c.ultimaStima), oggi()) }, ...recenti, { role: "user", content: messaggio }],
       });
+      const reply = dati.reply.replace(/\*\*(.+?)\*\*/g, "$1"); // la chat mostra testo semplice
       const nuovo = prezzoNuovoDa(meta.tool) ?? c.ultimaStima.prezzo_nuovo;
       const { avvisi = [], da_sistemare = [], collaborazione, ordine_foto, letto } = c.ultimaStima; // cose viste nelle foto: non cambiano con le domande
       const stima = { ...soloStima(dati), avvisi, da_sistemare, ...(collaborazione && { collaborazione }), ...(ordine_foto && { ordine_foto }), ...(letto && { letto }), ...(nuovo && { prezzo_nuovo: nuovo }) };
       await archivio.aggiungiMessaggi(conversationId, [
         { ruolo: "utente", testo: messaggio, stima: null, meta: null },
-        { ruolo: "assistente", testo: dati.reply, stima, meta },
+        { ruolo: "assistente", testo: reply, stima, meta },
       ]);
-      return { conversationId, reply: dati.reply, ...stimaPubblica(stima) };
+      return { conversationId, reply, ...stimaPubblica(stima) };
     },
 
     // Le domande per l'annuncio: le sceglie il modello in base al capo, più quella fissa sul motivo della vendita.

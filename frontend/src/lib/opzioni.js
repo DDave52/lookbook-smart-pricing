@@ -12,6 +12,7 @@ export const MAX_FOTO = 10;
 // Immagini create con l'AI: capi verosimili, senza loghi. Non sono foto né prodotti dei brand.
 export const ESEMPI = [
   { nome: "jeans-levis", categoria: "jeans", brand: "Levi's", stato: "buone condizioni" },
+  { nome: "maglia-uniqlo-jw-anderson", categoria: "maglieria", brand: "Uniqlo", stato: "ottime condizioni" }, // il radar trova la collaborazione dall'etichetta
   { nome: "cardigan-loro-piana", categoria: "maglieria", brand: "Loro Piana", stato: "ottime condizioni" },
   { nome: "blazer-massimo-dutti", categoria: "giacche e cappotti", brand: "Massimo Dutti", stato: "ottime condizioni" },
   { nome: "stivaletti-saint-laurent", categoria: "scarpe", brand: "Saint Laurent", stato: "buone condizioni" },

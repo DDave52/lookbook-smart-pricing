@@ -115,7 +115,7 @@ Senza `DATABASE_URL` le conversazioni restano in memoria fino al riavvio. Per sa
 ## Prove
 ```bash
 cd backend
-npm test                                  # 56 test, senza chiamare OpenAI
+npm test                                  # 57 test, senza chiamare OpenAI
 node ../valutazione/valuta.js stime       # stime con il modello vero (a pagamento)
 node ../valutazione/valuta.js difficili   # 15 casi difficili (a pagamento)
 npm run valuta                            # riscrive la tabella dei risultati
@@ -124,6 +124,8 @@ npm run valuta                            # riscrive la tabella dei risultati
 - 51 stime di prova su 51 valide.
 - 15 casi difficili superati su 15, di cui 2 giudicati leggendo la risposta: foto che non è un capo, istruzioni nascoste, brand
   inventato, collaborazione non dichiarata e altri.
+- Ricerca delle collaborazioni (`valutazione/collaborazioni.js`): 8 vere su 8 riconosciute e 4 nomi estranei su 4 scartati, una prova
+  ciascuno. I nomi sono dati come testo: qui si misura la ricerca, non la lettura dell'etichetta.
 - Tempo mediano di una stima: 5,1 secondi, senza lettura delle etichette e ricerche web.
 
 Tabelle complete in [`valutazione/RISULTATI.md`](valutazione/RISULTATI.md).

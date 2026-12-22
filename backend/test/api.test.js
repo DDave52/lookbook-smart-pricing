@@ -141,6 +141,16 @@ describe("POST /api/valuta: nuova stima", () => {
     expect(dopo.body.collaborazione.stato).toBe("confermata");
   });
 
+  it("radar: se il partner dichiarato si legge sul capo la collaborazione è confermata; la chat non mostra asterischi", async () => {
+    const JW = { partner: "JW Anderson", url: "https://esempio.it/jw", sito: "esempio.it" };
+    const { app, radar } = conRadar([ok, { reply: "Mettilo a **22 €**.", ...STIMA }], [nome("JW ANDERSON")], JW);
+    const r = await request(app).post("/api/valuta").send({ ...CAPO, brand: "Uniqlo x JW Anderson" });
+    expect(radar.cerca).toHaveBeenCalledWith({ brand: "Uniqlo", nomi_sul_capo: ["JW ANDERSON"] });
+    expect(r.body.collaborazione).toMatchObject({ stato: "confermata", sito: "esempio.it" });
+    const dopo = await request(app).post("/api/valuta").set("x-client-id", r.headers["x-client-id"]).send({ azione: "domanda", conversationId: r.body.conversationId, messaggio: "E in una settimana?" });
+    expect(dopo.body.reply).toBe("Mettilo a 22 €.");
+  });
+
   it("radar: chi tiene il suo brand non viene fermato; se la ricerca non risponde c'è un avviso; una linea interna non disturba", async () => {
     const tieni = conRadar([ok], [nome("ZARA"), nome("Benito Antonio")], BUNNY);
     const r = await request(tieni.app).post("/api/valuta").send({ ...CAPO, brand: "Zara", brand_confermato: true });
