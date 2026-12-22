@@ -1,0 +1,58 @@
+[
+  {
+    "nome": "jeans-levis",
+    "categoria": "jeans",
+    "brand": "Levi's",
+    "stato": "buone condizioni",
+    "descrizione": "jeans dritti in denim blu medio con lavaggio vintage naturale e leggere scoloriture sulle cosce, stesi in piano su un tappeto di lana chiaro, orli puliti"
+  },
+  {
+    "nome": "cardigan-loro-piana",
+    "categoria": "maglieria",
+    "brand": "Loro Piana",
+    "stato": "ottime condizioni",
+    "descrizione": "cardigan in cashmere color sabbia, maglia finissima, bottoni in corno, piegato con cura su una sedia di legno chiaro"
+  },
+  {
+    "nome": "blazer-massimo-dutti",
+    "categoria": "giacche e cappotti",
+    "brand": "Massimo Dutti",
+    "stato": "ottime condizioni",
+    "descrizione": "blazer doppiopetto in lino color tabacco, appeso a una gruccia di legno contro un muro bianco"
+  },
+  {
+    "nome": "stivaletti-saint-laurent",
+    "categoria": "scarpe",
+    "brand": "Saint Laurent",
+    "stato": "buone condizioni",
+    "descrizione": "stivaletti alla caviglia in pelle nera liscia, tacco basso e punta affusolata, leggere pieghe d'uso, sul parquet"
+  },
+  {
+    "nome": "giacca-emporio-armani",
+    "categoria": "giacche e cappotti",
+    "brand": "Emporio Armani",
+    "stato": "ottime condizioni",
+    "descrizione": "giacca sartoriale monopetto blu notte in lana fredda, linea morbida, appesa a una gruccia davanti a un armadio di legno"
+  },
+  {
+    "nome": "borsa-bottega-veneta",
+    "categoria": "borse",
+    "brand": "Bottega Veneta",
+    "stato": "ottime condizioni",
+    "descrizione": "borsa a spalla morbida in pelle liscia color cioccolato, forma arrotondata, manico corto, appoggiata su un tavolo di legno"
+  },
+  {
+    "nome": "mocassini-loro-piana",
+    "categoria": "scarpe",
+    "brand": "Loro Piana",
+    "stato": "buone condizioni",
+    "descrizione": "mocassini in camoscio color nocciola con suola bianca sottile, sul pavimento di pietra chiara, luce del mattino"
+  },
+  {
+    "nome": "abito-saint-laurent",
+    "categoria": "vestiti",
+    "brand": "Saint Laurent",
+    "stato": "ottime condizioni",
+    "descrizione": "abito midi nero in crêpe di seta con maniche lunghe, linea essenziale, appeso a una gruccia davanti a una tenda chiara"
+  }
+]

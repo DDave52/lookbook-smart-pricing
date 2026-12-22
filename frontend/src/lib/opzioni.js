@@ -9,14 +9,15 @@ export const STATI = [
   { valore: "nuovo con cartellino", breve: "Cartellino", aiuto: "Mai indossato, cartellino ancora attaccato" },
 ];
 export const MAX_FOTO = 10;
+// Immagini create con l'AI: capi verosimili, senza loghi. Non sono foto né prodotti dei brand.
 export const ESEMPI = [
-  { nome: "jeans", categoria: "jeans", brand: "Levi's", stato: "buone condizioni" },
-  { nome: "cappotto", categoria: "giacche e cappotti", brand: "Zara", stato: "ottime condizioni" },
-  { nome: "sneakers", categoria: "scarpe", brand: "Nike", stato: "discrete condizioni" },
-  { nome: "vestito", categoria: "vestiti", brand: "Zara", stato: "nuovo con cartellino" },
-  { nome: "maglione", categoria: "maglieria", brand: "Benetton", stato: "discrete condizioni" },
-  { nome: "borsa", categoria: "borse", brand: "Furla", stato: "buone condizioni" },
-  { nome: "tshirt", categoria: "t-shirt e top", brand: "H&M", stato: "buone condizioni" },
-  { nome: "camicia", categoria: "camicie", brand: "Ralph Lauren", stato: "ottime condizioni" },
+  { nome: "jeans-levis", categoria: "jeans", brand: "Levi's", stato: "buone condizioni" },
+  { nome: "cardigan-loro-piana", categoria: "maglieria", brand: "Loro Piana", stato: "ottime condizioni" },
+  { nome: "blazer-massimo-dutti", categoria: "giacche e cappotti", brand: "Massimo Dutti", stato: "ottime condizioni" },
+  { nome: "stivaletti-saint-laurent", categoria: "scarpe", brand: "Saint Laurent", stato: "buone condizioni" },
+  { nome: "giacca-emporio-armani", categoria: "giacche e cappotti", brand: "Emporio Armani", stato: "ottime condizioni" },
+  { nome: "borsa-bottega-veneta", categoria: "borse", brand: "Bottega Veneta", stato: "ottime condizioni" },
+  { nome: "mocassini-loro-piana", categoria: "scarpe", brand: "Loro Piana", stato: "buone condizioni" },
+  { nome: "abito-saint-laurent", categoria: "vestiti", brand: "Saint Laurent", stato: "ottime condizioni" },
 ];
 export const euro = (n) => new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);

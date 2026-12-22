@@ -31,7 +31,7 @@ const haStorico = (c) => vendite.filter((v) => v.brand === c.brand.toLowerCase()
 
 async function foto(nome) {
   const e = esempi.find((x) => x.nome === nome);
-  const dati = await readFile(qui(e.valutazione ? `foto/${nome}.jpg` : `../frontend/public/esempi/${nome}.jpg`));
+  const dati = await readFile(qui(`foto/${nome}.jpg`));
   return `data:image/jpeg;base64,${dati.toString("base64")}`;
 }
 

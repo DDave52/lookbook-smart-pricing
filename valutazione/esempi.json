@@ -4,56 +4,64 @@
     "categoria": "jeans",
     "brand": "Levi's",
     "stato": "buone condizioni",
-    "descrizione": "jeans blu dritti in denim, stesi su un letto, pochi segni d'uso"
+    "descrizione": "jeans blu dritti in denim, stesi su un letto, pochi segni d'uso",
+    "valutazione": true
   },
   {
     "nome": "cappotto",
     "categoria": "giacche e cappotti",
     "brand": "Zara",
     "stato": "buone condizioni",
-    "descrizione": "cappotto lungo color cammello appeso a una gruccia"
+    "descrizione": "cappotto lungo color cammello appeso a una gruccia",
+    "valutazione": true
   },
   {
     "nome": "sneakers",
     "categoria": "scarpe",
     "brand": "Nike",
     "stato": "discrete condizioni",
-    "descrizione": "sneakers bianche da ginnastica con suola ingiallita e pieghe sulla punta, sul pavimento di legno"
+    "descrizione": "sneakers bianche da ginnastica con suola ingiallita e pieghe sulla punta, sul pavimento di legno",
+    "valutazione": true
   },
   {
     "nome": "vestito",
     "categoria": "vestiti",
     "brand": "Zara",
     "stato": "nuovo con cartellino",
-    "descrizione": "vestito midi a fiori mai indossato, appeso a una porta"
+    "descrizione": "vestito midi a fiori mai indossato, appeso a una porta",
+    "valutazione": true
   },
   {
     "nome": "maglione",
     "categoria": "maglieria",
     "brand": "Benetton",
     "stato": "discrete condizioni",
-    "descrizione": "maglione di lana bordeaux con pallini di lana visibili, piegato su una sedia"
+    "descrizione": "maglione di lana bordeaux con pallini di lana visibili, piegato su una sedia",
+    "valutazione": true
   },
   {
     "nome": "borsa",
     "categoria": "borse",
     "brand": "Furla",
     "stato": "buone condizioni",
-    "descrizione": "borsa a spalla in pelle nera, piccola, su un tavolo"
+    "descrizione": "borsa a spalla in pelle nera, piccola, su un tavolo",
+    "valutazione": true
   },
   {
     "nome": "tshirt",
     "categoria": "t-shirt e top",
     "brand": "H&M",
     "stato": "buone condizioni",
-    "descrizione": "t-shirt bianca di cotone stesa su un letto"
+    "descrizione": "t-shirt bianca di cotone stesa su un letto",
+    "valutazione": true
   },
   {
     "nome": "camicia",
     "categoria": "camicie",
     "brand": "Ralph Lauren",
     "stato": "buone condizioni",
-    "descrizione": "camicia azzurra oxford a maniche lunghe appesa a una gruccia"
+    "descrizione": "camicia azzurra oxford a maniche lunghe appesa a una gruccia",
+    "valutazione": true
   },
   {
     "nome": "piumino",

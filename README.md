@@ -20,6 +20,7 @@ Il server è gratuito e si spegne quando nessuno lo usa: la prima richiesta può
 <img src="docs/telefono.jpg" alt="L'app sul telefono" width="420">
 
 I capi nelle immagini sono generati con l'AI: nessuna foto viene da annunci di altri.
+I brand degli esempi servono solo a provare la stima: non sono foto dei loro prodotti e il progetto non è legato a quei marchi.
 
 ## Cosa fa
 - **Stima**: prezzo, forchetta, motivazione e consigli, da 1 a 10 foto.
