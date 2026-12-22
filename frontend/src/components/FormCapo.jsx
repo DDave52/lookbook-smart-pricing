@@ -12,8 +12,10 @@ import SceltaDato from "./SceltaDato.jsx";
 import Vetro from "./Vetro.jsx";
 import s from "./FormCapo.module.css";
 
-// Riconosce lo stesso file anche se lo si sceglie una seconda volta.
-const chiaveDi = (f) => `${f.name ?? ""}|${f.size}`;
+// Riconosce lo stesso file se lo si sceglie una seconda volta. Conta il peso esatto e non il nome: Safari converte le foto HEIC
+// dell'iPhone e a ogni scelta aggiunge al nome un codice diverso. Il nome serve solo se il file è ancora vuoto.
+const ESEMPIO = "esempio";
+const chiaveDi = (f) => (!f.name ? ESEMPIO : f.size ? `peso ${f.size}` : `nome ${f.name}`);
 const VUOTO = { categoria: "", brand: "", con: "", stato: "", foto: [] };
 // Il brand e chi ha collaborato si scrivono in due campi e viaggiano in uno: "Zara x Bad Bunny".
 const dividi = (brand) => {
@@ -262,7 +264,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
         <p className={s.consiglio} role="status">{!piene ? "Ancora nessuna foto pronta." : piene < MAX_FOTO ? `${piene} di ${MAX_FOTO} foto. ${piene > 1 ? "Trascinale per cambiare l’ordine." : "Retro, etichetta e difetti rendono la stima più precisa."}` : `${piene} foto, sei al massimo.`}</p>
         {avvisoArrivo}
         {avvisoFoto}
-        {!arrivo.length && piene < MAX_FOTO && capo.foto.some((f) => !(origine.current.get(f) ?? "|").startsWith("|")) && (
+        {!arrivo.length && piene < MAX_FOTO && capo.foto.some((f) => (origine.current.get(f) ?? ESEMPIO) !== ESEMPIO) && (
           <details className={s.mancano}>
             <summary>Ne avevi scelte di più?</summary>
             <p>Le foto ancora su iCloud a volte non vengono passate al sito. Aprile nell’app Foto e aspetta che si scarichino, poi tocca + e risceglile tutte: aggiungo solo quelle che mancano.</p>
