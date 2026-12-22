@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import s from "./Attesa.module.css";
 
-const TESTI = { stima: "Guardo la foto e cerco vendite simili. Di solito bastano 10 secondi.", apro: "Riapro la conversazione…" };
+const TESTI = { stima: "Guardo la foto e cerco il prezzo da nuovo. Di solito bastano 15 secondi.", apro: "Riapro la conversazione…" };
 
 export default function Attesa({ tipo }) {
   const [lunga, setLunga] = useState(false);
   useEffect(() => {
-    const t = setTimeout(() => setLunga(true), 12_000);
+    const t = setTimeout(() => setLunga(true), 20_000);
     return () => clearTimeout(t);
   }, []);
   return (

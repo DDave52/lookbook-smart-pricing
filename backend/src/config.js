@@ -9,5 +9,11 @@ export const LIMITI = {
   cronologia: 12, // messaggi recenti rimandati al modello
   giriTool: 2,
   timeoutMs: 45_000,
+  descrizione: 80,
+  ricerchePerStima: 1,
+  timeoutRicercaMs: 20_000,
   richiesteOgni15Min: 30,
 };
+// Siti di annunci tra privati: esclusi dalla ricerca web. I loro termini vietano la lettura automatica e i prezzi sono di
+// capi usati, non di listino.
+export const MARKETPLACE = ["vinted.it", "vinted.com", "subito.it", "wallapop.com", "ebay.it", "ebay.com", "depop.com", "vestiairecollective.com", "vestiairecollective.it"];

@@ -2,7 +2,7 @@ import { euro } from "../lib/opzioni.js";
 import s from "./Risultato.module.css";
 
 export default function Risultato({ capo, foto, stima }) {
-  const { suggested_price: prezzo, range, motivation, selling_tips: consigli } = stima;
+  const { suggested_price: prezzo, range, motivation, selling_tips: consigli, prezzo_nuovo: nuovo } = stima;
   const posizione = range.max > range.min ? ((prezzo - range.min) / (range.max - range.min)) * 100 : 50;
   return (
     <section className={s.risultato}>
@@ -20,6 +20,12 @@ export default function Risultato({ capo, foto, stima }) {
       <div className={s.testi}>
         <h2>Perché questo prezzo</h2>
         <p>{motivation}</p>
+        {nuovo && (
+          <p className={s.nuovo}>
+            Da nuovo costa <strong>{euro(nuovo.prezzo)}</strong>, secondo{" "}
+            <a href={nuovo.url} target="_blank" rel="noopener noreferrer nofollow">{nuovo.sito}</a>.
+          </p>
+        )}
         <h2>Per venderlo prima</h2>
         <ul>{consigli.map((c) => <li key={c}>{c}</li>)}</ul>
         <p className={s.nota}>È una stima dell’AI, non una garanzia di vendita. Lo storico delle vendite LookBook usato qui è simulato.</p>

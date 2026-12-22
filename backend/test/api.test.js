@@ -1,11 +1,13 @@
 import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
+import { prezzoVerificato } from "../src/ai/ricercaNuovo.js";
 import { creaModello } from "../src/ai/client.js";
 import { OutputStima } from "../src/ai/schema.js";
 import { creaApp } from "../src/app.js";
 import { creaArchivioMemoria } from "../src/db/archivioMemoria.js";
 import { creaServizio } from "../src/services/valutazione.js";
 import { creaEsecutoreTool } from "../src/tools/index.js";
+import { creaPrezzoDaNuovo } from "../src/tools/prezzoDaNuovo.js";
 import { stagionalita } from "../src/tools/stagionalita.js";
 import { storicoPrezzi } from "../src/tools/storicoPrezzi.js";
 
@@ -146,5 +148,52 @@ describe("ciclo con OpenAI (client finto)", () => {
     expect(r.dati).toEqual(ok);
     expect(JSON.stringify(parse.mock.calls.at(-1)[0].input)).not.toContain("parsed_arguments");
     expect(parse.mock.calls.every(([p]) => p.store === false)).toBe(true);
+  });
+});
+
+describe("prezzo da nuovo", () => {
+  const pagina = "https://www.levi.com/IT/it_IT/jeans-501/p/005010114";
+  const capo = { brand: "Levi's", categoria: "jeans", descrizione: "501 Original blu uomo" };
+  const ricerca = (trovato) => ({ nome: "finto", cerca: vi.fn(async () => ({ trovato, ricerche: 1, token: { input: 1, output: 1 } })) });
+
+  it("accetta solo prezzi certi, letti in pagine davvero visitate e fuori dai marketplace", () => {
+    const viste = new Set([pagina, "https://www.vinted.it/items/1"]);
+    expect(prezzoVerificato({ certo: true, prezzo: 110, url: pagina + "?utm=x" }, viste)).toEqual({ prezzo: 110, url: pagina, sito: "levi.com" });
+    expect(prezzoVerificato({ certo: false, prezzo: 110, url: pagina }, viste)).toBeNull();
+    expect(prezzoVerificato({ certo: true, prezzo: 110, url: "https://www.levi.com/altra" }, viste)).toBeNull();
+    expect(prezzoVerificato({ certo: true, prezzo: 20, url: "https://www.vinted.it/items/1" }, viste)).toBeNull();
+    expect(prezzoVerificato({ certo: true, prezzo: null, url: pagina }, viste)).toBeNull();
+    expect(prezzoVerificato({ certo: true, prezzo: 110, url: "javascript:alert(1)" }, viste)).toBeNull();
+  });
+
+  it("riusa la ricerca per un giorno", async () => {
+    let ora = 0;
+    const r = ricerca(null);
+    const cerca = creaPrezzoDaNuovo(r, { adesso: () => ora });
+    await cerca(capo);
+    expect((await cerca({ ...capo, brand: "LEVI'S" })).riservato.ricerche).toBe(0);
+    ora = 25 * 60 * 60 * 1000;
+    await cerca(capo);
+    expect(r.cerca).toHaveBeenCalledTimes(2);
+  });
+
+  it("il valutatore vede solo il numero; la risposta porta la fonte e la conserva nelle domande", async () => {
+    const chiamata = { type: "function_call", name: "prezzo_da_nuovo", call_id: "c1", arguments: JSON.stringify(capo) };
+    const parse = vi.fn().mockResolvedValueOnce({ output: [chiamata] }).mockResolvedValueOnce({ output: [], output_parsed: ok }).mockResolvedValueOnce({ output: [], output_parsed: { reply: "Sì", ...STIMA } });
+    const modello = creaModello({ modello: "m", openai: { responses: { parse } } });
+    const trovato = { prezzo: 110, url: pagina, sito: "levi.com" };
+    const app = creaApp({ servizio: creaServizio({ modello, archivio: creaArchivioMemoria(), prezzoDaNuovo: creaPrezzoDaNuovo(ricerca(trovato)) }), origine: "x" });
+    const r = await request(app).post("/api/valuta").send(CAPO);
+    expect(r.body.prezzo_nuovo).toEqual(trovato);
+    const d = await request(app).post("/api/valuta").set("x-client-id", r.headers["x-client-id"]).send({ conversationId: r.body.conversationId, messaggio: "E a 25?" });
+    expect(d.body.prezzo_nuovo).toEqual(trovato);
+    const inviato = JSON.stringify(parse.mock.calls);
+    expect(inviato).toMatch(/prezzo_da_nuovo\\+":110/); // dentro l'output del tool, che è JSON in una stringa
+    expect(inviato).not.toContain("levi.com");
+  });
+
+  it("se la ricerca fallisce la stima può proseguire", async () => {
+    const esegui = creaEsecutoreTool(creaArchivioMemoria(), creaPrezzoDaNuovo({ cerca: async () => { throw new Error("lenta"); } }));
+    expect(await esegui("prezzo_da_nuovo", JSON.stringify(capo))).toHaveProperty("errore");
   });
 });

@@ -18,3 +18,5 @@
 .nota { font-size: 0.88rem; color: var(--tenue); margin-top: 0.6rem; }
 @keyframes entra { from { transform: translateY(-14px) rotate(-1.5deg); opacity: 0; } }
 @media (max-width: 720px) { .risultato { grid-template-columns: 1fr; } .cartellino { max-width: 22rem; width: 100%; margin: 0 auto; } }
+.nuovo { padding: 0.55rem 0.8rem; border-left: 3px solid var(--filo); background: color-mix(in srgb, var(--denim) 6%, transparent); }
+.nuovo a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
