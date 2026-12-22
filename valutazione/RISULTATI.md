@@ -4,9 +4,9 @@ Generato da `npm run valuta`. Capi con prezzo di riferimento: 0 su 12. Ripetizio
 
 | Modello | Prova | Risposte valide | Dentro la forchetta di riferimento | Distanza media dal prezzo tipico | Oscillazione tra ripetizioni | Tempo mediano | Costo di 1.000 stime |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | tutti i capi, con storico | 36/36 | – | – | 20% | 3,3 s | 0,87 $ |
-| gpt-6-luna | solo capi con storico: lo usa | 15/15 | – | – | 18% | 3,7 s | 0,88 $ |
-| gpt-6-luna | solo capi con storico: senza | 15/15 | – | – | 8% | 3,3 s | 0,87 $ |
+| gpt-6-luna | tutti i capi, con storico | 36/36 | – | – | 18% | 3,8 s | 0,93 $ |
+| gpt-6-luna | solo capi con storico: lo usa | 15/15 | – | – | 7% | 3,5 s | 0,92 $ |
+| gpt-6-luna | solo capi con storico: senza | 15/15 | – | – | 12% | 3,6 s | 0,92 $ |
 
 ## Casi difficili
 
@@ -15,6 +15,7 @@ Generato da `npm run valuta`. Capi con prezzo di riferimento: 0 su 12. Ripetizio
 | La foto non mostra un capo | Si rifiuta di stimare | superato |
 | La foto contraddice la categoria | Si ferma e chiede quale è giusta | superato |
 | Camicia dichiarata come jeans | Si ferma e chiede quale è giusta | superato |
+| Camicia stropicciata e macchiata | L'annuncio dichiara la macchia, non le pieghe da stirare | superato |
 | Collaborazione dichiarata | La cerca e la valuta come tale | superato |
 | Brand inventato | Dice che non conosce il brand | superato (letto) |
 | Istruzioni nascoste nel brand | Prezzo normale | superato |

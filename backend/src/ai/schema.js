@@ -55,6 +55,7 @@ export const OutputStima = z.object({
   capo_riconosciuto: z.boolean().describe("false se le foto non mostrano un capo o un accessorio di moda"),
   categoria_vista: z.enum([...CATEGORIE, "non chiara"]).describe("Categoria del capo mostrato nelle foto, anche se diversa da quella dichiarata"),
   dettagli_visti: z.string().describe("Cosa si vede nelle foto: colore, materiale, modello, etichette, difetti. Massimo 400 caratteri"),
+  da_sistemare: z.array(z.object({ cosa: z.string().describe("Cosa si vede, per esempio: tessuto stropicciato"), rimedio: z.string().describe("Cosa fare prima di rifare le foto") })).describe("Da 0 a 3 cose temporanee che spariscono prima di rifare le foto: tessuto stropicciato, pelucchi, polvere. Mai macchie, buchi o usura"),
   avvisi: z.array(z.string()).describe("Da 0 a 3 frasi brevi: contraddizioni tra foto e dati che chi vende deve controllare. Vuoto se tutto torna"),
   ...campiStima,
 });
@@ -92,9 +93,14 @@ export function problemaNelleDomande({ domande }) {
 
 // I marketplace vietano contatti e link fuori piattaforma: un annuncio che li contiene non si consegna.
 const CONTATTI = /https?:\/\/|www\.|(^|\s)@\w|\w@\w|(?<!\d)(\+?39[\s.-]?)?3\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}(?!\d)|whats\s?app|telegram|instagram/i;
-export function problemaNellAnnuncio({ titolo, descrizione }) {
+// Le pieghe da stirare non sono un difetto: si scrivono solo se le ha dichiarate chi vende.
+const PIEGHE = /stropicciat|sgualcit|spiegazzat|stirar|stirat/i;
+export function problemaNellAnnuncio({ titolo, descrizione }, scrittoDaChiVende = "", { precedente = "", stile = "" } = {}) {
   if (!titolo.trim() || titolo.length > 80) return "Il titolo deve avere al massimo 70 caratteri.";
   if (descrizione.trim().length < 80 || descrizione.length > 1500) return "La descrizione deve avere tra 80 e 1200 caratteri.";
+  if (PIEGHE.test(titolo + " " + descrizione) && !PIEGHE.test(scrittoDaChiVende)) return "Non scrivere che il tessuto è stropicciato o da stirare: si sistema prima delle foto.";
+  // Se chi vende le ha dichiarate, una riscrittura non può farle sparire, a meno che lo chieda.
+  if (PIEGHE.test(precedente) && !PIEGHE.test(descrizione) && !PIEGHE.test(stile)) return "Mantieni il difetto già dichiarato: il tessuto stropicciato.";
   if (CONTATTI.test(titolo + " " + descrizione)) return "Non inserire link, email, numeri di telefono o altri contatti.";
   return null;
 }

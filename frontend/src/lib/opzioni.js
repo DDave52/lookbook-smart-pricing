@@ -8,7 +8,7 @@ export const STATI = [
   { valore: "nuovo senza cartellino", breve: "Nuovo", aiuto: "Mai indossato, senza cartellino" },
   { valore: "nuovo con cartellino", breve: "Cartellino", aiuto: "Mai indossato, cartellino ancora attaccato" },
 ];
-export const MAX_FOTO = 8;
+export const MAX_FOTO = 10;
 export const ESEMPI = [
   { nome: "jeans", categoria: "jeans", brand: "Levi's", stato: "buone condizioni" },
   { nome: "cappotto", categoria: "giacche e cappotti", brand: "Zara", stato: "ottime condizioni" },

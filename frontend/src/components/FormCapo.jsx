@@ -6,6 +6,7 @@ import Attesa from "./Attesa.jsx";
 import Errore from "./Errore.jsx";
 import Icona from "./Icona.jsx";
 import Lente from "./Lente.jsx";
+import SceltaFoto from "./SceltaFoto.jsx";
 import SceltaCategoria from "./SceltaCategoria.jsx";
 import Sfondo from "./Sfondo.jsx";
 import Vetro from "./Vetro.jsx";
@@ -18,7 +19,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
   const [capo, setCapo] = useState(VUOTO);
   const [scelta, setScelta] = useState(0); // foto mostrata in grande
   const [erroreFoto, setErroreFoto] = useState(null);
-  const [nota, setNota] = useState(null);
+  const [troppe, setTroppe] = useState(null); // file in attesa di scelta
   const [trascina, setTrascina] = useState(false);
   const palco = useRef(null);
   const esito = useRef(null);
@@ -40,16 +41,20 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
   function togli(i) {
     const resta = () => setCapo((c) => ({ ...c, foto: c.foto.filter((_, j) => j !== i) }));
     setScelta(0);
-    setNota(null);
     piene === 1 ? transizione(resta) : resta();
   }
 
-  async function carica(elenco, campi) {
-    const file = [...elenco].slice(0, MAX_FOTO - (campi ? 0 : piene));
+  // Troppe foto: non se ne scarta nessuna di nascosto, si sceglie quali tenere.
+  function scegliFile(elenco) {
+    const file = [...elenco];
     if (!file.length || inAttesa) return;
-    const inPiu = elenco.length - file.length;
+    if (file.length > MAX_FOTO - piene) setTroppe(file);
+    else carica(file);
+  }
+
+  async function carica(file, campi) {
+    setTroppe(null);
     setErroreFoto(null);
-    setNota(inPiu > 0 ? `Il massimo è ${MAX_FOTO} foto: ho tenuto le prime e lasciato fuori ${inPiu === 1 ? "l’ultima" : `le altre ${inPiu}`}.` : null);
     try {
       // Un file che non si apre non deve far perdere gli altri.
       const esiti = await Promise.allSettled(file.map((f) => ridimensiona(f)));
@@ -86,7 +91,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
   const trascinabile = {
     onDragOver: (e) => { e.preventDefault(); setTrascina(true); },
     onDragLeave: () => setTrascina(false),
-    onDrop: (e) => { e.preventDefault(); setTrascina(false); carica(e.dataTransfer.files); },
+    onDrop: (e) => { e.preventDefault(); setTrascina(false); scegliFile(e.dataTransfer.files); },
   };
   const ingresso = (
     <input
@@ -97,22 +102,24 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
       disabled={inAttesa}
       aria-label={piene ? "Aggiungi altre foto" : "Scegli le foto del capo"}
       aria-describedby={erroreFoto ? "errore-foto" : undefined}
-      onChange={(e) => { carica(e.target.files); e.target.value = ""; }}
+      onChange={(e) => { scegliFile(e.target.files); e.target.value = ""; }}
     />
   );
+  const scelteFoto = troppe && <SceltaFoto file={troppe} posti={MAX_FOTO - piene} onConferma={(f) => carica(f)} onAnnulla={() => setTroppe(null)} />;
   const avvisoFoto = erroreFoto && <p id="errore-foto" className={s.errore} role="alert">{erroreFoto}</p>;
 
   if (!piene)
     return (
       <div className={s.apertura} {...trascinabile}>
         <Sfondo />
+        {scelteFoto}
         <div className={s.invito}>
           <h1 ref={titolo} tabIndex={-1}>Quanto vale il tuo capo?</h1>
-          <p>Aggiungi fino a {MAX_FOTO} foto. Ti dico a quanto venderlo e ti scrivo l’annuncio.</p>
+          <p>Fotografalo. Ti dico a quanto venderlo e ti scrivo l’annuncio.</p>
           <Vetro come="label" forza={110} sfoca={1.2} className={`${s.scatta} ${trascina ? s.sopra : ""}`}>
             {ingresso}
             <Icona nome="foto" />
-            <span>{trascina ? "Lasciale qui" : "Scegli le foto"}</span>
+            <span>{trascina ? "Lasciale qui" : `Scegli fino a ${MAX_FOTO} foto`}</span>
           </Vetro>
           {avvisoFoto}
         </div>
@@ -136,6 +143,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
   return (
     <form className={s.form} onSubmit={(e) => { e.preventDefault(); manda(); }} aria-busy={inAttesa}>
       <Sfondo foto={capo.foto[0]} tenue />
+      {scelteFoto}
       <div className={s.lato}>
         <div ref={palco} className={`${s.palco} ${trascina ? s.sopra : ""}`} {...trascinabile}>
           <img className={s.grande} src={grande} alt="Foto del capo" width="900" height="1100" />
@@ -151,7 +159,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo }) {
           ))}
           {piene < MAX_FOTO && <li><label className={s.altra}>{ingresso}<Icona nome="piu" /></label></li>}
         </ul>
-        <p className={s.consiglio} role="status">{nota ?? (piene < MAX_FOTO ? `${piene} di ${MAX_FOTO} foto. Retro, etichetta e difetti rendono la stima più precisa.` : `${piene} foto, sei al massimo.`)}</p>
+        <p className={s.consiglio} role="status">{piene < MAX_FOTO ? `${piene} di ${MAX_FOTO} foto. Retro, etichetta e difetti rendono la stima più precisa.` : `${piene} foto, sei al massimo.`}</p>
         {avvisoFoto}
       </div>
 

@@ -29,7 +29,7 @@ function Copia({ testo, etichetta }) {
 }
 
 // "Crea l'annuncio": domande scelte dall'agente, risposte scritte o dettate, testo da copiare e da riscrivere con uno stile.
-export default function Annuncio({ ultimo, domande, attesa, errore, onDomande, onChiudi, onScrivi }) {
+export default function Annuncio({ ultimo, domande, daSistemare, attesa, errore, onDomande, onChiudi, onScrivi }) {
   const [risposte, setRisposte] = useState({});
   const [altro, setAltro] = useState("");
   const inizio = useRef(null);
@@ -58,6 +58,17 @@ export default function Annuncio({ ultimo, domande, attesa, errore, onDomande, o
   return (
     <section className={`foglio ${s.annuncio}`} aria-labelledby="titolo-annuncio">
       <h2 id="titolo-annuncio">{ultimo ? "Il tuo annuncio" : "Pronto a pubblicarlo?"}</h2>
+
+      {daSistemare?.length > 0 && (
+        <div className={s.sistema} role="note">
+          <h3>Prima di pubblicare, sistema il capo e rifai le foto</h3>
+          <ul>{daSistemare.map((x) => <li key={x.cosa}>{x.cosa}. {x.rimedio}</li>)}</ul>
+          <p>Nell’annuncio non lo scrivo, perché si risolve. Le foto da pubblicare però devono mostrarlo a posto.</p>
+          {ultimo && !domande && (
+            <button type="button" className="secondario" disabled={occupato} onClick={() => riscrivi(`Questo resta, dichiaralo come difetto: ${daSistemare.map((x) => x.cosa).join(", ")}`.slice(0, 200))}>Non si sistema: scrivilo nell’annuncio</button>
+          )}
+        </div>
+      )}
 
       {!ultimo && !domande && (
         <>

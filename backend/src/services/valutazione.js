@@ -11,7 +11,7 @@ export const DOMANDA_MOTIVO = { testo: "Come mai lo vendi?", esempio: "Non lo me
 
 // DTO: cosa esce verso il front end. Restano fuori i dati interni (cosa ha visto il modello, token, strumenti).
 const soloStima = ({ suggested_price, range, motivation, selling_tips }) => ({ suggested_price, range, motivation, selling_tips });
-const stimaPubblica = (s) => s && { ...soloStima(s), ...(s.prezzo_nuovo && { prezzo_nuovo: s.prezzo_nuovo }), ...(s.avvisi?.length && { avvisi: s.avvisi }) };
+const stimaPubblica = (s) => s && { ...soloStima(s), ...(s.prezzo_nuovo && { prezzo_nuovo: s.prezzo_nuovo }), ...(s.avvisi?.length && { avvisi: s.avvisi }), ...(s.da_sistemare?.length && { da_sistemare: s.da_sistemare }) };
 const annuncioPubblico = (a) => a && { titolo: a.titolo, descrizione: a.descrizione, risposte: a.risposte, stile: a.stile ?? null };
 
 // Il prezzo da nuovo trovato dalla ricerca, con la pagina da cui viene.
@@ -44,7 +44,7 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
     if (!c) throw nonTrovata();
     const primaStima = c.messaggi.find((m) => m.stima)?.stima;
     const dettoInChat = c.messaggi.filter((m) => m.ruolo === "utente").map((m) => m.testo);
-    return { ...c, dettoInChat, dettagliVisti: primaStima?.dettagli_visti ?? null, ultimaStima: c.messaggi.findLast((m) => m.stima)?.stima };
+    return { ...c, dettoInChat, dettagliVisti: primaStima?.dettagli_visti ?? null, daSistemare: primaStima?.da_sistemare ?? [], ultimaStima: c.messaggi.findLast((m) => m.stima)?.stima };
   }
 
   const azioni = {
@@ -61,9 +61,11 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
       if (!confermata && vista && vista !== "non chiara" && vista !== capo.categoria)
         throw new ErroreApp(409, "categoria_diversa", `Hai scelto “${capo.categoria}”, ma nelle foto vedo “${vista}”. Qual è quella giusta?`, { categoria_vista: vista });
       const nuovo = prezzoNuovoDa(meta.tool);
-      const avvisi = (dati.avvisi ?? []).filter((a) => a.trim()).slice(0, 3);
+      const puliti = (elenco) => (elenco ?? []).filter((a) => a.trim()).slice(0, 3);
+      const avvisi = puliti(dati.avvisi);
+      const da_sistemare = (dati.da_sistemare ?? []).filter((x) => x.cosa.trim()).slice(0, 3);
       // Le foto non si salvano. Resta la descrizione oggettiva di cosa mostravano, che serve per l'annuncio.
-      const stima = { ...soloStima(dati), dettagli_visti: dati.dettagli_visti.slice(0, 600), avvisi, ...(nuovo && { prezzo_nuovo: nuovo }) };
+      const stima = { ...soloStima(dati), dettagli_visti: dati.dettagli_visti.slice(0, 600), avvisi, da_sistemare, ...(nuovo && { prezzo_nuovo: nuovo }) };
       const conversationId = await archivio.creaConversazione({ proprietario, capo, messaggi: [{ ruolo: "assistente", testo: null, stima, meta }] });
       return { conversationId, ...stimaPubblica(stima) };
     },
@@ -83,7 +85,7 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
         input: [{ role: "user", content: contestoDomanda(c.capo, c.dettagliVisti, soloStima(c.ultimaStima), oggi()) }, ...recenti, { role: "user", content: messaggio }],
       });
       const nuovo = prezzoNuovoDa(meta.tool) ?? c.ultimaStima.prezzo_nuovo;
-      const stima = { ...soloStima(dati), avvisi: c.ultimaStima.avvisi ?? [], ...(nuovo && { prezzo_nuovo: nuovo }) };
+      const stima = { ...soloStima(dati), avvisi: c.ultimaStima.avvisi ?? [], da_sistemare: c.ultimaStima.da_sistemare ?? [], ...(nuovo && { prezzo_nuovo: nuovo }) };
       await archivio.aggiungiMessaggi(conversationId, [
         { ruolo: "utente", testo: messaggio, stima: null, meta: null },
         { ruolo: "assistente", testo: dati.reply, stima, meta },
@@ -100,7 +102,7 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
         schema: OutputDomande,
         nomeSchema: "domande",
         controlla: problemaNelleDomande,
-        input: [{ role: "user", content: messaggioAnnuncio("domande", { capo: c.capo, dettagliVisti: c.dettagliVisti, dettoInChat: c.dettoInChat }) }],
+        input: [{ role: "user", content: messaggioAnnuncio("domande", { capo: c.capo, dettagliVisti: c.dettagliVisti, daSistemare: c.daSistemare, dettoInChat: c.dettoInChat }) }],
       });
       return { conversationId, domande: [...dati.domande.map(({ testo, esempio }) => ({ testo, esempio })), DOMANDA_MOTIVO] };
     },
@@ -114,18 +116,20 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore })
       const precedente = stile ? fatti.at(-1)?.annuncio : undefined;
       if (stile && !precedente) throw new ErroreApp(400, "dati_non_validi", "Prima scrivi l'annuncio, poi puoi chiedere di modificarlo.");
       const daUsare = risposte.filter((r) => r.risposta);
+      const scritto = [...daUsare.map((r) => r.risposta), ...c.dettoInChat, stile, precedente?.descrizione].join(" ");
       const { dati, meta } = await generaControllata({
         istruzioni: SYSTEM_ANNUNCIO,
         tool: [],
         schema: OutputAnnuncio,
         nomeSchema: "annuncio",
-        controlla: problemaNellAnnuncio,
+        controlla: (d) => problemaNellAnnuncio(d, scritto, { precedente: precedente?.descrizione, stile }),
         input: [
           {
             role: "user",
             content: messaggioAnnuncio("annuncio", {
               capo: c.capo,
               dettagliVisti: c.dettagliVisti,
+              daSistemare: c.daSistemare,
               dettoInChat: c.dettoInChat,
               risposte: daUsare,
               precedente: precedente && { titolo: precedente.titolo, descrizione: precedente.descrizione },

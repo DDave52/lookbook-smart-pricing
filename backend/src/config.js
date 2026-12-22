@@ -16,8 +16,8 @@ export const AZIONI = ["stima", "domanda", "domande", "annuncio", "trascrivi"];
 export const LIMITI = {
   brand: 60,
   messaggio: 500,
-  foto: 8,
-  fotoBase64: 1_200_000, // circa 0,9 MB per foto, già rimpicciolita nel browser
+  foto: 10,
+  fotoBase64: 1_000_000, // circa 0,7 MB per foto, già rimpicciolita nel browser
   corpoRichiesta: "10mb",
   audioBase64: 1_400_000, // circa 1 MB: un minuto di voce compressa
   risposta: 500,

@@ -16,6 +16,7 @@ import { pocaTrasparenza, scegliVetro, vetroAttivo } from "./lib/vetro.js";
 
 export default function App() {
   const { conversazione, cronologia, attesa, errore, valuta, chiedi, domande, chiediDomande, chiudiDomande, scriviAnnuncio, apri, ricomincia } = useValutazione();
+  const [giro, setGiro] = useState(0);
   const [vetro, setVetro] = useState(vetroAttivo);
   const titolo = useRef(null);
   const prima = useRef(undefined);
@@ -33,6 +34,15 @@ export default function App() {
     prima.current = id;
   }, [id]);
 
+  function vaiHome(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // nuova scheda: ci pensa il browser
+    e.preventDefault();
+    if (attesa) return;
+    setGiro((g) => g + 1); // svuota anche il modulo
+    ricomincia();
+    scrollTo(0, 0);
+  }
+
   function provaPrezzo(prezzo) {
     document.getElementById("chat")?.scrollIntoView({ block: "center", behavior: "smooth" });
     chiedi(`E se lo metto a ${euro(prezzo)}?`);
@@ -41,7 +51,7 @@ export default function App() {
   return (
     <>
       <header className={s.testata}>
-        <Vetro forza={36} sfoca={4} className={`chiaro ${s.marchio}`} translate="no">LookBook</Vetro>
+        <Vetro come="a" href={location.pathname} forza={36} sfoca={4} className={`chiaro ${s.marchio}`} onClick={vaiHome} translate="no" aria-label="LookBook, torna alla home">LookBook</Vetro>
         <div>
           {altre.length > 0 && <Storico voci={altre} onApri={apri} disabilitato={!!attesa} />}
           {conversazione && (
@@ -67,14 +77,15 @@ export default function App() {
               attesa={attesa}
               errore={erroreDi("domande") ?? erroreDi("annuncio")}
               domande={domande}
+              daSistemare={stima.da_sistemare}
               onDomande={chiediDomande}
               onChiudi={chiudiDomande}
               onScrivi={scriviAnnuncio}
             />
-            <Chat key={id} messaggi={conversazione.messaggi} attesa={attesa} errore={erroreDi("risposta")} onChiedi={chiedi} />
+            <Chat key={id} prezzo={conversazione.messaggi.find((m) => m.stima)?.stima.suggested_price} messaggi={conversazione.messaggi} attesa={attesa} errore={erroreDi("risposta")} onChiedi={chiedi} />
           </div>
         ) : (
-          <FormCapo onValuta={valuta} attesa={attesa} errore={erroreDi("stima")} titolo={titolo} />
+          <FormCapo key={giro} onValuta={valuta} attesa={attesa} errore={erroreDi("stima")} titolo={titolo} />
         )}
       </main>
 

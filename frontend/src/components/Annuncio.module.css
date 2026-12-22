@@ -25,3 +25,7 @@
 .link { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--raso); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .nota { font-size: 0.92rem; color: var(--tenue); }
 @media (max-width: 760px) { .testo { grid-template-columns: minmax(0, 1fr); } .scheda { padding: 1.1rem; } }
+.sistema { display: grid; justify-items: start; gap: 0.6rem; padding: 1.2rem 1.35rem; border-radius: 1.4rem; background: #ffe9b8; color: #4a3000; }
+.sistema h3 { font-size: 1.3rem; }
+.sistema ul { padding-left: 1.1rem; font-weight: 600; }
+.sistema :global(.secondario) { margin-top: 0.3rem; color: var(--inchiostro); }

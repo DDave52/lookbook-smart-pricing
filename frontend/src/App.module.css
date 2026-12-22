@@ -2,7 +2,7 @@
 .testata::before { content: ""; position: absolute; z-index: -1; inset: -2rem 0 auto; height: 6.6rem; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); mask: linear-gradient(#000 45%, transparent); }
 .testata > * { pointer-events: auto; }
 .testata > div:last-child { display: flex; gap: 0.6rem; }
-.marchio { display: grid; place-items: center; min-height: 48px; padding: 0 1.25rem; font-size: 1.2rem; font-weight: 720; letter-spacing: -0.03em; }
+.marchio { display: grid; place-items: center; min-height: 48px; padding: 0 1.25rem; font-size: 1.2rem; font-weight: 720; letter-spacing: -0.03em; color: inherit; text-decoration: none; }
 .nuova { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; }
 .pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); max-width: 74rem; margin: 0 auto; padding: 6rem clamp(0.75rem, 3vw, 2rem) 3rem; }
 .avviso { position: fixed; z-index: 9; top: 5rem; left: 50%; width: min(32rem, calc(100vw - 1.5rem)); transform: translateX(-50%); background: #fff; }

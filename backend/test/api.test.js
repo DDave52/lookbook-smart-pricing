@@ -49,7 +49,7 @@ describe("POST /api/valuta: nuova stima", () => {
     ["brand vuoto", { brand: "  " }],
     ["stato fuori elenco", { stato: "buono" }],
     ["nessuna foto", { foto: [] }],
-    ["nove foto", { foto: Array(9).fill(FOTO) }],
+    ["undici foto", { foto: Array(11).fill(FOTO) }],
     ["azione sconosciuta", { azione: "cancella" }],
     ["categoria fuori elenco", { categoria: "barche" }],
     ["file non immagine", { foto: ["data:application/pdf;base64,AAAA"] }],
@@ -99,11 +99,16 @@ describe("POST /api/valuta: nuova stima", () => {
     expect((await request(app).post("/api/valuta").send(CAPO)).status).toBe(200);
   });
 
-  it("accetta otto foto pesanti", async () => {
+  it("accetta dieci foto pesanti", async () => {
     const { app, genera } = prepara([ok]);
-    const pesante = "data:image/jpeg;base64," + "A".repeat(1_190_000);
-    expect((await request(app).post("/api/valuta").send({ ...CAPO, foto: Array(8).fill(pesante) })).status).toBe(200);
-    expect(genera.mock.calls[0][0].input[0].content).toHaveLength(9);
+    const pesante = "data:image/jpeg;base64," + "A".repeat(990_000);
+    expect((await request(app).post("/api/valuta").send({ ...CAPO, foto: Array(10).fill(pesante) })).status).toBe(200);
+    expect(genera.mock.calls[0][0].input[0].content).toHaveLength(11);
+  });
+
+  it("consegna le cose da sistemare con il rimedio", async () => {
+    const { app } = prepara([{ ...ok, da_sistemare: [{ cosa: "Tessuto stropicciato", rimedio: "Stiralo" }] }]);
+    expect((await request(app).post("/api/valuta").send(CAPO)).body.da_sistemare).toEqual([{ cosa: "Tessuto stropicciato", rimedio: "Stiralo" }]);
   });
 
   it("mostra gli avvisi sulle contraddizioni", async () => {
@@ -278,8 +283,24 @@ describe("annuncio per i marketplace", () => {
   it.each(["Scrivimi su @davide", "mail a@b.it", "tel +39 333 1234567", "su Whats App"])("riconosce un contatto: %s", (t) => {
     expect(problemaNellAnnuncio({ ...ANNUNCIO, descrizione: `${ANNUNCIO.descrizione} ${t}` })).toMatch(/contatti/);
   });
+  it("una riscrittura non fa sparire un difetto già dichiarato", () => {
+    const precedente = "Resta stropicciato.";
+    expect(problemaNellAnnuncio(ANNUNCIO, precedente, { precedente, stile: "Più breve" })).toMatch(/Mantieni/);
+    expect(problemaNellAnnuncio(ANNUNCIO, precedente, { precedente, stile: "togli che è stropicciato" })).toBeNull();
+  });
+
   it("non scambia misure e codici per contatti", () => {
     expect(problemaNellAnnuncio({ ...ANNUNCIO, descrizione: `${ANNUNCIO.descrizione} W30 L32, codice 0050101143456, vita 38 cm` })).toBeNull();
+  });
+
+  it("non scrive che è stropicciato, a meno che lo dica chi vende", async () => {
+    const storto = { ...ANNUNCIO, descrizione: `${ANNUNCIO.descrizione} Il tessuto è stropicciato.` };
+    const { manda, genera } = await conStima([storto, ANNUNCIO, storto]);
+    const r = await manda({ azione: "annuncio", risposte: [] });
+    expect(r.body.annuncio.descrizione).not.toMatch(/stropicciat/);
+    expect(genera).toHaveBeenCalledTimes(3);
+    const detto = await manda({ azione: "annuncio", risposte: [{ domanda: "Difetti?", risposta: "resta stropicciato anche stirato" }] });
+    expect(detto.body.annuncio.descrizione).toMatch(/stropicciat/);
   });
 
   it("rifiuta un annuncio con contatti o troppo corto e ritenta una volta", async () => {
