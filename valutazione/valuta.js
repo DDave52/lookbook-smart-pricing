@@ -158,6 +158,7 @@ che sta in \`difficili.json\`.
 
 ## Come leggerli
 
+- La seconda riga è una parte della prima: le stime diverse sono la somma della prima e della terza.
 - La precisione rispetto al mercato **non è misurata**: i prezzi di riferimento non sono stati raccolti, per questo due colonne sono vuote (–).
 - I capi sono pochi e le foto sono sintetiche: i numeri dicono se l'agente è ragionevole, non quanto sia preciso sul mercato.
 - L'oscillazione è la distanza tra la stima più alta e la più bassa dello stesso capo, in percentuale della media.
