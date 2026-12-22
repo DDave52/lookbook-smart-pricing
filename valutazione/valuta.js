@@ -158,7 +158,7 @@ che sta in \`difficili.json\`.
 
 ## Come leggerli
 
-- I prezzi di riferimento sono prezzi **richiesti** negli annunci, letti a mano su Vinted: non sono prezzi di vendita.
+- La precisione rispetto al mercato **non è misurata**: i prezzi di riferimento non sono stati raccolti, per questo due colonne sono vuote (–).
 - I capi sono pochi e le foto sono sintetiche: i numeri dicono se l'agente è ragionevole, non quanto sia preciso sul mercato.
 - L'oscillazione è la distanza tra la stima più alta e la più bassa dello stesso capo, in percentuale della media.
 - Il costo conta i token della stima, non la lettura delle etichette né le ricerche web di prezzo da nuovo e collaborazioni (10 $ ogni 1.000 ricerche).
