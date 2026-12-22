@@ -21,7 +21,7 @@
 .chiedi { grid-column: 1 / -1; margin: 0.4rem 0 0.5rem; }
 .testi { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
 .testi h2 { font-size: 1.6rem; }
-.testi h2:not(:first-child) { margin-top: 1.3rem; }
+.testi > h2:not(:first-child) { margin-top: 1.3rem; }
 .testi p { max-width: 62ch; }
 .consigli { display: grid; gap: 0.75rem; padding: 0; list-style: none; }
 .consigli li { padding: 0.9rem 1.1rem; border-radius: 1.1rem; background: rgb(255 255 255 / 0.6); }
@@ -29,6 +29,10 @@
 .nuovo a { color: var(--comando); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .avvisi { display: grid; gap: 0.5rem; margin-bottom: 0.6rem; padding: 1.1rem 1.25rem; border-radius: 1.25rem; background: rgb(255 226 222 / 0.85); color: #7e130f; }
 .avvisi :global(.secondario) { justify-self: start; margin-top: 0.3rem; color: var(--inchiostro); }
+.collaborazione { display: grid; gap: 0.4rem; margin-bottom: 0.6rem; padding: 1.1rem 1.25rem; border-radius: 1.25rem; background: rgb(214 240 222 / 0.9); color: #0d3b1f; }
+.collaborazione h2 { font-size: 1.2rem; }
+.collaborazione a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.dubbia { background: rgb(255 226 160 / 0.8); color: #432b00; }
 .avvisi h2 { font-size: 1.2rem; }
 .avvisi ul { padding-left: 1.1rem; }
 .nota { margin-top: 0.6rem; font-size: 0.92rem; color: var(--tenue); }

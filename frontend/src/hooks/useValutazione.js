@@ -24,7 +24,7 @@ export function useValutazione() {
       await azione();
       return true;
     } catch (e) {
-      setErrore({ tipo, messaggio: e.message, campo: e.campo, visto: e.visto, riprova: () => esegui(tipo, azione) });
+      setErrore({ tipo, messaggio: e.message, campo: e.campo, visto: e.visto, fonte: e.fonte, riprova: () => esegui(tipo, azione) });
       return false;
     } finally {
       occupato.current = false;
@@ -38,8 +38,8 @@ export function useValutazione() {
     (id) =>
       esegui("apro", async () => {
         const c = await rileggi(id);
-        const foto = await fotoDi(id);
-        setConversazione({ id, capo: c.capo, foto, messaggi: c.messaggi });
+        const { foto, prima } = await fotoDi(id);
+        setConversazione({ id, capo: c.capo, foto, prima, messaggi: c.messaggi });
         setDomande(null);
         vaiA(id);
       }),
@@ -92,6 +92,15 @@ export function useValutazione() {
       setDomande(null);
     });
 
+  // L'ordine proposto dall'AI: si applica e si toglie solo qui nel browser, il server non ha le foto.
+  function ordinaFoto(ordine) {
+    const { id, foto, prima } = conversazione;
+    const nuove = prima ?? ordine.map((i) => foto[i]);
+    const partenza = prima ? null : foto;
+    setConversazione((c) => ({ ...c, foto: nuove, prima: partenza }));
+    tieniFoto(id, nuove, partenza).catch(() => {});
+  }
+
   const ricomincia = () => {
     setDomande(null);
     setErrore(null);
@@ -99,5 +108,5 @@ export function useValutazione() {
     vaiA(null);
   };
 
-  return { conversazione, cronologia, attesa, errore, valuta, chiedi, domande, chiediDomande, chiudiDomande, scriviAnnuncio, apri, ricomincia };
+  return { conversazione, cronologia, attesa, errore, valuta, chiedi, domande, chiediDomande, chiudiDomande, scriviAnnuncio, apri, ricomincia, ordinaFoto };
 }

@@ -112,5 +112,12 @@
     "testo": "NORDVIK",
     "valutazione": true,
     "difficile": true
+  },
+  {
+    "nome": "collaborazione",
+    "descrizione": "primo piano del colletto di una camicia bianca di cotone appesa, con l'etichetta interna di tessuto ben a fuoco e leggibile e un cartellino bianco senza scritte",
+    "testo": "Benito Antonio",
+    "valutazione": true,
+    "difficile": true
   }
 ]

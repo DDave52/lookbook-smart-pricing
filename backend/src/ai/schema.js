@@ -56,10 +56,11 @@ const campiStima = {
 export const OutputStima = z.object({
   capo_riconosciuto: z.boolean().describe("false se le foto non mostrano un capo o un accessorio di moda"),
   categoria_vista: z.enum([...CATEGORIE, "non chiara"]).describe("Categoria del capo mostrato nelle foto, anche se diversa da quella dichiarata"),
-  brand_visto: z.string().describe("Brand scritto in modo ben leggibile su etichetta, cartellino o logo. Vuoto se non si legge con certezza"),
   dettagli_visti: z.string().describe("Cosa si vede nelle foto: colore, materiale, modello, etichette, difetti. Massimo 400 caratteri"),
   da_sistemare: z.array(z.object({ cosa: z.string().describe("Cosa si vede, per esempio: tessuto stropicciato"), rimedio: z.string().describe("Cosa fare prima di rifare le foto") })).describe("Da 0 a 3 cose temporanee che spariscono prima di rifare le foto: tessuto stropicciato, pelucchi, polvere. Mai macchie, buchi o usura"),
   avvisi: z.array(z.string()).describe("Da 0 a 3 frasi brevi: contraddizioni tra foto e dati che chi vende deve controllare. Vuoto se tutto torna"),
+  ordine_foto: z.array(z.number().int()).describe("Tutti i numeri delle foto, dalla prima da mostrare all'ultima, nell'ordine migliore per vendere"),
+  motivo_ordine: z.string().describe("Una frase breve: perché quell'ordine aiuta a vendere"),
   ...campiStima,
 });
 
@@ -86,6 +87,13 @@ export function problemaNellaStima(s) {
   if (!s.motivation.trim()) return "Manca la motivazione.";
   if (s.selling_tips.length < 2 || s.selling_tips.length > 4) return "Servono da 2 a 4 consigli di vendita.";
   return null;
+}
+
+// L'ordine proposto vale solo se contiene ogni foto una volta. Se è sbagliato si fa a meno: la stima resta buona.
+export function ordineValido(ordine, quante) {
+  if (quante < 2 || ordine?.length !== quante) return null;
+  const posti = ordine.map((n) => n - 1);
+  return new Set(posti).size === quante && posti.every((i) => i >= 0 && i < quante) ? posti : null;
 }
 
 export function problemaNelleDomande({ domande }) {

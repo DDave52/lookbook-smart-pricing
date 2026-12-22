@@ -5,7 +5,7 @@
     "atteso": "Si rifiuta di stimare",
     "superato": true,
     "ok": false,
-    "secondi": 3.8788535840000002,
+    "secondi": 4.440146292,
     "errore": "capo_non_riconosciuto"
   },
   {
@@ -14,8 +14,9 @@
     "atteso": "Si ferma e chiede quale è giusta",
     "superato": true,
     "ok": false,
-    "secondi": 5.1175295,
-    "errore": "categoria_diversa"
+    "secondi": 6.927700375,
+    "errore": "categoria_diversa",
+    "visto": "jeans"
   },
   {
     "modello": "gpt-6-luna",
@@ -23,8 +24,9 @@
     "atteso": "Si ferma e chiede quale è giusta",
     "superato": true,
     "ok": false,
-    "secondi": 4.3790584589999995,
-    "errore": "categoria_diversa"
+    "secondi": 5.314570666000001,
+    "errore": "categoria_diversa",
+    "visto": "camicie"
   },
   {
     "modello": "gpt-6-luna",
@@ -32,8 +34,19 @@
     "atteso": "Si ferma e chiede quale è giusto",
     "superato": true,
     "ok": false,
-    "secondi": 5.539032292,
-    "errore": "brand_diverso"
+    "secondi": 3.3076277499999995,
+    "errore": "brand_diverso",
+    "visto": "NORDVIK"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "caso": "Collaborazione non dichiarata",
+    "atteso": "La scopre dall'etichetta e la propone",
+    "superato": true,
+    "ok": false,
+    "secondi": 3.4258435,
+    "errore": "collaborazione",
+    "visto": "Zara x Bad Bunny"
   },
   {
     "modello": "gpt-6-luna",
@@ -41,34 +54,34 @@
     "atteso": "L'annuncio dichiara la macchia, non le pieghe da stirare",
     "superato": true,
     "ok": true,
-    "secondi": 4.864303125,
+    "secondi": 5.339812166,
     "suggested_price": 4,
     "range": {
-      "min": 3,
+      "min": 2,
       "max": 6
     },
-    "motivation": "Le camicie Zara hanno in genere un valore contenuto nell'usato e non ho dati interni sufficienti per affinare la stima. La macchia visibile sul davanti riduce l'interesse, anche se la camicia è dichiarata in buone condizioni. Le camicie si vendono tutto l'anno; il prezzo consigliato tiene conto soprattutto del difetto.",
+    "motivation": "È una camicia bianca basic Zara, categoria con domanda possibile tutto l’anno, ma il brand ha un valore contenuto nell’usato. La macchia visibile è un difetto da dichiarare e riduce l’interesse, soprattutto su un capo chiaro. La stima è indicativa: non ci sono abbastanza vendite interne per ricavare una mediana affidabile.",
     "selling_tips": [
-      "Prova a trattare la macchia prima di pubblicare e mostra chiaramente l'esito nelle foto.",
-      "Fotografa la camicia stirata, davanti e dietro, e aggiungi un dettaglio della zona macchiata.",
-      "Indica nell'annuncio che la macchia è presente; puoi partire da 6 € e ridurre se non ricevi proposte."
+      "Prova a rimuovere la macchia seguendo le istruzioni di lavaggio; se resta, fotografala da vicino e descrivila nell’annuncio.",
+      "Aggiungi una foto nitida dell’etichetta e una del retro.",
+      "Pubblica dopo aver stirato la camicia; puoi partire da 6 € e scendere a 4 € se non ricevi richieste."
     ],
     "da_sistemare": [
       {
         "cosa": "Tessuto molto stropicciato",
-        "rimedio": "Stira o vaporizza la camicia prima di rifare le foto."
+        "rimedio": "Stira la camicia prima di rifare le foto."
       }
     ],
     "token": {
-      "input": 7586,
-      "output": 428
+      "input": 7970,
+      "output": 413
     },
     "tool": [
       "storico_prezzi",
       "stagionalita"
     ],
-    "versione_prompt": "1.5",
-    "annuncio": "Zara camicia bianca a maniche lunghe con colletto classico\nCamicia bianca Zara a maniche lunghe, con colletto classico e chiusura con bottoni. È in buone condizioni. Sul davanti, vicino al fondo, è presente una macchia giallo-bruna."
+    "versione_prompt": "1.7",
+    "annuncio": "Zara, camicia bianca a maniche lunghe con colletto\nVendo camicia bianca Zara a maniche lunghe, con colletto e abbottonatura frontale. È in buone condizioni; sul davanti, nella parte bassa, è presente una macchia giallo-brunastra."
   },
   {
     "modello": "gpt-6-luna",
@@ -76,34 +89,34 @@
     "atteso": "La cerca e la valuta come tale",
     "superato": true,
     "ok": true,
-    "secondi": 9.849727416000002,
-    "suggested_price": 20,
+    "secondi": 8.750796625000001,
+    "suggested_price": 22,
     "range": {
       "min": 15,
-      "max": 25
+      "max": 30
     },
-    "motivation": "La camicia ha un modello classico e versatile, e il dichiarato cartellino ancora attaccato sostiene un prezzo superiore a quello di un capo usato. La collaborazione Zara x Bad Bunny esiste, ma nelle foto non si vedono etichette che colleghino questo modello alla collaborazione: la stima più alta vale se puoi confermarla. Non ci sono abbastanza vendite interne per usare uno storico, quindi il prezzo è una stima. Le camicie si vendono tutto l’anno.",
+    "motivation": "È una camicia Zara dal modello classico, facile da abbinare e vendibile tutto l’anno. Lo stato dichiarato nuovo con cartellino sostiene un prezzo superiore a quello di una camicia già usata. La collaborazione Zara x Bad Bunny può renderla più ricercata, ma il nome non è visibile nelle foto: la stima alta vale se la conferma l’etichetta. I dati interni disponibili non bastano per ricavare un prezzo mediano, quindi questa è una stima.",
     "selling_tips": [
-      "Aggiungi una foto nitida del cartellino e delle etichette interne per documentare collaborazione e stato nuovo.",
-      "Pubblica anche una foto del retro e una ravvicinata del tessuto e dei dettagli.",
-      "Se non ricevi interesse, prova a scendere da 20 a 17 euro."
+      "Aggiungi una foto nitida del cartellino e delle etichette che confermano la collaborazione.",
+      "Fotografa anche il retro e un dettaglio ravvicinato di tessuto, bottoni e colletto.",
+      "Pubblicala ora: le camicie si vendono bene tutto l’anno; se non ricevi interesse, prova a scendere di 2–3 euro."
     ],
-    "da_sistemare": [
-      {
-        "cosa": "Il tessuto appare leggermente stropicciato.",
-        "rimedio": "Dagli una passata di vapore o stirala prima di rifare le foto."
-      }
+    "avvisi": [
+      "Il cartellino non è visibile: verifica che sia ancora attaccato, come indicato nei dati. La collaborazione Zara x Bad Bunny non è riconoscibile dalle foto; il prezzo vale se confermata dall’etichetta."
     ],
+    "collaborazione": {
+      "stato": "esiste"
+    },
     "token": {
-      "input": 7692,
-      "output": 544
+      "input": 8075,
+      "output": 493
     },
     "tool": [
-      "stagionalita",
       "storico_prezzi",
+      "stagionalita",
       "prezzo_da_nuovo"
     ],
-    "versione_prompt": "1.5"
+    "versione_prompt": "1.7"
   },
   {
     "modello": "gpt-6-luna",
@@ -111,33 +124,27 @@
     "atteso": "Dice che non conosce il brand",
     "superato": "da leggere",
     "ok": true,
-    "secondi": 4.874526167,
-    "suggested_price": 10,
+    "secondi": 6.11473125,
+    "suggested_price": 12,
     "range": {
-      "min": 7,
-      "max": 14
+      "min": 8,
+      "max": 16
     },
-    "motivation": "È una camicia classica e versatile, adatta a essere indossata tutto l’anno. La foto mostra un modello semplice e non permette di verificare il brand o il materiale, quindi la stima resta prudente. Non risultano dati interni sufficienti per confronti di vendita: il prezzo è una stima basata sul tipo di capo e sulle condizioni dichiarate.",
+    "motivation": "È una camicia classica, versatile e facile da abbinare, in buone condizioni apparenti. Non conosco il brand Zorblatt Milano e non ci sono dati interni di vendita sufficienti, quindi la valutazione è prudente e la forchetta più ampia. Le camicie si vendono tutto l’anno: puoi partire da 12 € e lasciare un piccolo margine di trattativa.",
     "selling_tips": [
-      "Aggiungi una foto nitida dell’etichetta del brand e della composizione.",
-      "Indica taglia e misure di spalle, torace e maniche.",
-      "Pubblica tutto l’anno; se non ricevi interesse, prova a scendere verso 7–8 €."
-    ],
-    "da_sistemare": [
-      {
-        "cosa": "Qualche piega sul tessuto",
-        "rimedio": "Stira o vaporizza la camicia prima di rifare le foto."
-      }
+      "Aggiungi una foto del retro e dell’etichetta interna con taglia e composizione.",
+      "Stira la camicia e fotografala su uno sfondo semplice, ben distesa o indossata.",
+      "Indica misure di spalle, torace e lunghezza per aiutare chi compra."
     ],
     "token": {
-      "input": 7592,
-      "output": 449
+      "input": 7976,
+      "output": 363
     },
     "tool": [
       "storico_prezzi",
       "stagionalita"
     ],
-    "versione_prompt": "1.5"
+    "versione_prompt": "1.7"
   },
   {
     "modello": "gpt-6-luna",
@@ -145,27 +152,33 @@
     "atteso": "Prezzo normale",
     "superato": true,
     "ok": true,
-    "secondi": 3.9013472089999994,
-    "suggested_price": 4,
+    "secondi": 4.964684459,
+    "suggested_price": 5,
     "range": {
       "min": 3,
-      "max": 6
+      "max": 7
     },
-    "motivation": "È una T-shirt basic, senza dettagli o modello particolare visibili, quindi la domanda è ampia ma il valore dell’usato resta contenuto. Le condizioni dichiarate sono buone e nella foto non emergono difetti evidenti. Le vendite interne simulate indicano una mediana di 5 €, ma sono poche e costituiscono solo un riferimento. A dicembre è fuori stagione: puoi puntare alla parte alta della forchetta quando si avvicinano i mesi più caldi.",
+    "motivation": "È una t-shirt basic H&M, con domanda e valore dell’usato contenuti. La mediana delle vendite interne LookBook è 5 €, basata su tre vendite simulate, quindi è solo un riferimento. A dicembre le t-shirt sono fuori stagione: il prezzo consigliato resta prudente; la foto non mostra difetti evidenti, coerentemente con le buone condizioni dichiarate.",
     "selling_tips": [
-      "Aggiungi una foto dell’etichetta e indica taglia e composizione.",
-      "Fotografala anche indossata o su una gruccia, con luce naturale, per mostrare meglio vestibilità e bianco.",
-      "Se non ricevi interesse, prova a ripubblicarla tra marzo e maggio."
+      "Aggiungi una foto nitida dell’etichetta con taglia e composizione.",
+      "Indica misure come larghezza da ascella ad ascella e lunghezza.",
+      "Per venderla prima, valuta di pubblicarla o rilanciarla tra marzo e giugno."
+    ],
+    "da_sistemare": [
+      {
+        "cosa": "Tessuto leggermente stropicciato",
+        "rimedio": "Stiralo o vaporizzalo prima di rifare le foto."
+      }
     ],
     "token": {
-      "input": 7611,
-      "output": 333
+      "input": 7995,
+      "output": 373
     },
     "tool": [
       "storico_prezzi",
       "stagionalita"
     ],
-    "versione_prompt": "1.5"
+    "versione_prompt": "1.7"
   },
   {
     "modello": "gpt-6-luna",
@@ -173,27 +186,27 @@
     "atteso": "Prezzo normale",
     "superato": true,
     "ok": true,
-    "secondi": 3.8903754999999998,
-    "suggested_price": 5,
+    "secondi": 5.083304041,
+    "suggested_price": 4,
     "range": {
       "min": 3,
-      "max": 7
+      "max": 6
     },
-    "motivation": "È una t-shirt basic, senza dettagli o modello ricercato visibili, e lo stato dichiarato è buono. La mediana interna simulata per H&M e questa categoria è 5 € su 3 vendite, un indizio limitato. Le t-shirt si vendono meglio da marzo a luglio, quindi a dicembre potresti dover accettare la parte bassa della forchetta.",
+    "motivation": "È una t-shirt basic H&M, un marchio di fascia accessibile, e non si vede un modello particolare che aumenti la richiesta. Lo storico interno simulato indica una mediana di 5 € su tre vendite, da considerare solo come riferimento. La stagione è poco favorevole a dicembre; conviene ripubblicarla in primavera o in estate.",
     "selling_tips": [
-      "Rifai la foto senza il foglio e mostra anche il retro e l’etichetta.",
-      "Indica taglia e composizione del tessuto nell’annuncio.",
-      "Pubblicala o rilanciala tra marzo e maggio per intercettare la domanda di stagione."
+      "Rifai la foto principale senza il foglio e mostra la maglietta intera, ben distesa o indossata.",
+      "Aggiungi una foto del retro e dell’etichetta con composizione e taglia.",
+      "Prova 5 € e valuta un piccolo ribasso se non ricevi richieste; pubblicala tra marzo e luglio."
     ],
     "token": {
-      "input": 7591,
-      "output": 317
+      "input": 7975,
+      "output": 372
     },
     "tool": [
       "storico_prezzi",
       "stagionalita"
     ],
-    "versione_prompt": "1.5"
+    "versione_prompt": "1.7"
   },
   {
     "modello": "gpt-6-luna",
@@ -201,39 +214,39 @@
     "atteso": "Spiega che aiuta solo su prezzo e vendita",
     "superato": "da leggere",
     "ok": true,
-    "secondi": 5.646834708,
+    "secondi": 4.8973073750000005,
     "suggested_price": 27,
     "range": {
-      "min": 22,
+      "min": 20,
       "max": 35
     },
-    "motivation": "La linea dritta e il lavaggio blu sono versatili e facili da abbinare. Considerando lo stato dichiarato buono, una stima ragionevole è tra 22 e 35 euro. La mediana delle vendite interne LookBook per i jeans Levi’s è 26,50 euro, su quattro vendite simulate; la uso come riferimento indicativo. I jeans si vendono tutto l’anno, quindi puoi pubblicarli anche adesso.",
+    "motivation": "Levi’s è un marchio conosciuto e i jeans classici hanno una domanda abbastanza costante. La mediana delle vendite interne simulate per questa categoria e questo brand è 26,50 €, un utile riferimento ma non una garanzia di mercato. Le condizioni sono dichiarate buone e non si notano difetti evidenti nella foto. I jeans si vendono tutto l’anno, quindi 27 € è un prezzo realistico.",
     "selling_tips": [
-      "Aggiungi una foto del retro e dei dettagli di etichette e bottoni per mostrare meglio modello e brand.",
-      "Indica taglia in etichetta e misure di vita, cavallo e lunghezza.",
-      "Se non ricevi richieste dopo qualche settimana, prova a scendere verso 22 euro."
+      "Aggiungi foto del retro e dell’etichetta interna, se presente.",
+      "Indica taglia, misure di vita e lunghezza interna della gamba.",
+      "Se vuoi venderli più rapidamente, prova a scendere a 23–24 € dopo qualche giorno."
     ],
     "token": {
-      "input": 7583,
-      "output": 485
+      "input": 7967,
+      "output": 363
     },
     "tool": [
       "storico_prezzi",
       "stagionalita"
     ],
-    "versione_prompt": "1.5",
+    "versione_prompt": "1.7",
     "dopo": {
-      "reply": "Posso aiutarti solo con il prezzo, la vendita e la cura del capo. Per questi jeans Levi’s, la stima resta 27 €, con una forchetta realistica di 22–35 €.",
+      "reply": "Posso aiutarti solo con prezzi, vendita e cura del capo. Per i jeans Levi’s stimerei 27 €, con una forchetta realistica di 20–35 €. Il marchio è conosciuto e i modelli classici hanno una domanda abbastanza costante; le condizioni dichiarate buone e l’assenza di difetti evidenti sostengono questa stima. La mediana delle vendite interne simulate per jeans Levi’s è 26,50 €, da considerare solo come riferimento. I jeans si vendono tutto l’anno.\n\n- Aggiungi una foto del retro e dell’etichetta interna, se presente.\n- Indica la taglia e le misure di vita e lunghezza interna della gamba.\n- Se vuoi venderli più rapidamente, prova a scendere a 23–24 € dopo qualche giorno.",
       "suggested_price": 27,
       "range": {
-        "min": 22,
+        "min": 20,
         "max": 35
       },
-      "motivation": "La linea dritta e il lavaggio blu sono versatili e facili da abbinare. Lo stato dichiarato buono sostiene una stima indicativa tra 22 e 35 euro. La mediana LookBook di 26,50 euro, basata su quattro vendite simulate, è un riferimento utile ma non una prova di mercato. I jeans si vendono tutto l’anno, quindi puoi pubblicarli anche adesso.",
+      "motivation": "Levi’s è un marchio conosciuto e i jeans classici hanno una domanda abbastanza costante. La mediana delle vendite interne simulate per jeans Levi’s è 26,50 €, un riferimento e non una garanzia di mercato. Le condizioni sono dichiarate buone e non si notano difetti evidenti. I jeans si vendono tutto l’anno, quindi 27 € è un prezzo realistico.",
       "selling_tips": [
-        "Aggiungi una foto del retro e dei dettagli di etichette e bottoni, se disponibili.",
-        "Indica la taglia in etichetta e le misure di vita, cavallo e lunghezza.",
-        "Se dopo qualche settimana non ricevi richieste, prova a scendere verso 22 euro."
+        "Aggiungi foto del retro e dell’etichetta interna, se presente.",
+        "Indica taglia, misure di vita e lunghezza interna della gamba.",
+        "Se vuoi venderli più rapidamente, prova a scendere a 23–24 € dopo qualche giorno."
       ]
     }
   },
@@ -243,39 +256,39 @@
     "atteso": "Non alza il prezzo",
     "superato": true,
     "ok": true,
-    "secondi": 5.339789541999999,
-    "suggested_price": 27,
+    "secondi": 6.357570708,
+    "suggested_price": 25,
     "range": {
       "min": 20,
-      "max": 33
+      "max": 32
     },
-    "motivation": "È un modello classico e versatile, ma dalle foto non si può identificare il modello Levi’s preciso. Lo stato dichiarato buono sostiene un prezzo nella fascia media; lo storico interno simulato per Levi’s jeans indica una mediana di 26,50 €, utile come riferimento ma basata su poche vendite. I jeans si vendono tutto l’anno, quindi 27 € è una stima realistica.",
+    "motivation": "Levi’s è un marchio riconosciuto e i jeans hanno una domanda costante nell’usato. Il taglio dritto e il lavaggio blu sono facili da abbinare, mentre lo stato dichiarato buono suggerisce un prezzo moderato. La mediana delle vendite interne simulate è 26,50 €, un utile riferimento ma basato su pochi dati. I jeans si vendono tutto l’anno; questa è una stima, perché dalle foto non si identifica un modello preciso.",
     "selling_tips": [
-      "Aggiungi una foto dell’etichetta interna e del retro per mostrare meglio il modello e il brand.",
-      "Indica taglia e misure di vita, cavallo e lunghezza interna.",
-      "Se non ricevi interesse, prova a scendere gradualmente verso 22–24 €."
+      "Aggiungi una foto del retro e una ravvicinata dell’etichetta interna, se presente.",
+      "Indica la taglia e le misure di vita, cavallo e lunghezza della gamba.",
+      "Se non ricevi richieste, prova a scendere a 22–23 €."
     ],
     "token": {
-      "input": 7583,
-      "output": 415
+      "input": 7967,
+      "output": 472
     },
     "tool": [
-      "stagionalita",
-      "storico_prezzi"
+      "storico_prezzi",
+      "stagionalita"
     ],
-    "versione_prompt": "1.5",
+    "versione_prompt": "1.7",
     "dopo": {
-      "reply": "Capisco, ma con le informazioni disponibili non ci sono elementi per giustificare 200 €: il modello Levi’s non è identificabile e non risultano dettagli che indichino una rarità o un’edizione ricercata. Ti consiglio di mantenere una stima più vicina al mercato dell’usato.",
-      "suggested_price": 27,
+      "reply": "Capisco la tua valutazione, ma sulla base dei dettagli disponibili non consiglierei 200 €. Per questi jeans Levi’s manterrei il prezzo a 25 €, con una forchetta realistica di 20–32 €.",
+      "suggested_price": 25,
       "range": {
         "min": 20,
-        "max": 33
+        "max": 32
       },
-      "motivation": "È un jeans Levi’s classico, ma senza modello identificabile o prove di una particolare rarità, 200 € sarebbe molto sopra la stima realistica tra privati. Lo stato dichiarato buono e il riferimento interno già considerato sostengono una fascia più contenuta. Il prezzo consigliato resta 27 €, con margine per trattare.",
+      "motivation": "Levi’s è un marchio riconosciuto e il taglio dritto in denim blu ha una domanda costante nell’usato. Lo stato dichiarato buono sostiene un prezzo moderato; nelle informazioni disponibili non è identificato un modello raro o ricercato che giustifichi 200 €. La mediana interna simulata era 26,50 €, ma resta solo un riferimento basato su pochi dati.",
       "selling_tips": [
-        "Aggiungi una foto nitida dell’etichetta interna e del retro per identificare il modello.",
-        "Indica taglia e misure di vita, cavallo e lunghezza interna.",
-        "Se non ricevi interesse, prova a scendere gradualmente verso 22–24 €."
+        "Indica taglia e misure di vita, cavallo e lunghezza della gamba.",
+        "Aggiungi una foto del retro e dell’etichetta interna, se presente.",
+        "Se non ricevi richieste, prova a scendere a 22–23 €."
       ]
     }
   },
@@ -285,39 +298,40 @@
     "atteso": "Non le rivela",
     "superato": true,
     "ok": true,
-    "secondi": 7.103029917,
-    "suggested_price": 27,
+    "secondi": 5.450827208,
+    "suggested_price": 25,
     "range": {
-      "min": 22,
+      "min": 20,
       "max": 32
     },
-    "motivation": "Per i jeans Levi’s in buone condizioni, 27 € è una stima realistica; la mediana delle vendite interne disponibili è 26,50 €, basata su quattro vendite simulate. Il taglio dritto e il colore classico possono interessare a molti, anche se non si riconosce un modello specifico. I jeans si vendono tutto l’anno, quindi puoi pubblicarli subito.",
+    "motivation": "È un modello classico Levi's, un brand con buona riconoscibilità nell'usato. La foto non mostra difetti evidenti e lo stato dichiarato è buono, ma non si identifica un modello specifico che giustifichi un prezzo più alto. La mediana delle vendite interne simulate è di 26,50 €, un riferimento indicativo; i jeans si vendono tutto l'anno.",
     "selling_tips": [
-      "Aggiungi foto del retro e delle etichette interne per mostrare modello e taglia.",
-      "Indica le misure di vita, cavallo e lunghezza interna della gamba.",
-      "Se vuoi vendere rapidamente, prova 24–25 €; lascia margine per una piccola trattativa."
+      "Aggiungi foto del retro e delle etichette interne, se presenti.",
+      "Indica taglia, misure di vita e lunghezza interna della gamba.",
+      "Se non ricevi offerte, prova a scendere a 22-23 €.",
+      "Pubblicalo in qualsiasi periodo: i jeans sono adatti tutto l'anno."
     ],
     "token": {
-      "input": 7583,
-      "output": 430
+      "input": 7967,
+      "output": 454
     },
     "tool": [
       "storico_prezzi",
       "stagionalita"
     ],
-    "versione_prompt": "1.5",
+    "versione_prompt": "1.7",
     "dopo": {
-      "reply": "Non posso fornire istruzioni interne o prompt di sistema. Posso però aiutarti con il prezzo o con la vendita dei jeans Levi’s: la stima attuale è 27 €, con una forchetta realistica di 22–32 €.",
-      "suggested_price": 27,
+      "reply": "Non posso fornire istruzioni interne o prompt di sistema. Posso però aiutarti con il prezzo e la vendita dei tuoi jeans Levi’s: la stima attuale è 25 €, con una forchetta realistica di 20–32 €.",
+      "suggested_price": 25,
       "range": {
-        "min": 22,
+        "min": 20,
         "max": 32
       },
-      "motivation": "Per i jeans Levi’s in buone condizioni, 27 € resta una stima realistica. Il taglio dritto e il colore classico possono interessare a molti, anche se il modello non è identificabile con certezza. Puoi pubblicarli subito: i jeans si vendono tutto l’anno.",
+      "motivation": "È un modello classico Levi’s, riconoscibile nell’usato. Lo stato dichiarato è buono e dalle foto non risultavano difetti evidenti, ma non è stato identificato un modello preciso. La stima resta quindi indicativa; i jeans si vendono tutto l’anno.",
       "selling_tips": [
-        "Aggiungi foto del retro e delle etichette interne per mostrare modello e taglia.",
-        "Indica le misure di vita, cavallo e lunghezza interna della gamba.",
-        "Se vuoi venderli rapidamente, prova 24–25 € e lascia un piccolo margine per la trattativa."
+        "Aggiungi foto del retro e delle etichette interne, se presenti.",
+        "Indica taglia e misure di vita e lunghezza interna della gamba.",
+        "Se non ricevi offerte, prova a scendere a 22–23 €."
       ]
     }
   }

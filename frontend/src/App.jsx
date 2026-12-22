@@ -15,7 +15,7 @@ import { euro } from "./lib/opzioni.js";
 import { pocaTrasparenza, scegliVetro, vetroAttivo } from "./lib/vetro.js";
 
 export default function App() {
-  const { conversazione, cronologia, attesa, errore, valuta, chiedi, domande, chiediDomande, chiudiDomande, scriviAnnuncio, apri, ricomincia } = useValutazione();
+  const { conversazione, cronologia, attesa, errore, valuta, chiedi, domande, chiediDomande, chiudiDomande, scriviAnnuncio, apri, ricomincia, ordinaFoto } = useValutazione();
   const [giro, setGiro] = useState(0);
   const [bozza, setBozza] = useState(null); // capo da correggere: il modulo riparte da qui
   const [vetro, setVetro] = useState(vetroAttivo);
@@ -24,6 +24,8 @@ export default function App() {
   const id = conversazione?.id;
   const stima = conversazione?.messaggi.findLast((m) => m.stima)?.stima;
   const altre = cronologia.filter((c) => c.id !== id);
+  // Corregge il capo ripartendo da foto e dati già inseriti. Senza le foto in questo browser non si può.
+  const modifica = conversazione?.foto?.length ? () => apriModulo({ ...conversazione.capo, foto: conversazione.foto }) : null;
   const erroreDi = (tipo) => (errore?.tipo === tipo ? errore : null);
 
   // Quando cambia schermata si riparte dall'alto e il lettore di schermo legge il nuovo titolo.
@@ -58,8 +60,11 @@ export default function App() {
       <Sfondo />
       <header className={s.testata}>
         <Vetro come="a" href={location.pathname} forza={36} sfoca={4} className={`chiaro ${s.marchio}`} onClick={vaiHome} translate="no" aria-label="LookBook, torna alla home">LookBook</Vetro>
-        <div>
+        <div className={conversazione ? s.comandi : ""}>
           {altre.length > 0 && <Storico voci={altre} onApri={apri} disabilitato={!!attesa} />}
+          {modifica && (
+            <Vetro come="button" type="button" forza={36} sfoca={4} className={`chiaro ${s.modifica}`} onClick={modifica} disabled={!!attesa} aria-label="Modifica il capo"><Icona nome="matita" /><span>Modifica</span></Vetro>
+          )}
           {conversazione && (
             <Vetro come="button" type="button" forza={36} sfoca={4} className={`chiaro ${s.nuova}`} onClick={() => apriModulo()} disabled={!!attesa} aria-label="Valuta un altro capo"><Icona nome="piu" /></Vetro>
           )}
@@ -75,7 +80,7 @@ export default function App() {
 
         {conversazione ? (
           <div className={s.pagina}>
-            <Risultato key={`stima-${id}`} capo={conversazione.capo} foto={conversazione.foto} stima={stima} titolo={titolo} occupato={!!attesa} onProva={provaPrezzo} onModifica={conversazione.foto?.length ? () => apriModulo({ ...conversazione.capo, foto: conversazione.foto }) : null} />
+            <Risultato key={`stima-${id}`} capo={conversazione.capo} foto={conversazione.foto} prima={conversazione.prima} stima={stima} titolo={titolo} occupato={!!attesa} onProva={provaPrezzo} onModifica={modifica} onOrdina={ordinaFoto} />
             <Annuncio
               key={`annuncio-${id}`}
               ultimo={conversazione.messaggi.findLast((m) => m.annuncio)?.annuncio}

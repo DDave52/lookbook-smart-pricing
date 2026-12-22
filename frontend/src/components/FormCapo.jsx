@@ -206,7 +206,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
 
         <div className={s.invio} ref={esito}>
           {errore?.campo ? (
-            <SceltaDato messaggio={errore.messaggio} visto={errore.visto} scelta={capo[errore.campo]} onScegli={scegliDato} />
+            <SceltaDato messaggio={errore.messaggio} visto={errore.visto} fonte={errore.fonte} scelta={capo[errore.campo]} onScegli={scegliDato} />
           ) : (
             errore && <Errore errore={{ ...errore, riprova: () => manda() }} disabilitato={inAttesa} />
           )}

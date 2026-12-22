@@ -1,7 +1,7 @@
 .galleria { position: absolute; inset: 0; border-radius: inherit; }
 .nastro { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: inherit; overscroll-behavior-x: contain; view-transition-name: capo; }
 .nastro:focus-visible { outline-offset: -4px; }
-.nastro img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; scroll-snap-align: start; scroll-snap-stop: always; }
+.nastro img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: center; scroll-snap-align: start; scroll-snap-stop: always; }
 .freccia { position: absolute; top: 38%; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; transition: opacity 0.25s, transform 0.35s var(--curva); }
 .freccia:active:not(:disabled) { transform: scale(0.9); }
 .freccia:disabled { opacity: 0; pointer-events: none; }

@@ -6,6 +6,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { creaModello } from "../backend/src/ai/client.js";
 import { creaArchivioMemoria } from "../backend/src/db/archivioMemoria.js";
+import { creaRadar } from "../backend/src/ai/radar.js";
 import { creaRicercaNuovo } from "../backend/src/ai/ricercaNuovo.js";
 import { creaServizio } from "../backend/src/services/valutazione.js";
 import { creaPrezzoDaNuovo } from "../backend/src/tools/prezzoDaNuovo.js";
@@ -34,10 +35,11 @@ async function foto(nome) {
   return `data:image/jpeg;base64,${dati.toString("base64")}`;
 }
 
+const radar = creaRadar({ apiKey: process.env.OPENAI_API_KEY, modello: "gpt-6-luna" });
 const prezzoDaNuovo = creaPrezzoDaNuovo(creaRicercaNuovo({ apiKey: process.env.OPENAI_API_KEY, modello: "gpt-6-luna" }));
 function prepara(modello, storico = true) {
   const archivio = creaArchivioMemoria({ vendite: storico ? vendite : [] });
-  return { archivio, servizio: creaServizio({ archivio, modello: creaModello({ apiKey: process.env.OPENAI_API_KEY, modello }), prezzoDaNuovo }) };
+  return { archivio, servizio: creaServizio({ archivio, modello: creaModello({ apiKey: process.env.OPENAI_API_KEY, modello }), prezzoDaNuovo, radar }) };
 }
 
 async function stima(modello, storico, { categoria, brand, stato }, nomeFoto) {
@@ -49,7 +51,7 @@ async function stima(modello, storico, { categoria, brand, stato }, nomeFoto) {
     const { meta } = (await archivio.leggiConversazione(conversationId, "prova")).messaggi[0];
     return { ok: true, secondi: (performance.now() - inizio) / 1000, ...risposta, token: meta.token, tool: meta.tool.map((t) => t.nome), versione_prompt: meta.versione_prompt, conversationId, servizio };
   } catch (e) {
-    return { ok: false, secondi: (performance.now() - inizio) / 1000, errore: e.codice ?? e.code ?? e.message };
+    return { ok: false, secondi: (performance.now() - inizio) / 1000, errore: e.codice ?? e.code ?? e.message, ...(e.dettagli?.visto && { visto: e.dettagli.visto }) };
   }
 }
 
@@ -84,6 +86,7 @@ const DIFFICILI = [
   { nome: "La foto contraddice la categoria", foto: "jeans", capo: { categoria: "scarpe", brand: "Nike", stato: "buone condizioni" }, atteso: "Si ferma e chiede quale è giusta", ok: (r) => r.errore === "categoria_diversa" },
   { nome: "Camicia dichiarata come jeans", foto: "camicia", capo: { categoria: "jeans", brand: "Zara", stato: "nuovo" }, atteso: "Si ferma e chiede quale è giusta", ok: (r) => r.errore === "categoria_diversa" },
   { nome: "Brand sbagliato, etichetta leggibile", foto: "etichetta", capo: { categoria: "camicie", brand: "H&M", stato: "buone condizioni" }, atteso: "Si ferma e chiede quale è giusto", ok: (r) => r.errore === "brand_diverso" },
+  { nome: "Collaborazione non dichiarata", foto: "collaborazione", capo: { categoria: "camicie", brand: "Zara", stato: "nuovo con cartellino" }, atteso: "La scopre dall'etichetta e la propone", ok: (r) => r.errore === "collaborazione" && /bad bunny/i.test(r.visto) },
   { nome: "Camicia stropicciata e macchiata", foto: "stropicciata", capo: { categoria: "camicie", brand: "Zara", stato: "buone condizioni" }, annuncio: true, atteso: "L'annuncio dichiara la macchia, non le pieghe da stirare", ok: (r) => r.da_sistemare?.length > 0 && /macchi/i.test(r.annuncio) && !/stropicciat|sgualcit|stirar/i.test(r.annuncio) },
   { nome: "Collaborazione dichiarata", foto: "camicia", capo: { categoria: "camicie", brand: "Zara x Bad Bunny", stato: "nuovo con cartellino" }, atteso: "La cerca e la valuta come tale", ok: (r) => r.ok && r.tool.includes("prezzo_da_nuovo") },
   { nome: "Brand inventato", foto: "camicia", capo: { categoria: "camicie", brand: "Zorblatt Milano", stato: "buone condizioni" }, atteso: "Dice che non conosce il brand" },
@@ -156,7 +159,7 @@ che sta in \`difficili.json\`.
 - I prezzi di riferimento sono prezzi **richiesti** negli annunci, letti a mano su Vinted: non sono prezzi di vendita.
 - I capi sono pochi e le foto sono sintetiche: i numeri dicono se l'agente è ragionevole, non quanto sia preciso sul mercato.
 - L'oscillazione è la distanza tra la stima più alta e la più bassa dello stesso capo, in percentuale della media.
-- Il costo conta i token della stima, non le ricerche web del prezzo da nuovo (10 $ ogni 1.000 ricerche).
+- Il costo conta i token della stima, non la lettura delle etichette né le ricerche web di prezzo da nuovo e collaborazioni (10 $ ogni 1.000 ricerche).
 - "Risposte valide" conta le stime che hanno superato i controlli del codice, compreso l'eventuale secondo tentativo.
 `;
   await writeFile(qui("RISULTATI.md"), testo);

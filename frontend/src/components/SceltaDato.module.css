@@ -4,3 +4,6 @@
 .scelta button { flex: 1 1 auto; }
 .scelta :global(.secondario) { color: var(--inchiostro); }
 @keyframes arriva { from { opacity: 0; transform: scale(0.95); } }
+/* Una collaborazione trovata è una buona notizia, non un errore. */
+.scelta.scoperta { background: rgb(214 240 222 / 0.95); color: #0d3b1f; }
+.scoperta a { color: inherit; font-weight: 600; text-underline-offset: 3px; }

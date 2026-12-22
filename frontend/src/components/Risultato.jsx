@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
 import { euro } from "../lib/opzioni.js";
 import Galleria from "./Galleria.jsx";
+import OrdineFoto from "./OrdineFoto.jsx";
 import Icona from "./Icona.jsx";
 import Vetro from "./Vetro.jsx";
 import s from "./Risultato.module.css";
 
-export default function Risultato({ capo, foto, stima, titolo, occupato, onProva, onModifica }) {
-  const { suggested_price: prezzo, range, motivation, selling_tips: consigli, prezzo_nuovo: nuovo, avvisi } = stima;
+const COLLABORAZIONE = {
+  confermata: "Il nome si legge sul capo e la collaborazione esiste. Fotografa bene etichetta e cartellino: chi la cerca vuole vederli.",
+  esiste: "La collaborazione esiste, ma sul capo non leggo il nome. Aggiungi una foto dell’etichetta: chi la cerca vuole vederla.",
+  dichiarata: "L’hai indicata tu e non l’ho controllata. Aggiungi una foto dell’etichetta: chi la cerca vuole vederla.",
+  "non trovata": "Non ne ho trovato traccia sul web. Controlla l’etichetta prima di scriverlo nell’annuncio.",
+};
+
+export default function Risultato({ capo, foto, prima, stima, titolo, occupato, onProva, onModifica, onOrdina }) {
+  const { suggested_price: prezzo, range, motivation, selling_tips: consigli, prezzo_nuovo: nuovo, avvisi, collaborazione, ordine_foto: proposta } = stima;
   const [mio, setMio] = useState(prezzo);
   useEffect(() => setMio(prezzo), [prezzo]);
   const immagini = foto?.length ? foto : ["/sfondi/tessuti-alto.webp"];
@@ -16,7 +24,7 @@ export default function Risultato({ capo, foto, stima, titolo, occupato, onProva
   return (
     <section className={s.risultato}>
       <div className={s.lato}>
-        <div className={s.palco}><Galleria foto={immagini} nome={foto?.length ? `${capo.brand}, ${capo.categoria}` : ""} indice={indice} onIndice={setIndice} /></div>
+        <div className={s.palco}><Galleria key={prima ? "proposto" : "mio"} foto={immagini} nome={foto?.length ? `${capo.brand}, ${capo.categoria}` : ""} indice={indice} onIndice={setIndice} /></div>
         <Vetro forza={90} sfoca={5} className={`chiaro ${s.cartellino}`}>
           <h1 ref={titolo} tabIndex={-1}>
             <span className={s.capo}><strong translate="no">{capo.brand}</strong>, {capo.categoria}</span>
@@ -32,6 +40,13 @@ export default function Risultato({ capo, foto, stima, titolo, occupato, onProva
       </div>
 
       <div className={`foglio ${s.testi}`}>
+        {collaborazione && (
+          <div className={`${s.collaborazione} ${collaborazione.stato === "non trovata" ? s.dubbia : ""}`}>
+            <h2>{collaborazione.stato === "non trovata" ? "Collaborazione da verificare" : "È una collaborazione"}</h2>
+            <p><strong translate="no">{capo.brand}</strong>. {COLLABORAZIONE[collaborazione.stato]}</p>
+            {collaborazione.url && <a href={collaborazione.url} target="_blank" rel="noopener noreferrer nofollow">Ne parla {collaborazione.sito}</a>}
+          </div>
+        )}
         {avvisi?.length > 0 && (
           <div className={s.avvisi}>
             <h2>Da controllare</h2>
@@ -49,6 +64,7 @@ export default function Risultato({ capo, foto, stima, titolo, occupato, onProva
         )}
         <h2>Per venderlo prima</h2>
         <ul className={s.consigli}>{consigli.map((c) => <li key={c}>{c}</li>)}</ul>
+        {proposta && proposta.ordine.length === foto?.length && <OrdineFoto foto={prima ?? foto} proposta={proposta} applicato={!!prima} onCambia={(o) => { setIndice(0); onOrdina(o); }} />}
         <p className={s.nota}>È una stima dell’AI, non una garanzia di vendita. Lo storico delle vendite LookBook usato qui è simulato.</p>
       </div>
     </section>

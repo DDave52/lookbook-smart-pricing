@@ -6,7 +6,7 @@ import s from "./Storico.module.css";
 
 function Miniatura({ id }) {
   const [foto, setFoto] = useState(null);
-  useEffect(() => { fotoDi(id).then((f) => setFoto(f[0])); }, [id]);
+  useEffect(() => { fotoDi(id).then((x) => setFoto(x.foto[0])); }, [id]);
   return <img src={foto ?? "/sfondi/tessuti-alto.webp"} alt="" width="56" height="56" />;
 }
 
@@ -23,7 +23,7 @@ export default function Storico({ voci, onApri, disabilitato }) {
   }
   return (
     <>
-      <Vetro come="button" type="button" forza={36} sfoca={4} className={`chiaro ${s.tasto}`} onClick={() => { setAperto(true); foglio.current.showModal(); }} disabled={disabilitato} aria-haspopup="dialog">
+      <Vetro come="button" type="button" forza={36} sfoca={4} className={`chiaro ${s.tasto}`} onClick={() => { setAperto(true); foglio.current.showModal(); }} disabled={disabilitato} aria-haspopup="dialog" aria-label="Le tue stime">
         <Icona nome="storico" /><span>Le tue stime</span>
       </Vetro>
       <dialog ref={foglio} className={s.foglio} aria-labelledby="titolo-storico" onClick={(e) => e.target === foglio.current && chiudi()}>

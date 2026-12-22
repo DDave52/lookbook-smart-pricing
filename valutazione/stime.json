@@ -5,1501 +5,1478 @@
     "capo": "cappotto",
     "prova": 1,
     "ok": true,
-    "secondi": 4.075061584000003,
+    "secondi": 3.9307585000000036,
     "suggested_price": 35,
     "range": {
       "min": 25,
       "max": 45
     },
-    "motivation": "È un cappotto dal taglio classico, facile da abbinare e adatto alla stagione. Zara ha una fascia accessibile e il capo è dichiarato in buone condizioni, quindi il prezzo resta moderato rispetto al nuovo. Dicembre è un periodo favorevole per pubblicarlo. La stima è indicativa: non ci sono abbastanza vendite interne per un confronto affidabile.",
+    "motivation": "È un cappotto Zara dal taglio classico e dal colore facile da abbinare, caratteristiche che sostengono l’interesse nell’usato. Le condizioni dichiarate buone e l’assenza di difetti evidenti in foto sono positive, ma Zara resta un marchio di fascia accessibile. È in stagione a dicembre; lo storico interno non offre abbastanza vendite per affinare la stima, quindi il prezzo è indicativo.",
     "selling_tips": [
-      "Aggiungi una foto ravvicinata dell’etichetta e della composizione del tessuto.",
-      "Indica taglia, misure e composizione, soprattutto se contiene lana.",
-      "Mostra anche retro, interno e polsini per documentare meglio le condizioni.",
-      "Pubblicalo ora; se non ricevi richieste, prova a scendere gradualmente verso 30 euro."
+      "Aggiungi foto del retro, dell’etichetta con composizione e taglia e degli eventuali segni d’uso.",
+      "Indica le misure di spalle, torace e lunghezza per aiutare chi compra a valutare la vestibilità.",
+      "Pubblicalo ora; se non ricevi interesse, prova a scendere gradualmente verso 30 euro."
     ],
     "token": {
-      "input": 7607,
-      "output": 349
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "cappotto",
-    "prova": 2,
-    "ok": true,
-    "secondi": 3.8900145839999967,
-    "suggested_price": 35,
-    "range": {
-      "min": 25,
-      "max": 45
-    },
-    "motivation": "È un cappotto lungo dal colore e dal taglio versatili, adatti alla stagione fredda. Zara è un brand di fascia accessibile e lo stato dichiarato buono sostiene una valutazione moderata. Dicembre è un periodo favorevole per pubblicarlo. I dati interni disponibili non bastano per ricavare un prezzo mediano, quindi la stima si basa su categoria, brand e condizioni.",
-    "selling_tips": [
-      "Indica taglia, composizione e misure di spalle, torace e lunghezza.",
-      "Aggiungi foto dell'etichetta interna e del cappotto indossato.",
-      "Pubblicalo ora; se non ricevi interesse, prova a ridurre gradualmente il prezzo."
-    ],
-    "token": {
-      "input": 7607,
-      "output": 342
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "cappotto",
-    "prova": 3,
-    "ok": true,
-    "secondi": 5.096159249999997,
-    "suggested_price": 30,
-    "range": {
-      "min": 22,
-      "max": 38
-    },
-    "motivation": "È un cappotto lungo dal taglio classico, facile da abbinare e adatto alla stagione fredda. Zara è un brand di fascia accessibile e il valore dell’usato resta moderato; lo stato dichiarato buono sostiene una richiesta intermedia. Il cappotto è in stagione, ma non ci sono dati interni sufficienti per affinare la stima: il prezzo è quindi indicativo.",
-    "selling_tips": [
-      "Aggiungi foto dell’etichetta interna e del cappotto indossato, così si valutano meglio composizione e vestibilità.",
-      "Indica taglia, composizione del tessuto e misure di spalle, torace e lunghezza.",
-      "Pubblicalo ora; se non ricevi interesse, prova a scendere gradualmente verso 25 euro."
-    ],
-    "token": {
-      "input": 7607,
-      "output": 347
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "jeans",
-    "prova": 1,
-    "ok": true,
-    "secondi": 4.984095749999993,
-    "suggested_price": 30,
-    "range": {
-      "min": 24,
-      "max": 36
-    },
-    "motivation": "Per un Levi’s in buone condizioni, una fascia realistica tra privati è circa 24–36 euro; il modello non è identificabile dalla foto, quindi la stima resta prudente. Non risultano vendite interne sufficienti per affinare il prezzo: è una stima orientativa. I jeans si vendono durante tutto l’anno, anche a dicembre. Taglia e misure possono influire molto sulla rapidità della vendita.",
-    "selling_tips": [
-      "Aggiungi foto del retro, dell’etichetta interna e dell’eventuale patch sul retrovita.",
-      "Indica vita, cavallo e lunghezza della gamba misurati in piano.",
-      "Pubblica il capo ora; se non ricevi interesse, prova a scendere gradualmente verso 24 euro."
-    ],
-    "token": {
-      "input": 7589,
-      "output": 493
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "jeans",
-    "prova": 2,
-    "ok": true,
-    "secondi": 4.092222915999999,
-    "suggested_price": 35,
-    "range": {
-      "min": 25,
-      "max": 45
-    },
-    "motivation": "La foto mostra un modello classico e versatile, facile da abbinare. La stima tiene conto delle buone condizioni dichiarate e del brand indicato nei dati, ma non è possibile identificarne con certezza il modello dalla foto. I jeans si vendono tutto l’anno; non risultano vendite interne sufficienti per affinare la stima.",
-    "selling_tips": [
-      "Aggiungi foto del retro e dell’etichetta interna, oltre alla taglia e alle misure di vita e interno gamba.",
-      "Indica chiaramente il modello se riesci a leggerlo sull’etichetta.",
-      "Parti da 35 € e valuta un piccolo ribasso se non ricevi richieste."
-    ],
-    "token": {
-      "input": 7589,
-      "output": 426
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "jeans",
-    "prova": 3,
-    "ok": true,
-    "secondi": 3.965724875,
-    "suggested_price": 30,
-    "range": {
-      "min": 22,
-      "max": 38
-    },
-    "motivation": "È un modello classico Levi’s, facile da abbinare e richiesto tutto l’anno. La foto mostra un denim dall’aspetto regolare, ma lo stato dichiarato è buono e non è identificabile con certezza il modello specifico. I dati interni di vendita non offrono un riferimento utile, quindi questa è una stima basata sulla categoria e sul brand.",
-    "selling_tips": [
-      "Aggiungi foto del retro e dei dettagli dell’etichetta interna, così si può identificare il modello.",
-      "Indica taglia e misure di vita, cavallo e lunghezza interna.",
-      "Se vuoi venderli più rapidamente, pubblicali a 27–28 € lasciando spazio a una piccola trattativa."
-    ],
-    "token": {
-      "input": 7589,
-      "output": 327
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "sneakers",
-    "prova": 1,
-    "ok": true,
-    "secondi": 4.407509375000002,
-    "suggested_price": 12,
-    "range": {
-      "min": 8,
-      "max": 18
-    },
-    "motivation": "Le scarpe appaiono usate e mostrano pieghe sulla tomaia e ingiallimento della suola, coerenti con condizioni discrete. Non si distingue un modello preciso, quindi la stima considera scarpe sportive Nike generiche, senza attribuire valore a una linea particolare. Le scarpe si vendono tutto l'anno; non ci sono abbastanza dati interni per usare una mediana di vendita. Un prezzo contenuto può aiutare a trovare chi le cerca per uso quotidiano.",
-    "selling_tips": [
-      "Aggiungi foto nitide di suole, talloni e interno, oltre alla vista laterale.",
-      "Pulisci delicatamente tomaia e suole prima di fotografarle, senza coprire o ritoccare i segni d'uso.",
-      "Indica taglia e condizioni in modo preciso nell'annuncio.",
-      "Se non ricevi interesse dopo qualche giorno, prova a scendere verso 8–10 euro."
-    ],
-    "token": {
-      "input": 7583,
-      "output": 378
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "sneakers",
-    "prova": 2,
-    "ok": true,
-    "secondi": 4.825338041999996,
-    "suggested_price": 12,
-    "range": {
-      "min": 8,
-      "max": 18
-    },
-    "motivation": "Sono sneakers Nike, ma il modello preciso non si riconosce e non è visibile un logo leggibile. Le pieghe, lo sporco e l’ingiallimento si notano, quindi lo stato discreto limita il prezzo rispetto a un paio in buone condizioni. Le scarpe si vendono durante tutto l’anno; non ho dati interni sufficienti per affinare la stima, che resta indicativa.",
-    "selling_tips": [
-      "Fotografa anche suole, talloni e interno per mostrare bene l’usura.",
-      "Pulisci delicatamente la tomaia e la suola prima di rifare le foto.",
-      "Indica taglia, modello se riesci a identificarlo e difetti presenti.",
-      "Pubblica a un prezzo vicino a 18 € se accetti offerte, e valuta di scendere verso 12 € per vendere prima."
-    ],
-    "token": {
-      "input": 7583,
-      "output": 363
-    },
-    "tool": [
-      "stagionalita",
-      "storico_prezzi"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "sneakers",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.179424665999999,
-    "suggested_price": 12,
-    "range": {
-      "min": 8,
-      "max": 18
-    },
-    "motivation": "Sono sneakers usate di un brand sportivo noto, ma dalle foto non si identifica il modello e le condizioni appaiono segnate: pieghe e sporco riducono il valore. Le scarpe si possono proporre tutto l’anno. Non ci sono abbastanza vendite interne per un confronto, quindi la cifra è una stima basata sul tipo di capo e sullo stato visibile.",
-    "selling_tips": [
-      "Pulisci delicatamente tomaia e suole prima di fotografarle, senza usare prodotti aggressivi.",
-      "Aggiungi foto nitide del logo, delle etichette interne e delle suole, oltre a indicare la taglia.",
-      "Pubblica tutto l’anno e valuta di partire da 18 € lasciando margine per una proposta."
-    ],
-    "token": {
-      "input": 7583,
-      "output": 346
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "tshirt",
-    "prova": 1,
-    "ok": true,
-    "secondi": 3.744789582999998,
-    "suggested_price": 4,
-    "range": {
-      "min": 3,
-      "max": 6
-    },
-    "motivation": "È una t-shirt basic di fascia economica e il brand indicato è H&M. Le condizioni dichiarate buone sono compatibili con quanto si vede, senza difetti evidenti. Non ci sono abbastanza dati interni per un confronto; la fascia proposta è quindi una stima. A fine dicembre è fuori stagione, perciò conviene restare nella parte bassa della forchetta.",
-    "selling_tips": [
-      "Pubblicala tra marzo e luglio, quando le t-shirt si cercano di più.",
-      "Aggiungi una foto dell'etichetta e indica la taglia.",
-      "Misura larghezza e lunghezza per aiutare chi compra a valutare la vestibilità."
-    ],
-    "da_sistemare": [
-      {
-        "cosa": "Tessuto leggermente stropicciato",
-        "rimedio": "Stira la t-shirt o sistemala con un vaporizzatore prima di rifare le foto."
-      }
-    ],
-    "token": {
-      "input": 7599,
-      "output": 350
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "tshirt",
-    "prova": 2,
-    "ok": true,
-    "secondi": 3.736125667,
-    "suggested_price": 4,
-    "range": {
-      "min": 3,
-      "max": 6
-    },
-    "motivation": "È una T-shirt basic di H&M: il modello semplice ha una domanda ampia, ma il valore dell’usato resta contenuto. Lo stato dichiarato è buono e nella foto non si notano difetti evidenti. La stagione è poco favorevole a dicembre; puoi pubblicarla ora, ma è più probabile trovare interesse tra marzo e luglio. Non ci sono abbastanza vendite interne per un confronto, quindi il prezzo è una stima.",
-    "selling_tips": [
-      "Aggiungi una foto nitida dell’etichetta interna e indica la taglia.",
-      "Scatta una foto indossata o con le misure di torace e lunghezza.",
-      "Se non ricevi interesse, prova a ripubblicarla tra marzo e maggio."
-    ],
-    "da_sistemare": [
-      {
-        "cosa": "Tessuto leggermente stropicciato",
-        "rimedio": "Stira o vaporizza la maglietta prima di rifare le foto."
-      }
-    ],
-    "token": {
-      "input": 7599,
-      "output": 360
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "tshirt",
-    "prova": 3,
-    "ok": true,
-    "secondi": 3.4906728749999965,
-    "suggested_price": 4,
-    "range": {
-      "min": 3,
-      "max": 6
-    },
-    "motivation": "È una t-shirt basic di H&M, senza dettagli o modello particolare visibili, quindi la domanda è ampia ma il valore usato resta contenuto. Lo stato dichiarato buono sostiene una cifra modesta, anche se la stagione è poco favorevole a dicembre. I dati interni disponibili non bastano per ricavare un prezzo mediano: questa è una stima.",
-    "selling_tips": [
-      "Pubblicala tra marzo e luglio, quando le t-shirt si cercano di più.",
-      "Aggiungi una foto dell’etichetta e indica taglia e composizione.",
-      "Specifica eventuali piccoli segni d’uso non visibili nella foto."
-    ],
-    "da_sistemare": [
-      {
-        "cosa": "Tessuto leggermente stropicciato",
-        "rimedio": "Stirala o vaporizzala prima di rifare le foto."
-      }
-    ],
-    "token": {
-      "input": 7599,
-      "output": 338
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "vestito",
-    "prova": 1,
-    "ok": true,
-    "secondi": 6.405039375,
-    "suggested_price": 22,
-    "range": {
-      "min": 18,
-      "max": 27
-    },
-    "motivation": "È un abito floreale lungo di Zara, con un taglio versatile e una fantasia vistosa. Il nuovo con cartellino giustifica un prezzo superiore rispetto a un capo già indossato, ma Zara ha un’ampia offerta e il modello non è identificabile come particolare o ricercato. Gli abiti sono in stagione anche a dicembre secondo il periodo indicato. La stima è orientativa, perché non ci sono dati interni di vendita sufficienti.",
-    "selling_tips": [
-      "Aggiungi una foto nitida del cartellino e dell’etichetta interna.",
-      "Mostra l’abito anche da vicino, così si vedono meglio stampa e tessuto.",
-      "Indica taglia, composizione e misure principali nell’annuncio.",
-      "Se non ricevi contatti, prova a scendere gradualmente verso 18 euro."
-    ],
-    "token": {
-      "input": 7599,
-      "output": 476
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "vestito",
-    "prova": 2,
-    "ok": true,
-    "secondi": 4.8919378749999956,
-    "suggested_price": 25,
-    "range": {
-      "min": 18,
-      "max": 32
-    },
-    "motivation": "È un abito Zara dal taglio lungo e dalla fantasia floreale, facile da proporre per occasioni informali o primaverili. Il cartellino ancora attaccato, se presente, sostiene un prezzo superiore rispetto a un capo già indossato. Non ho dati interni sufficienti per confronti affidabili, quindi questa è una stima basata sul tipo di capo e sul brand. Dicembre è tra i mesi favorevoli indicati per pubblicare vestiti, anche se la fantasia può attirare più interesse con l’avvicinarsi della primavera.",
-    "selling_tips": [
-      "Aggiungi una foto ravvicinata del cartellino e delle etichette interne.",
-      "Scatta una foto frontale completa e una del retro, con luce naturale.",
-      "Pubblica a 30–32 € e valuta di scendere verso 25 € se non ricevi interesse.",
-      "Indica taglia, composizione del tessuto e misure principali nell’annuncio."
-    ],
-    "avvisi": [
-      "Lo stato è indicato come nuovo con cartellino, ma il cartellino non è visibile nella foto: aggiungi una foto in cui si veda."
-    ],
-    "token": {
-      "input": 7599,
-      "output": 415
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": false,
-    "capo": "vestito",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.86696675,
-    "suggested_price": 23,
-    "range": {
-      "min": 18,
-      "max": 28
-    },
-    "motivation": "Per un abito Zara senza modello identificabile, la stima si basa sul tipo di capo e sulla domanda generale dell’usato. Lo stato dichiarato nuovo con cartellino sostiene un prezzo nella parte medio-alta della forchetta, anche se il cartellino non si distingue in foto. Gli abiti sono in stagione anche a dicembre, secondo la stagionalità indicativa.",
-    "selling_tips": [
-      "Aggiungi una foto ravvicinata del cartellino e dell’etichetta interna.",
-      "Indica taglia e composizione del tessuto nell’annuncio.",
-      "Pubblica ora e valuta un piccolo ribasso se non ricevi contatti."
-    ],
-    "token": {
-      "input": 7599,
-      "output": 462
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "borsa",
-    "prova": 1,
-    "ok": true,
-    "secondi": 4.871377458000003,
-    "suggested_price": 45,
-    "range": {
-      "min": 35,
-      "max": 60
-    },
-    "motivation": "La foto mostra una borsa nera a spalla, ma non permette di verificare il brand o il materiale. Se è una Furla originale, il marchio sostiene la stima; il prezzo resta moderato perché non si riconosce un modello particolare e lo stato dichiarato è buono. Non ci sono dati interni sufficienti per un confronto, quindi la cifra è una stima. Le borse si vendono tutto l’anno, anche in questo periodo.",
-    "selling_tips": [
-      "Aggiungi foto nitide di logo, etichette interne e dettagli della chiusura; il prezzo vale se la borsa è originale.",
-      "Fotografa anche interno, fondo e manici, così chi compra può valutare meglio le condizioni.",
-      "Indica misure, materiale se noto e presenza di eventuali segni d’uso.",
-      "Se non ricevi richieste, prova a scendere gradualmente verso 35 euro."
-    ],
-    "token": {
-      "input": 7589,
-      "output": 480
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "borsa",
-    "prova": 2,
-    "ok": true,
-    "secondi": 5.125104542000001,
-    "suggested_price": 60,
-    "range": {
-      "min": 40,
-      "max": 80
-    },
-    "motivation": "La stima considera il brand Furla indicato nei dati, anche se non è leggibile nella foto. La borsa ha un modello semplice e versatile; le condizioni dichiarate buone e il colore classico sostengono il prezzo, mentre i pochi dati interni non permettono un confronto utile. Le borse si vendono tutto l’anno, quindi puoi pubblicarla subito.",
-    "selling_tips": [
-      "Aggiungi foto nitide dell’interno, della base e degli angoli per documentare le condizioni.",
-      "Fotografa un eventuale logo o cartellino interno, così chi compra può verificare il brand.",
-      "Se vuoi vendere più rapidamente, parti da 60 € e valuta offerte intorno ai 45–50 €."
-    ],
-    "token": {
-      "input": 7589,
-      "output": 424
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "borsa",
-    "prova": 3,
-    "ok": true,
-    "secondi": 5.816333040999998,
-    "suggested_price": 55,
-    "range": {
-      "min": 40,
-      "max": 75
-    },
-    "motivation": "La foto mostra una borsa a spalla semplice e versatile, ma non permette di verificare il brand né il materiale. La stima si basa quindi sul dato Furla fornito e vale se il marchio e l’originalità sono confermati. Lo stato dichiarato è buono e l’accessorio si può proporre tutto l’anno. Non ci sono abbastanza vendite interne per usare uno storico come riferimento, quindi il prezzo è indicativo.",
-    "selling_tips": [
-      "Aggiungi foto nitide del logo, delle etichette interne e delle chiusure.",
-      "Mostra anche interno, fondo e angoli per documentare le condizioni.",
-      "Indica misure e materiale riportato sull’etichetta, se presente.",
-      "Puoi partire da 65 € e scendere verso 55 € se non ricevi richieste."
-    ],
-    "token": {
-      "input": 7589,
-      "output": 499
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "camicia",
-    "prova": 1,
-    "ok": true,
-    "secondi": 5.169774042000001,
-    "suggested_price": 22,
-    "range": {
-      "min": 15,
-      "max": 30
-    },
-    "motivation": "Per una camicia Ralph Lauren usata, il taglio classico e il colore versatile aiutano la vendibilità. Lo stato dichiarato buono e l’assenza di difetti evidenti nelle foto sostengono una stima nella fascia media. Le camicie si vendono tutto l’anno, anche se i dati interni non offrono un riferimento sufficiente: il prezzo è quindi una stima.",
-    "selling_tips": [
-      "Aggiungi foto nitide di etichette e dettagli, così chi compra può verificare marca, taglia e composizione.",
-      "Indica le misure di spalle, torace e lunghezza.",
-      "Puoi pubblicarla in qualsiasi periodo; se non ricevi contatti, prova a scendere verso 18–20 €."
-    ],
-    "da_sistemare": [
-      {
-        "cosa": "Qualche piega sulle maniche e sul tessuto",
-        "rimedio": "Stirala o vaporizzala prima di rifare le foto."
-      }
-    ],
-    "token": {
-      "input": 7589,
-      "output": 518
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "camicia",
-    "prova": 2,
-    "ok": true,
-    "secondi": 5.515964707999999,
-    "suggested_price": 24,
-    "range": {
-      "min": 18,
-      "max": 30
-    },
-    "motivation": "La camicia azzurra ha un modello classico e facile da abbinare, che può interessare tutto l’anno. Per Ralph Lauren, il brand dichiarato sostiene il prezzo, ma dalle foto non è possibile verificarlo. Lo stato indicato come buono e l’assenza di difetti evidenti suggeriscono una fascia intermedia. Non ci sono abbastanza vendite interne per affinare la stima.",
-    "selling_tips": [
-      "Aggiungi una foto ravvicinata dell’etichetta del brand e della taglia.",
-      "Fotografa la camicia stirata, includendo anche retro, polsini e taschino.",
-      "Indica misure di spalle, torace e lunghezza per aiutare chi compra."
-    ],
-    "da_sistemare": [
-      {
-        "cosa": "Leggere pieghe sul tessuto, soprattutto sulle maniche",
-        "rimedio": "Stira o vaporizza la camicia prima di rifare le foto"
-      }
-    ],
-    "token": {
-      "input": 7589,
-      "output": 563
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "camicia",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.574385332999999,
-    "suggested_price": 30,
-    "range": {
-      "min": 22,
-      "max": 38
-    },
-    "motivation": "Ralph Lauren è un brand conosciuto e una camicia azzurra dal taglio classico può interessare tutto l’anno. Le buone condizioni dichiarate sostengono la valutazione, ma dalla foto non si vedono etichetta e dettagli del modello. Non risultano abbastanza vendite interne per orientare la stima, quindi il prezzo si basa su una valutazione generale dell’usato. Puoi partire da 30 € e accettare offerte nella parte bassa della forchetta.",
-    "selling_tips": [
-      "Aggiungi foto nitide dell’etichetta interna e dell’eventuale logo.",
-      "Fotografa anche retro, polsini e dettagli del colletto.",
-      "Indica taglia, vestibilità e composizione del tessuto nell’annuncio."
-    ],
-    "da_sistemare": [
-      {
-        "cosa": "Tessuto leggermente stropicciato",
-        "rimedio": "Stira o vaporizza la camicia prima di rifare le foto."
-      }
-    ],
-    "token": {
-      "input": 7589,
-      "output": 464
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "cappotto",
-    "prova": 1,
-    "ok": true,
-    "secondi": 4.3871737920000005,
-    "suggested_price": 25,
-    "range": {
-      "min": 18,
-      "max": 32
-    },
-    "motivation": "È un cappotto dal modello classico e versatile, adatto alla stagione fredda. La mediana delle vendite interne simulate per Zara in questa categoria è 25 €, un indizio in linea con il prezzo consigliato. Lo stato dichiarato è buono e la foto non mostra difetti evidenti. Dicembre è un periodo favorevole per pubblicarlo.",
-    "selling_tips": [
-      "Aggiungi foto dell’etichetta con brand e composizione del tessuto.",
-      "Indica taglia, misure e composizione, se disponibili.",
-      "Pubblicalo ora e, se non ricevi interesse, prova a scendere verso 20 €."
-    ],
-    "token": {
-      "input": 7599,
-      "output": 323
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "cappotto",
-    "prova": 2,
-    "ok": true,
-    "secondi": 3.7724497089999995,
-    "suggested_price": 25,
-    "range": {
-      "min": 18,
-      "max": 32
-    },
-    "motivation": "È un cappotto dal taglio classico, facile da abbinare e adatto alla stagione fredda. La foto non mostra un’etichetta leggibile, quindi considero Zara solo sulla base dei dati forniti. Per capi Zara di questa categoria, lo storico interno simulato indica una mediana di 25 € su tre vendite; è un riferimento limitato, non una garanzia. Le buone condizioni dichiarate e il periodo favorevole sostengono un prezzo intorno alla mediana.",
-    "selling_tips": [
-      "Aggiungi foto dell’etichetta di composizione e del marchio, oltre a una foto del cappotto indossato.",
-      "Indica taglia, misure di spalle e lunghezza e la composizione del tessuto.",
-      "Pubblicalo ora: cappotti e giacche sono in stagione anche a gennaio.",
-      "Puoi partire da 28 € e scendere verso 25 € se non ricevi interesse."
-    ],
-    "token": {
-      "input": 7599,
-      "output": 393
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "cappotto",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.298489707999999,
-    "suggested_price": 25,
-    "range": {
-      "min": 20,
-      "max": 32
-    },
-    "motivation": "È un cappotto classico, facile da abbinare e adatto alla stagione fredda. Zara è un brand accessibile e il valore dell’usato resta contenuto; lo stato dichiarato buono e il taglio intramontabile sostengono la stima. In questo periodo i cappotti sono in stagione. Come riferimento, le vendite interne simulate indicano una mediana di 25 euro, ma i dati sono limitati.",
-    "selling_tips": [
-      "Aggiungi foto dell’etichetta del brand e della composizione del tessuto.",
-      "Fotografa anche l’interno, i polsini e la chiusura per documentare le condizioni.",
-      "Pubblicalo ora; puoi partire da 30 euro e scendere verso 25 se non ricevi richieste."
-    ],
-    "token": {
-      "input": 7599,
-      "output": 365
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "cintura",
-    "prova": 1,
-    "ok": true,
-    "secondi": 4.434251042000003,
-    "suggested_price": 10,
-    "range": {
-      "min": 6,
-      "max": 15
-    },
-    "motivation": "È una cintura classica, un accessorio facile da abbinare e vendibile tutto l’anno. Le pieghe e i segni visibili, insieme alle condizioni dichiarate discrete, ne riducono il valore. Non ci sono dati sufficienti sulle vendite interne per affinare la stima; il prezzo è quindi indicativo.",
-    "selling_tips": [
-      "Fotografa il retro e l’eventuale etichetta interna, così si possono verificare brand e materiale.",
-      "Aggiungi la lunghezza totale e la distanza tra i fori.",
-      "Pubblicala a 15 euro se sei disposto a trattare, oppure a 10 euro per favorire una vendita più rapida."
-    ],
-    "token": {
-      "input": 7589,
-      "output": 369
-    },
-    "tool": [
-      "stagionalita",
-      "storico_prezzi"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "cintura",
-    "prova": 2,
-    "ok": true,
-    "secondi": 4.640472291000005,
-    "suggested_price": 8,
-    "range": {
-      "min": 5,
-      "max": 12
-    },
-    "motivation": "Una cintura usata ha un valore contenuto e le condizioni discrete, con segni evidenti sulla superficie, abbassano il prezzo. Il prezzo è una stima: non ci sono abbastanza vendite interne per un riferimento affidabile. Gli accessori si possono proporre tutto l’anno, anche se lo stato limita la fascia alta.",
-    "selling_tips": [
-      "Fotografa anche l’interno e l’eventuale etichetta o logo per documentare il brand e il materiale.",
-      "Indica la lunghezza totale e la distanza tra i fori, così chi compra può verificare la vestibilità.",
-      "Pubblicala a 10–12 € se sei disposto a trattare; punta a circa 8 € per una vendita più rapida."
-    ],
-    "token": {
-      "input": 7589,
-      "output": 335
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "cintura",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.615517958000004,
-    "suggested_price": 10,
-    "range": {
-      "min": 6,
-      "max": 15
-    },
-    "motivation": "È una cintura classica, ma dalle foto non si vede un logo che confermi il brand indicato. Le pieghe e i segni d’usura sono coerenti con condizioni discrete e riducono il prezzo. Non ho dati interni sufficienti per confrontarla con vendite simili; la stima si basa sul tipo di accessorio e sul suo stato. Le cinture si possono proporre tutto l’anno.",
-    "selling_tips": [
-      "Aggiungi una foto nitida dell’etichetta o del logo, se presente.",
-      "Indica la lunghezza totale e la misura dal foro centrale alla fibbia.",
-      "Pubblicala a 10 € e valuta di scendere verso 6 € se vuoi venderla più rapidamente."
-    ],
-    "token": {
-      "input": 7589,
-      "output": 402
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "gonna",
-    "prova": 1,
-    "ok": true,
-    "secondi": 3.7397286249999997,
-    "suggested_price": 18,
-    "range": {
-      "min": 12,
-      "max": 24
-    },
-    "motivation": "È una gonna lunga plissettata, un modello versatile di Mango, brand di fascia accessibile. Lo stato dichiarato buono sostiene una valutazione moderata, ma non si vedono dettagli o materiali che giustifichino un prezzo più alto. A fine dicembre non è il periodo più favorevole per le gonne: la stima è indicativa, perché non ci sono abbastanza vendite interne per ricavare una mediana.",
-    "selling_tips": [
-      "Indica taglia, misure di vita e lunghezza e, se possibile, la composizione del tessuto.",
-      "Aggiungi una foto dell'etichetta e una della gonna indossata, così si capiscono meglio vestibilità e materiale.",
-      "Se non ricevi interesse, prova a ripubblicarla tra marzo e giugno o a settembre."
-    ],
-    "token": {
-      "input": 7591,
-      "output": 332
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "gonna",
-    "prova": 2,
-    "ok": true,
-    "secondi": 3.098859625000001,
-    "suggested_price": 15,
-    "range": {
-      "min": 10,
-      "max": 20
-    },
-    "motivation": "La gonna ha un taglio lungo e plissettato, versatile ma di un modello non particolarmente raro. Per Mango e in buone condizioni, una stima realistica tra privati è contenuta; non ci sono abbastanza vendite interne per affinare il prezzo. A dicembre le gonne sono fuori stagione, quindi puoi puntare alla parte bassa della forchetta oppure attendere la primavera.",
-    "selling_tips": [
-      "Indica misure di vita e lunghezza, oltre alla taglia.",
-      "Aggiungi una foto ravvicinata del tessuto e dell'etichetta del brand.",
-      "Per vendere prima, prova 10–12 € ora; ripubblica a marzo o aprile se puoi aspettare."
-    ],
-    "token": {
-      "input": 7591,
-      "output": 315
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "gonna",
-    "prova": 3,
-    "ok": true,
-    "secondi": 3.6260695419999975,
-    "suggested_price": 16,
-    "range": {
-      "min": 12,
-      "max": 20
-    },
-    "motivation": "La gonna ha un taglio lungo e plissettato, versatile ma non legato a un modello riconoscibile. Per Mango, in buone condizioni, una stima prudente è di 12–20 €. Non ci sono abbastanza vendite interne per affinare il prezzo. Le gonne si vendono meglio in primavera e all’inizio dell’autunno, quindi a dicembre la domanda può essere più contenuta.",
-    "selling_tips": [
-      "Aggiungi una foto dell’etichetta e indica taglia e composizione del tessuto.",
-      "Fotografala anche indossata o su un manichino, mostrando lunghezza e vestibilità.",
-      "Se non ricevi contatti, prova a scendere verso 12–14 €; ripubblicala tra marzo e maggio."
-    ],
-    "token": {
-      "input": 7591,
-      "output": 326
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "jeans",
-    "prova": 1,
-    "ok": true,
-    "secondi": 5.4684863749999995,
-    "suggested_price": 28,
-    "range": {
-      "min": 22,
-      "max": 34
-    },
-    "motivation": "Per un paio di jeans in buone condizioni, questa è una fascia realistica; il taglio dritto e il colore classico sono facili da abbinare. Come riferimento, la mediana interna LookBook per i jeans Levi's è di 26,50 €, basata su 4 vendite simulate. I jeans si vendono tutto l’anno: puoi partire da 28 € e trattare leggermente.",
-    "selling_tips": [
-      "Aggiungi foto del retro e delle etichette interne, così si possono verificare brand e modello.",
-      "Indica taglia ed eventuali misure di vita, cavallo e lunghezza interna.",
-      "Se non ricevi interesse dopo qualche settimana, prova a scendere verso 24 €."
-    ],
-    "token": {
-      "input": 7583,
-      "output": 437
-    },
-    "tool": [
-      "stagionalita",
-      "storico_prezzi"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "jeans",
-    "prova": 2,
-    "ok": true,
-    "secondi": 5.081121166999999,
-    "suggested_price": 27,
-    "range": {
-      "min": 22,
-      "max": 32
-    },
-    "motivation": "Per taglio e colore è un modello versatile, adatto a molte persone. I jeans si vendono bene tutto l’anno e lo stato dichiarato buono è coerente con l’aspetto visibile. Come riferimento, la mediana delle vendite interne simulate per i jeans Levi’s è 26,50 €; la proposta resta vicina a questo dato, con una forchetta per taglia e vestibilità non visibili.",
-    "selling_tips": [
-      "Aggiungi una foto del retro e dei dettagli delle etichette per identificare meglio il modello.",
-      "Indica la taglia e le misure di vita, cavallo e interno gamba.",
-      "Se non ricevi interesse, prova a scendere gradualmente verso 22–24 €."
-    ],
-    "token": {
-      "input": 7583,
-      "output": 439
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "jeans",
-    "prova": 3,
-    "ok": true,
-    "secondi": 5.054407209,
-    "suggested_price": 27,
-    "range": {
-      "min": 20,
-      "max": 34
-    },
-    "motivation": "Il taglio classico e il denim blu sono facili da abbinare e adatti a una domanda ampia. La mediana interna LookBook per jeans Levi's è 26,50 €, basata su quattro vendite simulate: è un riferimento indicativo. Lo stato dichiarato buono sostiene un prezzo nella fascia centrale, anche se il modello preciso non è identificabile dalle foto. I jeans si vendono bene tutto l’anno.",
-    "selling_tips": [
-      "Aggiungi una foto nitida dell’etichetta interna e del retro per mostrare meglio il brand e identificare il modello.",
-      "Indica taglia in etichetta e misure di vita, cavallo e lunghezza.",
-      "Se vuoi vendere più in fretta, valuta un piccolo ribasso dopo alcuni giorni senza richieste."
-    ],
-    "token": {
-      "input": 7583,
-      "output": 420
-    },
-    "tool": [
-      "stagionalita",
-      "storico_prezzi"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "maglione",
-    "prova": 1,
-    "ok": true,
-    "secondi": 6.69051275,
-    "suggested_price": 10,
-    "range": {
-      "min": 7,
-      "max": 14
-    },
-    "motivation": "Per un maglione Benetton usato, la forchetta è contenuta; hai indicato condizioni discrete, anche se la foto non mostra difetti specifici. Il motivo puntinato dà carattere, ma non si vede un modello particolare o un elemento raro. La maglieria è in stagione a dicembre. Non ho dati interni sufficienti per un confronto, quindi è una stima basata sul tipo di capo e sul brand.",
-    "selling_tips": [
-      "Aggiungi foto del maglione steso per intero e di eventuali segni d’uso.",
-      "Fotografa l’etichetta con composizione e taglia.",
-      "Pubblicalo ora e considera di scendere verso 7–8 € se vuoi venderlo più rapidamente."
-    ],
-    "token": {
-      "input": 7598,
-      "output": 432
-    },
-    "tool": [
-      "stagionalita",
-      "storico_prezzi"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "maglione",
-    "prova": 2,
-    "ok": true,
-    "secondi": 4.054827374999999,
-    "suggested_price": 8,
-    "range": {
-      "min": 5,
-      "max": 12
-    },
-    "motivation": "La stima considera un maglione Benetton di fascia accessibile e lo stato dichiarato discreto, che invita a restare su un prezzo contenuto. I puntini chiari sembrano integrati nel filato e non un difetto evidente. La maglieria è in stagione a dicembre; i dati interni non offrono vendite sufficienti come riferimento, quindi questa è una stima indicativa.",
-    "selling_tips": [
-      "Fotografa il maglione disteso per mostrare meglio forma e vestibilità.",
-      "Aggiungi una foto nitida dell'etichetta con composizione e taglia.",
-      "Indica nell'annuncio eventuali segni d'uso non visibili nella foto.",
-      "Pubblicalo ora, oppure riproponilo tra settembre e gennaio."
-    ],
-    "token": {
-      "input": 7598,
-      "output": 347
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "maglione",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.305240999999998,
-    "suggested_price": 10,
-    "range": {
-      "min": 7,
-      "max": 14
-    },
-    "motivation": "È un maglione dal modello semplice e dal colore versatile; il brand indicato è Benetton, fascia accessibile. Lo stato discreto limita il prezzo rispetto a un capo senza segni d’uso, anche se nella foto non si distinguono difetti precisi. La maglieria è in stagione a dicembre; il prezzo è una stima, perché non ci sono dati interni sufficienti sulle vendite.",
-    "selling_tips": [
-      "Aggiungi foto nitide dell’etichetta e dei polsini, per mostrare meglio marca e condizioni.",
-      "Indica composizione e taglia, se leggibili sull’etichetta.",
-      "Pubblicalo ora e valuta di partire da 12–14 € se non emergono difetti; puoi scendere verso 10 € se vuoi venderlo prima."
-    ],
-    "token": {
-      "input": 7598,
-      "output": 455
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "pantaloni",
-    "prova": 1,
-    "ok": true,
-    "secondi": 3.7097621669999934,
-    "suggested_price": 22,
-    "range": {
-      "min": 16,
-      "max": 28
-    },
-    "motivation": "Sono pantaloni classici e versatili, adatti a diverse occasioni e vendibili tutto l’anno. Massimo Dutti è un brand di fascia medio-alta, ma il modello appare essenziale e non si distingue come una linea particolare. Lo stato dichiarato è buono; dalla foto non emergono difetti evidenti. La stima è indicativa: non ci sono dati interni di vendita sufficienti per questa categoria.",
-    "selling_tips": [
-      "Aggiungi foto dell’etichetta interna e della composizione del tessuto.",
-      "Indica taglia e misure di vita, cavallo e lunghezza.",
-      "Se non ricevi interesse, prova a scendere gradualmente verso 18–20 euro.",
-      "Pubblicali con luce naturale e includi una foto indossati per mostrare la vestibilità."
-    ],
-    "token": {
-      "input": 7596,
-      "output": 346
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "pantaloni",
-    "prova": 2,
-    "ok": true,
-    "secondi": 3.791366834,
-    "suggested_price": 22,
-    "range": {
-      "min": 16,
-      "max": 28
-    },
-    "motivation": "Sono pantaloni classici di un brand di fascia medio-alta, ma dalla foto non si riconosce un modello specifico. Le buone condizioni dichiarate e il colore versatile sostengono il prezzo; non si vedono difetti evidenti. I pantaloni si vendono durante tutto l’anno, quindi puoi pubblicarli subito. È una stima: non ci sono abbastanza vendite interne per un riferimento storico.",
-    "selling_tips": [
-      "Aggiungi foto dell’etichetta e della composizione del tessuto.",
-      "Indica taglia, misure di vita e lunghezza interna della gamba.",
-      "Fotografali anche indossati, così si capisce meglio la vestibilità.",
-      "Se non ricevi richieste dopo una o due settimane, prova a scendere di 2–3 euro."
-    ],
-    "token": {
-      "input": 7596,
-      "output": 350
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "pantaloni",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.077597541999996,
-    "suggested_price": 22,
-    "range": {
-      "min": 16,
-      "max": 28
-    },
-    "motivation": "Sono pantaloni classici di fascia media, versatili e portabili tutto l’anno. Il taglio ampio e il colore nero sono facili da abbinare, ma la categoria ha molta offerta nell’usato. Non ci sono abbastanza vendite interne per usare una mediana, quindi il prezzo è una stima basata sul brand, sul modello e sulle condizioni dichiarate.",
-    "selling_tips": [
-      "Aggiungi una foto dell’etichetta interna per mostrare brand e composizione.",
-      "Indica taglia, misure di vita e interno gamba.",
-      "Fotografali indossati o appesi, così si capiscono meglio vestibilità e lunghezza.",
-      "Se non ricevi interesse dopo qualche settimana, prova a scendere verso 18–20 €."
-    ],
-    "token": {
-      "input": 7596,
-      "output": 344
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "piumino",
-    "prova": 1,
-    "ok": true,
-    "secondi": 4.0910713329999995,
-    "suggested_price": 55,
-    "range": {
-      "min": 40,
-      "max": 70
-    },
-    "motivation": "È un piumino di un brand noto, ma dalle foto non si riconosce un modello preciso e non posso confermare il marchio dall’etichetta o dal logo. Le condizioni sono dichiarate buone e non si notano difetti evidenti. È un capo adatto alla stagione e dicembre è un buon momento per pubblicarlo. Non ci sono abbastanza vendite interne per ricavare un riferimento: il prezzo è quindi una stima basata sul tipo di capo e sulla domanda potenziale.",
-    "selling_tips": [
-      "Aggiungi foto nitide del logo e delle etichette interne, oltre a una foto di zip e polsini.",
-      "Indica taglia, vestibilità e composizione riportata sull’etichetta.",
-      "Pubblicalo ora; se non ricevi interesse, prova a scendere gradualmente verso 45–50 €."
-    ],
-    "token": {
-      "input": 7610,
-      "output": 361
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "piumino",
-    "prova": 2,
-    "ok": true,
-    "secondi": 3.9799639170000045,
-    "suggested_price": 55,
-    "range": {
-      "min": 40,
-      "max": 70
-    },
-    "motivation": "È un piumino pratico di un brand molto noto, ma il modello preciso non è identificabile dalla foto. Lo stato dichiarato è buono e non si notano difetti evidenti nell’immagine. È in stagione, quindi puoi puntare verso la parte alta della forchetta se imbottitura, zip e condizioni generali sono buone. Non ci sono abbastanza vendite interne per usare uno storico come riferimento: il prezzo è una stima.",
-    "selling_tips": [
-      "Aggiungi una foto nitida del logo e delle etichette interne per rendere verificabili brand e taglia.",
-      "Fotografa anche l’interno, i polsini e la zip; indica eventuali segni non visibili in questa immagine.",
-      "Pubblicalo ora, in piena stagione dei piumini.",
-      "Se non ricevi contatti dopo una o due settimane, prova a scendere verso 45–50 euro."
-    ],
-    "token": {
-      "input": 7610,
-      "output": 385
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "piumino",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.235307457999999,
-    "suggested_price": 55,
-    "range": {
-      "min": 40,
-      "max": 70
-    },
-    "motivation": "È un piumino con cappuccio di un marchio molto noto, ma dalle foto non si identifica il modello preciso. Considero lo stato dichiarato buono e l’assenza di difetti evidenti nell’immagine; non ci sono dati interni sufficienti per affinare la stima, quindi il prezzo è indicativo. È in stagione e puoi puntare alla parte alta della forchetta se cerniera e imbottitura sono integre. Il prezzo vale se il capo è originale.",
-    "selling_tips": [
-      "Aggiungi foto nitide del logo e delle etichette interne, oltre a un dettaglio di cerniera e polsini.",
-      "Specifica taglia, vestibilità e se l’imbottitura è in piuma o sintetica, se lo sai.",
-      "Pubblica ora; se non ricevi interesse, prova a scendere gradualmente verso 45 euro."
-    ],
-    "token": {
-      "input": 7610,
-      "output": 460
-    },
-    "tool": [
-      "stagionalita",
-      "storico_prezzi"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "sneakers",
-    "prova": 1,
-    "ok": true,
-    "secondi": 5.553048207999999,
-    "suggested_price": 25,
-    "range": {
-      "min": 18,
-      "max": 32
-    },
-    "motivation": "La forma è classica e le scarpe si possono proporre tutto l’anno. Le pieghe sulla tomaia e l’ingiallimento delle suole, coerenti con le condizioni discrete dichiarate, riducono il prezzo rispetto a un paio in buono stato. Come riferimento, la mediana interna simulata per scarpe Nike è 41,50 €, ma con sole quattro vendite è solo un’indicazione. La stima resta contenuta perché dalle foto non si identifica un modello preciso.",
-    "selling_tips": [
-      "Pulisci delicatamente tomaia e suole prima di fotografarle, senza usare prodotti aggressivi.",
-      "Aggiungi foto nitide dei lati, delle suole e delle etichette interne, così si possono verificare marca e taglia.",
-      "Indica nell’annuncio i segni d’uso visibili e la misura interna riportata sull’etichetta."
-    ],
-    "token": {
-      "input": 7577,
-      "output": 511
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "sneakers",
-    "prova": 2,
-    "ok": true,
-    "secondi": 6.274558709000001,
-    "suggested_price": 23,
-    "range": {
-      "min": 18,
-      "max": 28
-    },
-    "motivation": "Sono sneakers Nike dal modello non identificabile con certezza, un tipo di scarpa che può interessare tutto l’anno. Le pieghe sulla tomaia e l’ingiallimento della suola sono segni visibili che riducono il prezzo rispetto a un paio in condizioni migliori. Lo storico LookBook indica una mediana di 41,50 € su quattro vendite, ma lo stato dichiarato discreto giustifica una valutazione più bassa. 23 € è un prezzo realistico da cui partire.",
-    "selling_tips": [
-      "Fotografa anche lati, talloni e suole, così chi compra può valutare bene l’usura.",
-      "Pulisci delicatamente la tomaia e i lacci prima di scattare nuove foto.",
-      "Indica la taglia e, se disponibile, aggiungi una foto dell’etichetta interna.",
-      "Se non ricevi interesse, prova a scendere verso 18–20 €."
-    ],
-    "token": {
-      "input": 7577,
-      "output": 593
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "sneakers",
-    "prova": 3,
-    "ok": true,
-    "secondi": 5.690889208999999,
-    "suggested_price": 22,
-    "range": {
-      "min": 15,
-      "max": 30
-    },
-    "motivation": "Sono scarpe Nike di un marchio noto, ma dalle foto non si identifica il modello preciso. Le pieghe evidenti e l’ingiallimento delle suole, coerenti con le condizioni discrete dichiarate, riducono il prezzo rispetto a un paio in buono stato. La mediana interna LookBook per le scarpe Nike è 41,50 € su 4 vendite simulate, ma le condizioni visibili giustificano una stima più bassa. Le scarpe si possono proporre tutto l’anno.",
-    "selling_tips": [
-      "Aggiungi foto nitide della suola, dei lati e dell’interno, oltre a eventuali etichette con modello e taglia.",
-      "Pulisci delicatamente la tomaia e le suole prima di scattare nuove foto.",
-      "Indica chiaramente i segni d’usura e la taglia nell’annuncio.",
-      "Se vuoi vendere prima, prova a partire da 22 € e valuta offerte intorno ai 15–20 €."
-    ],
-    "token": {
-      "input": 7577,
-      "output": 503
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "tshirt",
-    "prova": 1,
-    "ok": true,
-    "secondi": 4.293320333,
-    "suggested_price": 4,
-    "range": {
-      "min": 3,
-      "max": 6
-    },
-    "motivation": "È una t-shirt basic di H&M, categoria con valore contenuto nell'usato. La mediana interna LookBook è 5 €, basata su tre vendite simulate, quindi è solo un riferimento. Lo stato dichiarato buono sostiene una cifra nella fascia bassa; a dicembre la t-shirt è fuori stagione e può richiedere più tempo per vendersi.",
-    "selling_tips": [
-      "Aggiungi una foto ravvicinata del tessuto e dell'etichetta, così chi compra può valutare meglio taglia e composizione.",
-      "Indica misure e vestibilità nell'annuncio.",
-      "Per venderla prima, valuta di abbinarla ad altri capi basic in un lotto.",
-      "Se non ricevi interesse, riprova a pubblicarla tra marzo e maggio."
-    ],
-    "token": {
-      "input": 7591,
-      "output": 337
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "tshirt",
-    "prova": 2,
-    "ok": true,
-    "secondi": 4.022652541999999,
-    "suggested_price": 4,
-    "range": {
-      "min": 3,
-      "max": 6
-    },
-    "motivation": "È una t-shirt basic di fascia accessibile; lo stato dichiarato buono sostiene un prezzo contenuto. Come riferimento, le vendite interne simulate per questa categoria e brand hanno una mediana di 5 €. A dicembre la categoria è fuori stagione, quindi conviene restare nella parte bassa della forchetta e riproporla in primavera.",
-    "selling_tips": [
-      "Aggiungi una foto nitida dell’etichetta e indica la taglia.",
-      "Pubblicala o rilanciala tra marzo e maggio, quando le t-shirt si cercano di più.",
-      "Mostra anche la t-shirt indossata o affiancata a un metro per rendere chiare vestibilità e misure."
-    ],
-    "da_sistemare": [
-      {
-        "cosa": "Tessuto leggermente stropicciato",
-        "rimedio": "Stirala o vaporizzala prima di rifare le foto."
-      }
-    ],
-    "token": {
-      "input": 7591,
-      "output": 360
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "tshirt",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.087586332999999,
-    "suggested_price": 5,
-    "range": {
-      "min": 3,
-      "max": 7
-    },
-    "motivation": "È una t-shirt basic, senza dettagli o modello particolare visibile, e il brand dichiarato è H&M. Per un capo in buone condizioni, la stima resta contenuta; come riferimento interno, la mediana disponibile è 5 euro su 3 vendite simulate. Le t-shirt si vendono meglio tra marzo e luglio, quindi dicembre è un periodo meno favorevole.",
-    "selling_tips": [
-      "Fotografala ben distesa dopo averla stirata, includendo anche il retro e l’etichetta.",
-      "Aggiungi taglia, misure e composizione del tessuto nell’annuncio.",
-      "Per venderla ora, considera la parte bassa della forchetta; ripubblicala in primavera se non ricevi interesse."
-    ],
-    "da_sistemare": [
-      {
-        "cosa": "Tessuto leggermente stropicciato",
-        "rimedio": "Stira la maglietta o stendila bene prima di rifare le foto."
-      }
-    ],
-    "token": {
-      "input": 7591,
-      "output": 358
-    },
-    "tool": [
-      "stagionalita",
-      "storico_prezzi"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "vestito",
-    "prova": 1,
-    "ok": true,
-    "secondi": 4.6022662500000004,
-    "suggested_price": 20,
-    "range": {
-      "min": 15,
-      "max": 25
-    },
-    "motivation": "È un abito Zara lungo e floreale, dal taglio facile da indossare; il brand ha una domanda ampia, ma di solito mantiene prezzi contenuti nell’usato. Lo stato dichiarato nuovo con cartellino giustifica una cifra sopra la mediana interna di 12 €, che è basata su sole 3 vendite simulate. Gli abiti sono in stagione anche a dicembre, ma questa stampa è più adatta alla primavera e all’estate: il prezzo consigliato tiene conto di entrambi gli aspetti.",
-    "selling_tips": [
-      "Fotografa il cartellino attaccato e l’etichetta interna in modo leggibile.",
-      "Aggiungi una foto intera dell’abito e una ravvicinata della stampa e della vita elasticizzata.",
-      "Indica taglia, composizione e misure; se non si vende, prova a ridurre gradualmente verso 15 €.",
-      "Per una platea interessata alla stampa floreale, valuta di ripubblicarlo tra marzo e giugno."
-    ],
-    "avvisi": [
-      "Il capo è dichiarato nuovo con cartellino, ma il cartellino non si distingue nella foto: controlla che sia ancora attaccato."
-    ],
-    "token": {
-      "input": 7591,
-      "output": 433
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "vestito",
-    "prova": 2,
-    "ok": true,
-    "secondi": 4.176366458,
-    "suggested_price": 18,
-    "range": {
-      "min": 14,
-      "max": 22
-    },
-    "motivation": "È un abito Zara, con una stampa floreale vistosa e un taglio lungo che può interessare per occasioni e vacanze. Il nuovo con cartellino giustifica un prezzo superiore a quello di un capo già usato, ma Zara ha in genere una fascia accessibile. La mediana interna disponibile è 12 euro, basata su sole tre vendite, quindi resta un riferimento indicativo. Dicembre è tra i mesi consigliati per pubblicare vestiti, anche se il modello è più adatto alla bella stagione.",
-    "selling_tips": [
-      "Fotografa anche il cartellino e l’etichetta della composizione, con immagini nitide.",
-      "Aggiungi foto del retro e una del vestito indossato o steso per mostrare meglio lunghezza e vestibilità.",
-      "Prova a pubblicarlo a 22 euro e valuta un piccolo ribasso se non ricevi richieste; riproponilo in primavera."
-    ],
-    "token": {
-      "input": 7591,
-      "output": 380
-    },
-    "tool": [
-      "storico_prezzi",
-      "stagionalita"
-    ],
-    "versione_prompt": "1.5"
-  },
-  {
-    "modello": "gpt-6-luna",
-    "storico": true,
-    "capo": "vestito",
-    "prova": 3,
-    "ok": true,
-    "secondi": 4.507669332999998,
-    "suggested_price": 18,
-    "range": {
-      "min": 14,
-      "max": 22
-    },
-    "motivation": "È un abito lungo floreale Zara, con un taglio versatile e una stampa vistosa. Il capo è dichiarato nuovo con cartellino, condizione che aiuta a sostenere un prezzo superiore a quello di un usato, anche se il cartellino non si vede nella foto. La mediana interna disponibile è 12 €, basata su 3 vendite simulate, quindi è solo un’indicazione. Dicembre è tra i mesi consigliati per pubblicare vestiti, anche se questo modello potrebbe attirare più interesse con l’avvicinarsi della primavera.",
-    "selling_tips": [
-      "Aggiungi una foto nitida del cartellino e dell’etichetta interna.",
-      "Indica taglia e composizione del tessuto nell’annuncio.",
-      "Fotografa anche il retro e la lunghezza intera dell’abito.",
-      "Pubblica ora oppure riproponilo a marzo; se non ricevi interesse, prova 16 €."
-    ],
-    "avvisi": [
-      "Il capo è dichiarato nuovo con cartellino, ma il cartellino non si vede nella foto."
-    ],
-    "token": {
-      "input": 7591,
+      "input": 7991,
       "output": 398
     },
     "tool": [
       "storico_prezzi",
       "stagionalita"
     ],
-    "versione_prompt": "1.5"
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "cappotto",
+    "prova": 2,
+    "ok": true,
+    "secondi": 3.6210722500000045,
+    "suggested_price": 30,
+    "range": {
+      "min": 22,
+      "max": 38
+    },
+    "motivation": "È un cappotto Zara dal taglio classico e dal colore cammello, facile da abbinare. La foto non mostra difetti evidenti, ma considero lo stato dichiarato buono e non si vede la composizione del tessuto. I dati interni sulle vendite sono insufficienti, quindi il prezzo è una stima. È un buon momento per pubblicarlo: i cappotti sono in stagione.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e una ravvicinata dell’etichetta con la composizione.",
+      "Indica taglia, misure e composizione del tessuto nell’annuncio.",
+      "Pubblicalo ora; se non ricevi interesse, prova a scendere a 27 € dopo qualche giorno."
+    ],
+    "token": {
+      "input": 7991,
+      "output": 383
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "cappotto",
+    "prova": 3,
+    "ok": true,
+    "secondi": 3.6636205830000037,
+    "suggested_price": 35,
+    "range": {
+      "min": 25,
+      "max": 45
+    },
+    "motivation": "È un cappotto Zara dal taglio classico e in un colore facile da abbinare, caratteristiche che aiutano la domanda nell’usato. La foto non permette di valutare composizione e dettagli del tessuto; considero quindi lo stato buono dichiarato e non aggiungo un premio per materiali particolari. Non ci sono abbastanza dati interni di vendita per un confronto, quindi la forchetta è una stima. Dicembre è un periodo favorevole per pubblicarlo.",
+    "selling_tips": [
+      "Aggiungi foto del retro, dell'etichetta di composizione e della chiusura.",
+      "Indica taglia, misure di spalle e lunghezza, e composizione del tessuto.",
+      "Pubblicalo ora; se non ricevi interesse, prova a scendere verso 30 euro."
+    ],
+    "token": {
+      "input": 7991,
+      "output": 382
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "jeans",
+    "prova": 1,
+    "ok": true,
+    "secondi": 3.3928804580000067,
+    "suggested_price": 28,
+    "range": {
+      "min": 20,
+      "max": 35
+    },
+    "motivation": "È un paio di jeans Levi’s dal taglio dritto e versatile, una tipologia che può interessare tutto l’anno. Le condizioni dichiarate buone sostengono una valutazione nella fascia media, anche se dalla foto non si identifica il modello preciso. Non ci sono dati interni sufficienti sulle vendite, quindi questa è una stima basata sul brand, sul taglio e sulle condizioni visibili.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e una ravvicinata dell’etichetta interna, se presente.",
+      "Indica misure di vita, cavallo e lunghezza per aiutare chi compra a valutare la vestibilità.",
+      "Se vuoi venderli più rapidamente, pubblicali a 28 € e considera offerte intorno a 23–25 €."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 373
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "jeans",
+    "prova": 2,
+    "ok": true,
+    "secondi": 3.6862892500000015,
+    "suggested_price": 25,
+    "range": {
+      "min": 18,
+      "max": 32
+    },
+    "motivation": "È un jeans Levi’s dal taglio classico, un modello versatile che mantiene una buona attrattiva nell’usato. Le condizioni dichiarate buone e l’aspetto ordinato sostengono una fascia media, anche se non si vedono etichetta, taglia o retro per identificare il modello preciso. I jeans si vendono tutto l’anno; non risultano dati interni sufficienti per affinare la stima, quindi il prezzo è indicativo.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e una nitida dell’etichetta interna con modello e taglia.",
+      "Indica misure di vita, cavallo e lunghezza interna della gamba.",
+      "Se vuoi vendere rapidamente, pubblicalo a 25 € e considera offerte intorno ai 20–22 €."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 373
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "jeans",
+    "prova": 3,
+    "ok": true,
+    "secondi": 3.969466666,
+    "suggested_price": 25,
+    "range": {
+      "min": 18,
+      "max": 32
+    },
+    "motivation": "Levi’s è un marchio conosciuto e i jeans hanno domanda durante tutto l’anno. Il taglio dritto e il colore classico sono facili da abbinare, ma la foto non permette di identificare un modello preciso. Lo stato dichiarato è buono e non si notano difetti evidenti; la stima resta indicativa, perché non ci sono dati interni sufficienti sulle vendite.",
+    "selling_tips": [
+      "Aggiungi foto del retro e dei dettagli delle etichette, se presenti.",
+      "Indica misure di vita, cavallo e lunghezza per aiutare chi compra.",
+      "Se non ricevi contatti, prova a scendere verso 20–22 €."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 445
+    },
+    "tool": [
+      "stagionalita",
+      "storico_prezzi"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "sneakers",
+    "prova": 1,
+    "ok": true,
+    "secondi": 3.6191044159999946,
+    "suggested_price": 12,
+    "range": {
+      "min": 8,
+      "max": 18
+    },
+    "motivation": "Sono sneakers Nike dal modello non identificabile, con segni d’uso evidenti e suole ingiallite, coerenti con condizioni discrete. Il marchio aiuta, ma lo stato limita il valore e non emerge una caratteristica rara o particolarmente ricercata. Le scarpe si vendono tutto l’anno; la stima è indicativa perché non ci sono vendite interne utili come riferimento.",
+    "selling_tips": [
+      "Pubblica anche una foto dei talloni, delle suole e dell’interno per mostrare bene l’usura.",
+      "Pulisci delicatamente la tomaia e le suole prima di rifare le foto, senza coprire i segni permanenti.",
+      "Indica la taglia e specifica che modello e materiale non sono verificati.",
+      "Se vuoi vendere più in fretta, parti da 12 € e valuta offerte intorno agli 8–10 €."
+    ],
+    "token": {
+      "input": 7967,
+      "output": 386
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "sneakers",
+    "prova": 2,
+    "ok": true,
+    "secondi": 3.8897776250000025,
+    "suggested_price": 15,
+    "range": {
+      "min": 10,
+      "max": 20
+    },
+    "motivation": "Le sneakers Nike hanno una domanda ampia, ma il modello non è identificabile e le condizioni appaiono discrete. Le pieghe, lo sporco e l’ingiallimento visibili abbassano il valore rispetto a un paio ben conservato. Le scarpe sono vendibili tutto l’anno; la cifra è una stima, perché non risultano vendite interne utili per questo brand e categoria.",
+    "selling_tips": [
+      "Pulisci delicatamente tomaia e suole senza rovinare il materiale, poi fotografa il risultato con luce naturale.",
+      "Aggiungi foto di lato, del retro, delle suole e delle etichette interne; indica anche la taglia.",
+      "Pubblica a 20 € e valuta offerte intorno ai 15 €, specificando con chiarezza i segni d’uso."
+    ],
+    "token": {
+      "input": 7967,
+      "output": 393
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "sneakers",
+    "prova": 3,
+    "ok": true,
+    "secondi": 3.6625026670000005,
+    "suggested_price": 15,
+    "range": {
+      "min": 10,
+      "max": 20
+    },
+    "motivation": "Sono sneakers Nike dal modello non identificabile con certezza, in condizioni discrete: pieghe, ingiallimento e sporco visibili ne riducono il valore. Le scarpe si possono proporre tutto l’anno, ma qui la stima resta contenuta e non ci sono dati interni di vendita sufficienti per affinare il prezzo. Il valore è indicativo e dipende anche da taglia e pulizia effettiva.",
+    "selling_tips": [
+      "Pulisci delicatamente tomaia e suola senza usare prodotti aggressivi.",
+      "Aggiungi foto laterali, della suola e dell’etichetta interna con taglia e codice modello.",
+      "Indica la taglia e descrivi con chiarezza pieghe e ingiallimento.",
+      "Pubblica a 20 € se vuoi lasciare spazio a una trattativa, puntando a chiudere intorno a 15 €."
+    ],
+    "token": {
+      "input": 7967,
+      "output": 387
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "tshirt",
+    "prova": 1,
+    "ok": true,
+    "secondi": 3.5271475829999983,
+    "suggested_price": 4,
+    "range": {
+      "min": 3,
+      "max": 6
+    },
+    "motivation": "È una T-shirt basic H&M, un capo comune con domanda ampia ma prezzo contenuto nell’usato. Le buone condizioni aiutano, anche se il bianco richiede che non ci siano aloni o ingiallimenti non visibili in foto. Non ci sono dati interni sufficienti per affinare la stima. A dicembre è fuori stagione: conviene puntare sulla parte bassa della forchetta e riproporla in primavera.",
+    "selling_tips": [
+      "Controlla e fotografa bene collo, ascelle e orlo per mostrare che il bianco è uniforme.",
+      "Aggiungi una foto dell’etichetta e indica taglia e misure.",
+      "Pubblicala o rilanciala tra marzo e luglio; se vuoi venderla subito, prova 4 € e valuta un piccolo ribasso."
+    ],
+    "da_sistemare": [
+      {
+        "cosa": "Tessuto leggermente stropicciato",
+        "rimedio": "Stiralo o stendilo bene prima di rifare le foto."
+      }
+    ],
+    "token": {
+      "input": 7983,
+      "output": 396
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "tshirt",
+    "prova": 2,
+    "ok": true,
+    "secondi": 4.283829292000002,
+    "suggested_price": 4,
+    "range": {
+      "min": 3,
+      "max": 6
+    },
+    "motivation": "È una t-shirt basic H&M, senza dettagli o modello particolare visibili, quindi nell’usato il prezzo resta contenuto. La dichiari in buone condizioni e non si notano difetti evidenti. Le t-shirt si vendono meglio da marzo a luglio: a dicembre la domanda è meno favorevole. È una stima, perché non ci sono abbastanza vendite interne per un confronto.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e una dell’etichetta con taglia e composizione.",
+      "Indica le misure di spalle, torace e lunghezza per aiutare chi compra.",
+      "Puoi pubblicarla ora a 4 € oppure aspettare marzo per aumentare le possibilità di vendita."
+    ],
+    "da_sistemare": [
+      {
+        "cosa": "Tessuto leggermente stropicciato",
+        "rimedio": "Stiralo o passalo al vapore prima di rifare le foto."
+      }
+    ],
+    "token": {
+      "input": 7983,
+      "output": 394
+    },
+    "tool": [
+      "stagionalita",
+      "storico_prezzi"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "tshirt",
+    "prova": 3,
+    "ok": true,
+    "secondi": 3.5089550420000015,
+    "suggested_price": 4,
+    "range": {
+      "min": 3,
+      "max": 6
+    },
+    "motivation": "È una T-shirt basic H&M, facile da abbinare ma comune nell’usato. La foto non mostra difetti evidenti, anche se lo stato dichiarato è buono e non nuovo. Le magliette si vendono meglio da marzo a luglio, quindi a dicembre la domanda stagionale è più bassa. Non ci sono abbastanza vendite interne per un riferimento: il prezzo è una stima.",
+    "selling_tips": [
+      "Pubblicala tra marzo e maggio, quando la categoria entra in stagione.",
+      "Aggiungi una foto dell’etichetta e indica taglia e composizione.",
+      "Includi una foto ravvicinata del tessuto e controlla che il bianco sia uniforme.",
+      "Se vuoi venderla prima, valuta un piccolo sconto oppure abbinala ad altri capi basic."
+    ],
+    "token": {
+      "input": 7983,
+      "output": 376
+    },
+    "tool": [
+      "stagionalita",
+      "storico_prezzi"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "vestito",
+    "prova": 1,
+    "ok": true,
+    "secondi": 3.093418375000001,
+    "suggested_price": 24,
+    "range": {
+      "min": 18,
+      "max": 30
+    },
+    "motivation": "È un abito Zara dal motivo floreale vistoso e dal taglio lungo, elementi che possono renderlo interessante. Il nuovo con cartellino sostiene il prezzo, anche se Zara ha ampia disponibilità nell’usato. In questo periodo gli abiti sono in stagione; la forchetta è una stima, perché non ci sono vendite interne sufficienti come riferimento.",
+    "selling_tips": [
+      "Aggiungi una foto ravvicinata del cartellino e dell’etichetta interna.",
+      "Scatta anche una foto del retro e indica taglia e composizione.",
+      "Pubblicalo ora e valuta di partire da 30 €, riducendo di qualche euro se non ricevi interesse."
+    ],
+    "token": {
+      "input": 7983,
+      "output": 341
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "vestito",
+    "prova": 2,
+    "ok": true,
+    "secondi": 5.199814041999998,
+    "suggested_price": 22,
+    "range": {
+      "min": 16,
+      "max": 28
+    },
+    "motivation": "È un abito Zara lungo e floreale, con una fantasia vistosa che può attirare chi cerca un capo primaverile o da occasione informale. Il cartellino e l’assenza di difetti visibili sostengono un prezzo sopra quello di un usato già indossato. Non ho dati interni di vendite sufficienti per questo brand e categoria, quindi la cifra è una stima. A dicembre la categoria è in stagione, ma questa fantasia potrebbe avere più richiesta nei mesi caldi.",
+    "selling_tips": [
+      "Fotografa il cartellino da vicino e aggiungi la taglia e la composizione riportate sull’etichetta.",
+      "Aggiungi una foto del retro e una indossato o su gruccia, con luce naturale.",
+      "Pubblicalo ora, oppure riproponilo tra marzo e giugno se non riceve interesse.",
+      "Se vuoi venderlo più rapidamente, parti da 22 € e valuta offerte intorno a 18–20 €."
+    ],
+    "token": {
+      "input": 7983,
+      "output": 421
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": false,
+    "capo": "vestito",
+    "prova": 3,
+    "ok": true,
+    "secondi": 3.461181915999994,
+    "suggested_price": 25,
+    "range": {
+      "min": 20,
+      "max": 30
+    },
+    "motivation": "È un abito Zara lungo e vistoso, in una fascia di prezzo accessibile nell’usato. La stampa floreale e la linea versatile possono attirare interesse; lo stato dichiarato nuovo con cartellino sostiene la parte alta della forchetta, anche se il cartellino non si distingue nella foto. I vestiti sono in stagione anche a dicembre. La stima è indicativa: non ci sono vendite interne sufficienti per un riferimento.",
+    "selling_tips": [
+      "Aggiungi una foto ravvicinata del cartellino e dell’etichetta interna.",
+      "Scatta anche una foto del retro e una indossato, se possibile.",
+      "Pubblicalo ora oppure tra marzo e giugno; se non ricevi interesse, prova a ridurre di 2–3 euro."
+    ],
+    "token": {
+      "input": 7983,
+      "output": 364
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "borsa",
+    "prova": 1,
+    "ok": true,
+    "secondi": 4.549180125000003,
+    "suggested_price": 55,
+    "range": {
+      "min": 40,
+      "max": 70
+    },
+    "motivation": "Furla è un marchio conosciuto nella fascia medio-alta, ma il modello non è identificabile dalla foto. Le condizioni dichiarate buone e il colore nero versatile sostengono il prezzo, mentre l’assenza di dettagli su modello, materiale ed etichette rende la stima più ampia. Le borse si vendono tutto l’anno; lo storico interno non offre vendite sufficienti come riferimento.",
+    "selling_tips": [
+      "Aggiungi foto del retro, dell’interno, della base e dei dettagli metallici.",
+      "Fotografa l’etichetta interna e gli eventuali codici per documentare marca e modello.",
+      "Indica misure e materiale, se riesci a verificarli.",
+      "Se non ricevi interesse, prova a scendere gradualmente verso 45 euro."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 366
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "borsa",
+    "prova": 2,
+    "ok": true,
+    "secondi": 4.300008083000001,
+    "suggested_price": 55,
+    "range": {
+      "min": 40,
+      "max": 70
+    },
+    "motivation": "Furla è un brand noto di fascia medio-alta, ma dalla foto non si può identificare il modello né certificare l’autenticità: il prezzo vale se la borsa è originale. Le leggere pieghe visibili e le buone condizioni dichiarate tengono la stima sotto quella di un esemplare pari al nuovo. Le borse si vendono in ogni periodo dell’anno; i dati interni non offrono vendite sufficienti, quindi questa è una stima orientativa.",
+    "selling_tips": [
+      "Aggiungi foto di retro, interno, fondo, chiusure e ogni eventuale etichetta o codice.",
+      "Fotografa etichetta, cartellino o scontrino per documentare meglio il brand e l’originalità.",
+      "Indica misure, materiale e condizioni della fodera nell’annuncio.",
+      "Pubblica tutto l’anno; se ricevi poco interesse, prova a scendere gradualmente verso 45–50 €."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 435
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "borsa",
+    "prova": 3,
+    "ok": true,
+    "secondi": 4.1098820410000005,
+    "suggested_price": 55,
+    "range": {
+      "min": 40,
+      "max": 70
+    },
+    "motivation": "Furla è un brand conosciuto nella fascia medio-alta, ma dalla foto non si identifica un modello preciso. La borsa appare in buone condizioni, con una linea semplice e versatile; non si notano difetti evidenti sul lato mostrato. Non ci sono dati interni sufficienti per un confronto, quindi la stima si basa sul brand, sul modello generico e sullo stato dichiarato. Le borse si vendono tutto l’anno: puoi partire da 55 € e valutare un piccolo ribasso se vuoi venderla più rapidamente.",
+    "selling_tips": [
+      "Aggiungi foto del retro, dell’interno, della base e dei dettagli delle chiusure.",
+      "Fotografa l’etichetta interna e il logo, se presenti, per aiutare a riconoscere il modello.",
+      "Indica misure, materiale e condizioni di manico e angoli.",
+      "Se non ricevi interesse dopo qualche settimana, prova a scendere verso 45–50 €."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 419
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "camicia",
+    "prova": 1,
+    "ok": true,
+    "secondi": 5.700197749999999,
+    "suggested_price": 28,
+    "range": {
+      "min": 20,
+      "max": 35
+    },
+    "motivation": "È una camicia Ralph Lauren dal modello classico, facile da abbinare e vendibile tutto l’anno. Le buone condizioni sostengono la stima, mentre il modello essenziale e l’assenza di dettagli o etichette visibili non giustificano un prezzo più alto. Non ho dati interni sufficienti sulle vendite di questa categoria, quindi il prezzo è una stima. Il prezzo vale se il capo è originale.",
+    "selling_tips": [
+      "Aggiungi foto nitide del logo e delle etichette interne.",
+      "Indica taglia e misure di spalle, torace e lunghezza.",
+      "Dopo averla stirata, scatta anche una foto del retro e dei dettagli.",
+      "Se non ricevi interesse, prova a ridurre il prezzo di qualche euro."
+    ],
+    "da_sistemare": [
+      {
+        "cosa": "Leggere pieghe sulle maniche e sul davanti",
+        "rimedio": "Stira o vaporizza la camicia prima di rifare le foto."
+      }
+    ],
+    "token": {
+      "input": 7973,
+      "output": 571
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "camicia",
+    "prova": 2,
+    "ok": true,
+    "secondi": 3.8571186669999986,
+    "suggested_price": 25,
+    "range": {
+      "min": 18,
+      "max": 32
+    },
+    "motivation": "È una camicia Ralph Lauren dal modello classico e versatile, ma la foto non permette di verificare linea, materiale o autenticità. Lo stato dichiarato è buono e l’aspetto visibile è ordinato. Le camicie si vendono durante tutto l’anno; i dati interni disponibili non bastano per un confronto, quindi la cifra è una stima. Il prezzo vale se il capo è originale.",
+    "selling_tips": [
+      "Aggiungi una foto nitida dell’etichetta interna e del logo, se presente; il prezzo vale se il capo è originale.",
+      "Fotografa anche il retro e i dettagli di colletto, polsini e tessuto.",
+      "Indica taglia, vestibilità e composizione riportate sull’etichetta.",
+      "Pubblicala ora: è un capo adatto a tutte le stagioni."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 383
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "camicia",
+    "prova": 3,
+    "ok": true,
+    "secondi": 4.105475541,
+    "suggested_price": 25,
+    "range": {
+      "min": 18,
+      "max": 32
+    },
+    "motivation": "È una camicia Ralph Lauren, un marchio noto e apprezzato anche nell’usato. Le buone condizioni dichiarate e il modello classico aiutano, mentre l’assenza di foto dell’etichetta e di dettagli impedisce di valutare linea e materiale con più precisione. Non risultano abbastanza vendite interne per avere una mediana di riferimento, quindi questa è una stima. Le camicie si vendono tutto l’anno: puoi partire da 25 € e trattare leggermente.",
+    "selling_tips": [
+      "Aggiungi una foto ravvicinata dell’etichetta interna e del logo, se presente; il prezzo vale se il capo è originale.",
+      "Fotografa anche il retro e i polsini, così chi compra può valutare meglio la vestibilità e le condizioni.",
+      "Indica taglia, misure e composizione riportate in etichetta.",
+      "Se non ricevi interesse dopo qualche settimana, prova a scendere verso 20–22 €."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 411
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "cappotto",
+    "prova": 1,
+    "ok": true,
+    "secondi": 5.149379541999999,
+    "suggested_price": 25,
+    "range": {
+      "min": 20,
+      "max": 35
+    },
+    "motivation": "È un cappotto Zara dal taglio classico e dal colore versatile, ma il brand si colloca in una fascia accessibile nell’usato. La foto non mostra difetti evidenti, anche se lo stato dichiarato è buono e non ottimo. La mediana interna LookBook è 25 €, basata su 3 vendite simulate, quindi è solo un’indicazione. Dicembre è un periodo favorevole per venderlo: puoi partire da 25 € e scendere leggermente se vuoi concludere in fretta.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e una dell’etichetta di composizione.",
+      "Indica misure di spalle, torace e lunghezza per aiutare chi compra a valutare la vestibilità.",
+      "Pubblicalo ora; se non ricevi interesse, prova a ridurre il prezzo di 3–5 €."
+    ],
+    "token": {
+      "input": 7983,
+      "output": 400
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "cappotto",
+    "prova": 2,
+    "ok": true,
+    "secondi": 3.5092747499999994,
+    "suggested_price": 25,
+    "range": {
+      "min": 20,
+      "max": 35
+    },
+    "motivation": "È un cappotto Zara dal taglio classico e dal colore versatile, adatto alla stagione fredda. Lo stato dichiarato buono e l’assenza di difetti evidenti in foto sostengono una fascia accessibile. Le vendite interne simulate indicano una mediana di 25 €, un riferimento utile ma limitato. Dicembre è un buon momento per pubblicarlo.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e una ravvicinata dell’etichetta con la composizione.",
+      "Indica taglia, misure e composizione del tessuto nell’annuncio.",
+      "Pubblicalo ora; se non ricevi interesse, prova a scendere gradualmente verso 20 €."
+    ],
+    "token": {
+      "input": 7983,
+      "output": 363
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "cappotto",
+    "prova": 3,
+    "ok": true,
+    "secondi": 3.7217497080000013,
+    "suggested_price": 25,
+    "range": {
+      "min": 18,
+      "max": 32
+    },
+    "motivation": "È un cappotto Zara dal taglio classico e in un colore versatile, ma il brand ha una fascia accessibile nell’usato. Lo stato dichiarato è buono e nella foto non si vedono difetti evidenti. La mediana interna disponibile per cappotti Zara è 25 €, basata su tre vendite simulate e da considerare solo come riferimento. Dicembre è un mese favorevole per pubblicarlo.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e una dei dettagli di chiusura e tasche.",
+      "Fotografa l’etichetta con la composizione e la taglia ben leggibili.",
+      "Indica lunghezza e misure di spalle e maniche per facilitare la scelta.",
+      "Se vuoi venderlo più rapidamente, prova 22–23 €; è un buon momento per pubblicarlo."
+    ],
+    "token": {
+      "input": 7983,
+      "output": 391
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "cintura",
+    "prova": 1,
+    "ok": true,
+    "secondi": 4.989316542,
+    "suggested_price": 10,
+    "range": {
+      "min": 6,
+      "max": 14
+    },
+    "motivation": "È una cintura Calvin Klein, ma il modello e il materiale non si possono identificare con certezza dalle foto. Le pieghe e i segni visibili, coerenti con le condizioni discrete dichiarate, riducono il valore rispetto a una cintura in buono stato. Gli accessori si vendono tutto l’anno; non ci sono abbastanza vendite interne per avere un riferimento, quindi la cifra è una stima.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e dell’eventuale etichetta o logo interno.",
+      "Indica lunghezza totale e distanza tra i fori, così chi compra può verificare la misura.",
+      "Pubblicala a 12–14 € se puoi trattare; valuta di scendere verso 8–10 € per venderla prima."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 372
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "cintura",
+    "prova": 2,
+    "ok": true,
+    "secondi": 3.5599699159999947,
+    "suggested_price": 8,
+    "range": {
+      "min": 5,
+      "max": 12
+    },
+    "motivation": "È una cintura Calvin Klein, un accessorio versatile che si può proporre tutto l’anno. Le pieghe e i segni d’uso visibili, insieme allo stato dichiarato discreto, limitano il prezzo. Non ci sono dati interni sufficienti per un confronto, quindi la valutazione è una stima basata sul tipo di accessorio e sulle condizioni.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e dell’etichetta o del logo per mostrare meglio marca e condizioni.",
+      "Indica la lunghezza della cintura e la distanza tra i fori.",
+      "Pubblicala a 10–12 euro e valuta un piccolo ribasso se non ricevi interesse."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 397
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "cintura",
+    "prova": 3,
+    "ok": true,
+    "secondi": 4.1099050829999975,
+    "suggested_price": 8,
+    "range": {
+      "min": 5,
+      "max": 12
+    },
+    "motivation": "È una cintura Calvin Klein, un marchio conosciuto, ma il modello e il materiale non si distinguono dalle foto. L’usura visibile, in particolare vicino ai fori e sulla punta, riduce il valore rispetto a un esemplare ben conservato. Gli accessori si possono proporre tutto l’anno; non risultano vendite interne sufficienti per un riferimento, quindi questa è una stima.",
+    "selling_tips": [
+      "Aggiungi una foto ravvicinata del retro e dell’eventuale marchio o etichetta.",
+      "Indica la lunghezza totale e la distanza dal foro centrale alla fibbia.",
+      "Pubblicala a 10–12 € se puoi trattare, oppure a 8 € per favorire una vendita più rapida."
+    ],
+    "token": {
+      "input": 7973,
+      "output": 364
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "gonna",
+    "prova": 1,
+    "ok": true,
+    "secondi": 4.649003332999997,
+    "suggested_price": 16,
+    "range": {
+      "min": 12,
+      "max": 20
+    },
+    "motivation": "È una gonna Mango dal taglio plissettato e versatile, in buone condizioni dichiarate. Il brand è di fascia accessibile e non si vedono caratteristiche che indichino un modello raro o una particolare ricercatezza. A dicembre la gonna è fuori stagione e questo può rallentare la vendita; la forchetta è una stima, perché non ci sono abbastanza vendite interne per un riferimento.",
+    "selling_tips": [
+      "Pubblicala soprattutto tra marzo e giugno o a settembre, quando le gonne hanno più richiesta.",
+      "Aggiungi foto del retro, dell’etichetta e della gonna indossata, mantenendo il capo ben illuminato.",
+      "Indica lunghezza, misura in vita e composizione riportata sull’etichetta.",
+      "Se vuoi venderla prima della stagione, prova 16 € e considera offerte intorno ai 12–14 €."
+    ],
+    "token": {
+      "input": 7975,
+      "output": 378
+    },
+    "tool": [
+      "stagionalita",
+      "storico_prezzi"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "gonna",
+    "prova": 2,
+    "ok": true,
+    "secondi": 3.9958775830000013,
+    "suggested_price": 15,
+    "range": {
+      "min": 10,
+      "max": 20
+    },
+    "motivation": "È una gonna Mango, un brand di fascia media, con un modello plissettato versatile. La foto non mostra difetti evidenti, ma lo stato dichiarato è buono e non ottimo. Le gonne sono fuori stagione a dicembre, quindi il prezzo è prudente; non ci sono abbastanza vendite interne per usare una mediana e questa è una stima basata sulle caratteristiche visibili.",
+    "selling_tips": [
+      "Pubblicala tra marzo e giugno o a settembre, quando le gonne si vendono meglio.",
+      "Aggiungi una foto indossata e una del retro, così si capiscono meglio lunghezza e vestibilità.",
+      "Indica la taglia e le misure di vita e lunghezza.",
+      "Se non ricevi interesse, prova a scendere gradualmente verso 10 euro."
+    ],
+    "token": {
+      "input": 7975,
+      "output": 360
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "gonna",
+    "prova": 3,
+    "ok": true,
+    "secondi": 4.230506249999999,
+    "suggested_price": 18,
+    "range": {
+      "min": 14,
+      "max": 22
+    },
+    "motivation": "È una gonna Mango, brand di fascia accessibile, con un modello plissettato versatile e un colore intenso. Lo stato dichiarato è buono, ma la foto non mostra etichetta o materiale per valorizzare ulteriormente il capo. In dicembre le gonne sono fuori stagione, quindi conviene collocarsi nella parte bassa della forchetta; il prezzo è una stima, perché non ci sono abbastanza vendite interne da usare come riferimento.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e una dell’etichetta composizione e taglia.",
+      "Indica lunghezza e misure della vita per aiutare chi compra a valutare la vestibilità.",
+      "Per venderla prima, ripubblica o rilancia l’annuncio tra marzo e giugno."
+    ],
+    "token": {
+      "input": 7975,
+      "output": 353
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "jeans",
+    "prova": 1,
+    "ok": true,
+    "secondi": 4.879855583,
+    "suggested_price": 27,
+    "range": {
+      "min": 22,
+      "max": 34
+    },
+    "motivation": "È un jeans Levi's classico, un marchio riconoscibile e con buona domanda nell'usato. Il taglio versatile e l'assenza di difetti evidenti in foto aiutano, mentre la condizione dichiarata è buona. I jeans si vendono tutto l'anno. La mediana delle vendite interne simulate è 26,50 € e offre un riferimento indicativo; senza modello preciso, la stima resta orientativa.",
+    "selling_tips": [
+      "Aggiungi foto del retro e delle etichette interne con modello e taglia.",
+      "Indica le misure di vita, cavallo e lunghezza, così chi compra può verificare la vestibilità.",
+      "Se vuoi venderlo più rapidamente, pubblicalo intorno ai 24–26 €."
+    ],
+    "token": {
+      "input": 7967,
+      "output": 375
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "jeans",
+    "prova": 2,
+    "ok": true,
+    "secondi": 4.9268980419999995,
+    "suggested_price": 27,
+    "range": {
+      "min": 22,
+      "max": 32
+    },
+    "motivation": "È un Levi’s classico, un marchio con buona riconoscibilità nell’usato. La foto non mostra difetti evidenti, ma le condizioni dichiarate sono buone e non si vede il modello né la taglia, quindi la stima resta prudente. La mediana interna simulata per i jeans Levi’s è 26,50 € su 4 vendite, un utile riferimento indicativo. I jeans si vendono tutto l’anno.",
+    "selling_tips": [
+      "Aggiungi foto del retro e delle etichette interne con taglia e codice modello.",
+      "Indica misure di vita, cavallo e lunghezza, prese con il capo disteso.",
+      "Pubblica a 27 € e valuta offerte intorno a 22–25 €.",
+      "Fotografa eventuali segni d’uso da vicino e descrivili nell’annuncio."
+    ],
+    "token": {
+      "input": 7967,
+      "output": 382
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "jeans",
+    "prova": 3,
+    "ok": true,
+    "secondi": 5.074904583,
+    "suggested_price": 27,
+    "range": {
+      "min": 22,
+      "max": 32
+    },
+    "motivation": "È un jeans Levi’s dal taglio classico, un modello facile da abbinare e richiesto tutto l’anno. La condizione dichiarata è buona e nella foto non si vedono difetti evidenti. La mediana delle vendite interne simulate è 26,50 € su quattro vendite, un riferimento utile ma limitato. Prova a metterlo a 27 € e considera la taglia e le misure nella trattativa.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e dei dettagli di etichette, bottone e rivetti.",
+      "Indica taglia, misure di vita e interno gamba.",
+      "Se vuoi venderlo più rapidamente, valuta un piccolo ribasso dopo qualche giorno senza contatti."
+    ],
+    "token": {
+      "input": 7967,
+      "output": 359
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "maglione",
+    "prova": 1,
+    "ok": true,
+    "secondi": 5.124002667000001,
+    "suggested_price": 12,
+    "range": {
+      "min": 8,
+      "max": 16
+    },
+    "motivation": "È un maglione Benetton, un marchio di fascia media con modelli generalmente facili da portare. Le condizioni dichiarate discrete riducono il prezzo, anche se nella foto non si distinguono difetti specifici. La maglieria è in stagione a dicembre, ma non ho dati interni sufficienti per affinare la stima: il prezzo è quindi indicativo.",
+    "selling_tips": [
+      "Aggiungi una foto del maglione disteso e aperto, fronte e retro.",
+      "Indica eventuali segni d’uso e fotografa l’etichetta della composizione.",
+      "Pubblicalo ora; se non ricevi interesse, prova a ridurre il prezzo verso 8–10 euro."
+    ],
+    "token": {
+      "input": 7982,
+      "output": 358
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "maglione",
+    "prova": 2,
+    "ok": true,
+    "secondi": 4.406132791,
+    "suggested_price": 8,
+    "range": {
+      "min": 6,
+      "max": 12
+    },
+    "motivation": "È un maglione Benetton dal modello classico, ma la fascia del brand e la categoria mantengono contenuto il valore dell’usato. Lo stato dichiarato discreto suggerisce un prezzo prudente, anche se nella foto non si distinguono difetti specifici. La maglieria è in stagione a dicembre; la stima si basa sulle condizioni visibili e non su dati interni di vendita sufficienti.",
+    "selling_tips": [
+      "Aggiungi foto del maglione disteso e di eventuali segni d’uso, così chi compra può valutare le condizioni.",
+      "Indica taglia e composizione, fotografando l’etichetta se disponibile.",
+      "Pubblicalo ora; se non ricevi interesse, prova a scendere verso 6 euro."
+    ],
+    "token": {
+      "input": 7982,
+      "output": 444
+    },
+    "tool": [
+      "stagionalita",
+      "storico_prezzi"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "maglione",
+    "prova": 3,
+    "ok": true,
+    "secondi": 5.166092249999999,
+    "suggested_price": 10,
+    "range": {
+      "min": 7,
+      "max": 14
+    },
+    "motivation": "È un maglione Benetton, un brand di fascia media accessibile. Lo stato discreto limita il prezzo, anche se il colore e la lavorazione puntinata lo rendono più caratteristico di un modello basic. La maglieria è in stagione e dicembre è un buon momento per pubblicarlo. La stima è indicativa: non ci sono abbastanza vendite interne per un confronto.",
+    "selling_tips": [
+      "Aggiungi foto del maglione aperto e delle etichette, se presenti.",
+      "Specifica eventuali segni d’uso o difetti non visibili nella foto.",
+      "Se non ricevi interesse dopo una o due settimane, prova a scendere verso 8 euro."
+    ],
+    "token": {
+      "input": 7982,
+      "output": 347
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "pantaloni",
+    "prova": 1,
+    "ok": true,
+    "secondi": 4.666624292000001,
+    "suggested_price": 25,
+    "range": {
+      "min": 18,
+      "max": 32
+    },
+    "motivation": "Massimo Dutti è un brand di fascia medio-alta, ma per pantaloni usati la domanda dipende molto da taglia e vestibilità. La foto mostra un modello nero versatile e in buone condizioni, senza difetti evidenti. I pantaloni si vendono tutto l’anno; non ci sono abbastanza vendite interne per usare una mediana, quindi questa è una stima basata sul tipo di capo e sul brand.",
+    "selling_tips": [
+      "Aggiungi taglia e misure di vita, cavallo e lunghezza interna.",
+      "Fotografa anche retro, chiusura ed etichetta di composizione.",
+      "Pubblica il capo ben illuminato e, se non ricevi contatti, prova a scendere verso 22 euro."
+    ],
+    "token": {
+      "input": 7980,
+      "output": 364
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "pantaloni",
+    "prova": 2,
+    "ok": true,
+    "secondi": 4.533900792000001,
+    "suggested_price": 25,
+    "range": {
+      "min": 18,
+      "max": 32
+    },
+    "motivation": "Massimo Dutti è un brand di fascia medio-alta, ma i pantaloni usati hanno una domanda abbastanza ampia soprattutto se il taglio è classico. Il nero e la linea sartoriale li rendono versatili e vendibili tutto l’anno. Lo stato dichiarato buono e l’assenza di difetti visibili aiutano, anche se non ci sono dettagli su composizione e vestibilità. La stima è indicativa perché non risultano vendite interne sufficienti per questa categoria.",
+    "selling_tips": [
+      "Aggiungi foto del retro, dell’etichetta di composizione e della taglia.",
+      "Indica misure di vita, cavallo e lunghezza interna della gamba.",
+      "Pubblica il prezzo a 29 € se vuoi lasciare un piccolo margine di trattativa."
+    ],
+    "token": {
+      "input": 7980,
+      "output": 383
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "pantaloni",
+    "prova": 3,
+    "ok": true,
+    "secondi": 4.820484124999996,
+    "suggested_price": 18,
+    "range": {
+      "min": 14,
+      "max": 25
+    },
+    "motivation": "Massimo Dutti è un brand di fascia medio-alta, ma i pantaloni usati mantengono un prezzo moderato. Il taglio classico e il colore nero li rendono facili da abbinare e vendibili tutto l’anno. Le buone condizioni dichiarate sono favorevoli; nella foto non si notano difetti, ma non sono disponibili dati interni di vendita sufficienti per affinare la stima.",
+    "selling_tips": [
+      "Aggiungi foto del retro, dell’etichetta e delle chiusure.",
+      "Indica taglia, composizione del tessuto e misure di vita, cavallo e lunghezza.",
+      "Se vuoi venderli più rapidamente, prova a partire da 18 € e valuta offerte intorno a 14–16 €."
+    ],
+    "token": {
+      "input": 7980,
+      "output": 473
+    },
+    "tool": [
+      "stagionalita",
+      "storico_prezzi"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "piumino",
+    "prova": 1,
+    "ok": true,
+    "secondi": 4.61350575,
+    "suggested_price": 55,
+    "range": {
+      "min": 40,
+      "max": 70
+    },
+    "motivation": "È una giacca imbottita The North Face, marchio noto e ricercato nell’usato. La foto non permette di identificare il modello né di verificare etichette e dettagli, quindi la stima resta indicativa; il prezzo vale se il capo è originale. Le buone condizioni dichiarate e la stagione invernale sostengono il prezzo, ma l’assenza di segni d’uso non è verificabile da questa sola immagine.",
+    "selling_tips": [
+      "Aggiungi foto ravvicinate del logo, delle etichette, delle zip e dell’interno.",
+      "Indica taglia, modello e composizione, se riportati sull’etichetta.",
+      "Pubblica ora, in piena stagione per giacche e cappotti.",
+      "Fotografa etichetta o prova d’acquisto per documentare l’originalità."
+    ],
+    "token": {
+      "input": 7994,
+      "output": 398
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "piumino",
+    "prova": 2,
+    "ok": true,
+    "secondi": 4.912268083999999,
+    "suggested_price": 55,
+    "range": {
+      "min": 40,
+      "max": 70
+    },
+    "motivation": "È un piumino The North Face, un marchio richiesto per l’abbigliamento outdoor, ma dalle foto non si riconosce un modello preciso. Le buone condizioni dichiarate e il colore nero aiutano, mentre l’assenza di dettagli su modello e imbottitura rende la stima più prudente. È in stagione a dicembre: puoi puntare alla parte alta della forchetta se è integro e pulito. Il prezzo vale se il capo è originale.",
+    "selling_tips": [
+      "Aggiungi foto nitide del logo e delle etichette interne, oltre a una foto del retro.",
+      "Indica taglia, misure e se conosci il tipo di imbottitura.",
+      "Pubblicalo ora; se non ricevi interesse, prova a scendere verso 45–50 euro."
+    ],
+    "token": {
+      "input": 7994,
+      "output": 531
+    },
+    "tool": [
+      "stagionalita",
+      "storico_prezzi"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "piumino",
+    "prova": 3,
+    "ok": true,
+    "secondi": 4.114664333999998,
+    "suggested_price": 65,
+    "range": {
+      "min": 45,
+      "max": 85
+    },
+    "motivation": "È un piumino The North Face, marchio noto e ricercato per l’abbigliamento outdoor. Il modello preciso e le etichette non sono visibili, quindi la valutazione è basata sul taglio e sul brand indicato. Le buone condizioni dichiarate e la stagione invernale sostengono il prezzo; non ci sono abbastanza vendite interne per un riferimento mediano.",
+    "selling_tips": [
+      "Aggiungi foto del retro e dei dettagli, soprattutto del logo e delle etichette interne.",
+      "Specifica taglia, modello e composizione dell’imbottitura, se disponibili.",
+      "Pubblicalo ora; puoi partire da 75–85 € e scendere verso 65 € se non ricevi interesse.",
+      "Fotografa da vicino zip, polsini e imbottitura per mostrare meglio le condizioni."
+    ],
+    "token": {
+      "input": 7994,
+      "output": 398
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "sneakers",
+    "prova": 1,
+    "ok": true,
+    "secondi": 4.645858291999999,
+    "suggested_price": 20,
+    "range": {
+      "min": 15,
+      "max": 25
+    },
+    "motivation": "Sono sneaker Nike di un brand noto e le scarpe si vendono durante tutto l’anno. La mediana delle vendite interne LookBook per Nike nella categoria scarpe è 41,50 €, ma è un riferimento generale e non specifico per questo modello. Le condizioni discrete, con pieghe, ingiallimento e sporco visibili, giustificano un prezzo sensibilmente più basso. Il modello non è riconoscibile con certezza dalle foto, quindi la stima resta prudente.",
+    "selling_tips": [
+      "Pulisci delicatamente tomaia, lacci e suola prima di scattare nuove foto, senza usare prodotti aggressivi.",
+      "Aggiungi foto del retro, delle suole e dell’etichetta interna con taglia e codice modello.",
+      "Indica la taglia e descrivi con chiarezza i segni d’uso nell’annuncio.",
+      "Se vuoi venderle rapidamente, parti da 20 € e valuta offerte intorno ai 15 €."
+    ],
+    "token": {
+      "input": 7961,
+      "output": 428
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "sneakers",
+    "prova": 2,
+    "ok": true,
+    "secondi": 4.465098584000001,
+    "suggested_price": 25,
+    "range": {
+      "min": 18,
+      "max": 32
+    },
+    "motivation": "Sono sneakers Nike di un marchio noto, ma il modello non è identificabile e le condizioni appaiono usate: pieghe, sporco e suole ingiallite ne riducono il valore. La mediana interna LookBook per scarpe Nike è 41,50 €, ma si basa su sole quattro vendite e non è un riferimento specifico per questo modello o stato. Le scarpe si vendono tutto l’anno; per i segni visibili, una stima realistica è sotto quella mediana.",
+    "selling_tips": [
+      "Pulisci tomaia e suole con prodotti adatti al materiale, senza danneggiarle.",
+      "Aggiungi foto laterali, della suola e dell’interno, così chi compra può valutare meglio l’usura.",
+      "Indica nell’annuncio numero e vestibilità, se li conosci.",
+      "Se non ricevi richieste, prova a scendere gradualmente verso 20 €."
+    ],
+    "token": {
+      "input": 7961,
+      "output": 405
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "sneakers",
+    "prova": 3,
+    "ok": true,
+    "secondi": 4.051722,
+    "suggested_price": 20,
+    "range": {
+      "min": 15,
+      "max": 25
+    },
+    "motivation": "Sono sneakers Nike dal modello classico, facili da usare tutto l’anno. Le pieghe, lo sporco e l’ingiallimento visibili limitano il prezzo, anche se il marchio e la forma versatile aiutano. Le vendite interne disponibili indicano una mediana di 41,50 € per le scarpe Nike, ma questa coppia è in condizioni discrete e il modello non è identificabile. Puoi proporle a 20 € e lasciare un piccolo margine di trattativa.",
+    "selling_tips": [
+      "Pulisci delicatamente tomaia e suole prima di rifare le foto, senza usare prodotti aggressivi.",
+      "Aggiungi foto ravvicinate delle suole e delle zone più segnate, così le condizioni sono chiare.",
+      "Indica taglia e modello riportati sull’etichetta interna.",
+      "Pubblicale in qualsiasi periodo: le scarpe si vendono bene tutto l’anno."
+    ],
+    "token": {
+      "input": 7961,
+      "output": 405
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "tshirt",
+    "prova": 1,
+    "ok": true,
+    "secondi": 5.4164808340000015,
+    "suggested_price": 5,
+    "range": {
+      "min": 3,
+      "max": 7
+    },
+    "motivation": "È una t-shirt basic H&M, una categoria comune e con domanda contenuta nell'usato. La mediana interna LookBook è di 5 €, basata su tre vendite simulate e usata solo come riferimento. A dicembre non è nel periodo più favorevole: conviene puntare su un prezzo accessibile e riproporla in primavera.",
+    "selling_tips": [
+      "Aggiungi una foto del retro e una dell'etichetta con taglia e composizione.",
+      "Indica misure e vestibilità, per esempio lunghezza e larghezza sotto le ascelle.",
+      "Pubblicala o rilanciala tra marzo e luglio, periodo più adatto alle t-shirt.",
+      "Se non ricevi interesse, prova a scendere verso 3–4 € o abbinala ad altri capi."
+    ],
+    "da_sistemare": [
+      {
+        "cosa": "Tessuto leggermente stropicciato.",
+        "rimedio": "Stira o vaporizza la t-shirt prima di rifare le foto."
+      }
+    ],
+    "token": {
+      "input": 7975,
+      "output": 394
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "tshirt",
+    "prova": 2,
+    "ok": true,
+    "secondi": 4.3717292500000005,
+    "suggested_price": 4,
+    "range": {
+      "min": 3,
+      "max": 6
+    },
+    "motivation": "È una t-shirt basic H&M, senza dettagli o modello particolare che ne aumentino la richiesta. Le condizioni dichiarate buone sostengono una valutazione contenuta; la mediana interna simulata è di 5 €, basata su sole tre vendite e da considerare come semplice riferimento. A dicembre è fuori stagione, quindi conviene puntare a un prezzo accessibile o aspettare la primavera.",
+    "selling_tips": [
+      "Prova a pubblicarla tra marzo e luglio, quando le t-shirt sono più richieste.",
+      "Fotografala anche sul retro e aggiungi un primo piano dell’etichetta e della taglia.",
+      "Indica la taglia e le misure, soprattutto larghezza e lunghezza."
+    ],
+    "token": {
+      "input": 7975,
+      "output": 345
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "tshirt",
+    "prova": 3,
+    "ok": true,
+    "secondi": 4.068882292000002,
+    "suggested_price": 4,
+    "range": {
+      "min": 3,
+      "max": 6
+    },
+    "motivation": "È una t-shirt basic H&M, una tipologia comune e con domanda limitata nell’usato. Le buone condizioni aiutano, ma il colore bianco e l’assenza di dettagli particolari mantengono il prezzo contenuto. La mediana interna simulata è di 5 euro su tre vendite, un riferimento utile ma non una garanzia. A dicembre è fuori stagione; conviene pubblicarla da marzo in poi.",
+    "selling_tips": [
+      "Aggiungi una foto nitida dell’etichetta con taglia e composizione.",
+      "Indica misure di larghezza e lunghezza per aiutare chi compra.",
+      "Per venderla prima, valuta un prezzo di 3–4 euro o abbinala ad altri capi.",
+      "Rifai la foto dopo aver disteso il tessuto, preferibilmente con luce naturale."
+    ],
+    "da_sistemare": [
+      {
+        "cosa": "Tessuto leggermente stropicciato",
+        "rimedio": "Stiralo o stendilo bene prima di rifare le foto."
+      }
+    ],
+    "token": {
+      "input": 7975,
+      "output": 407
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "vestito",
+    "prova": 1,
+    "ok": true,
+    "secondi": 6.636320625000001,
+    "suggested_price": 20,
+    "range": {
+      "min": 15,
+      "max": 25
+    },
+    "motivation": "Per Zara, gli abiti usati hanno in genere un prezzo accessibile; la mediana interna disponibile è 12 €, basata su poche vendite simulate. Il cartellino dichiarato come presente può sostenere un prezzo un po’ più alto, anche se non si vede nella foto. La stampa floreale e la stagione favorevole aiutano a proporlo in questo periodo.",
+    "selling_tips": [
+      "Aggiungi una foto ravvicinata del cartellino e dell’etichetta interna.",
+      "Scatta una foto anche del retro e, se possibile, indossato per mostrare meglio la vestibilità.",
+      "Pubblicalo ora e indica taglia, lunghezza e composizione del tessuto se le conosci."
+    ],
+    "token": {
+      "input": 11950,
+      "output": 454
+    },
+    "tool": [
+      "stagionalita",
+      "storico_prezzi"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "vestito",
+    "prova": 2,
+    "ok": true,
+    "secondi": 7.103267625,
+    "suggested_price": 20,
+    "range": {
+      "min": 16,
+      "max": 24
+    },
+    "motivation": "È un vestito Zara, un brand di fascia accessibile con una domanda ampia nell'usato. Il cartellino e le condizioni dichiarate nuove sostengono un prezzo superiore a quello di un capo già indossato, anche se il modello non è identificabile con precisione. Le vendite interne simulate indicano una mediana di 12 euro per vestiti Zara: è un riferimento indicativo, non una garanzia. Dicembre è tra i mesi favorevoli per pubblicarlo.",
+    "selling_tips": [
+      "Aggiungi una foto nitida del cartellino e del prezzo, se leggibile.",
+      "Fotografa il retro e un dettaglio ravvicinato della stampa e della vita.",
+      "Indica taglia, composizione del tessuto e misure di lunghezza e vita.",
+      "Se vuoi venderlo più rapidamente, prova 18 euro e valuta offerte ragionevoli."
+    ],
+    "token": {
+      "input": 7975,
+      "output": 437
+    },
+    "tool": [
+      "stagionalita",
+      "storico_prezzi"
+    ],
+    "versione_prompt": "1.7"
+  },
+  {
+    "modello": "gpt-6-luna",
+    "storico": true,
+    "capo": "vestito",
+    "prova": 3,
+    "ok": true,
+    "secondi": 5.627775208999999,
+    "suggested_price": 18,
+    "range": {
+      "min": 14,
+      "max": 22
+    },
+    "motivation": "È un abito Zara, un brand accessibile e abbastanza facile da trovare nell’usato. Il cartellino dichiarato e le condizioni da nuovo sostengono un prezzo sopra quello di un abito già indossato; la mediana interna disponibile è 12 €, basata su sole tre vendite. Gli abiti sono in stagione anche a dicembre, ma questa stampa floreale potrebbe attirare più interesse in primavera.",
+    "selling_tips": [
+      "Aggiungi una foto ravvicinata del cartellino e dell’etichetta interna.",
+      "Scatta una foto sul retro e, se possibile, una indossata per mostrare la vestibilità.",
+      "Pubblica ora oppure rilancia l’annuncio a marzo; se non ricevi interesse, prova a scendere verso 15 €."
+    ],
+    "token": {
+      "input": 7975,
+      "output": 366
+    },
+    "tool": [
+      "storico_prezzi",
+      "stagionalita"
+    ],
+    "versione_prompt": "1.7"
   }
 ]

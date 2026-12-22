@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MAX_FOTO } from "../lib/opzioni.js";
 import Icona from "./Icona.jsx";
 import s from "./Miniature.module.css";
@@ -6,7 +6,7 @@ import s from "./Miniature.module.css";
 // Le foto scelte: si trascinano con mouse o dito per riordinarle, oppure si spostano con le frecce della tastiera.
 export default function Miniature({ foto, scelta, onScegli, onSposta, onTogli, disabilitato, children }) {
   const lista = useRef(null);
-  const partenza = useRef(null);
+  const ferma = useRef(null); // smette di seguire il puntatore
   const posti = useRef(new Map());
   const [mano, setMano] = useState(null); // { i, x, y } mentre si trascina
 
@@ -32,22 +32,44 @@ export default function Miniature({ foto, scelta, onScegli, onSposta, onTogli, d
     posti.current = nuovi;
   }, [foto]);
 
-  function muovi(e) {
-    const p = partenza.current;
-    if (!p) return;
-    if (!mano && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 6) return;
-    let i = mano?.i ?? p.i;
-    const sotto = [...lista.current.querySelectorAll("[data-foto]")].findIndex((li) => {
-      const r = li.getBoundingClientRect();
-      return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
-    });
-    if (sotto >= 0 && sotto !== i) {
-      onSposta(i, sotto);
-      i = sotto;
-    }
-    setMano({ i, x: e.clientX, y: e.clientY });
+  // Si ascolta tutta la pagina e non la miniatura: mentre le foto cambiano posto il browser può perdere il puntatore,
+  // e la foto resterebbe attaccata al mouse anche dopo averlo rilasciato.
+  function prendi(e, i) {
+    if (disabilitato || e.button) return;
+    const { pointerId, clientX, clientY } = e;
+    let ora = i, mosso = false;
+    const muovi = (m) => {
+      if (m.pointerId !== pointerId) return;
+      if (!m.buttons) return lascia(m); // rilasciato fuori dalla finestra
+      if (!mosso && Math.hypot(m.clientX - clientX, m.clientY - clientY) < 6) return;
+      mosso = true;
+      const sotto = [...lista.current.querySelectorAll("[data-foto]")].findIndex((li) => {
+        const r = li.getBoundingClientRect();
+        return m.clientX > r.left && m.clientX < r.right && m.clientY > r.top && m.clientY < r.bottom;
+      });
+      if (sotto >= 0 && sotto !== ora) {
+        onSposta(ora, sotto);
+        ora = sotto;
+      }
+      setMano({ i: ora, x: m.clientX, y: m.clientY });
+    };
+    const lascia = (m) => {
+      if (m && m.pointerId !== pointerId) return;
+      ferma.current?.();
+      setMano(null);
+    };
+    ferma.current?.();
+    addEventListener("pointermove", muovi);
+    addEventListener("pointerup", lascia);
+    addEventListener("pointercancel", lascia);
+    ferma.current = () => {
+      removeEventListener("pointermove", muovi);
+      removeEventListener("pointerup", lascia);
+      removeEventListener("pointercancel", lascia);
+      ferma.current = null;
+    };
   }
-  const lascia = () => { partenza.current = null; setMano(null); };
+  useEffect(() => () => ferma.current?.(), []);
 
   function tasto(e, i) {
     const a = { ArrowLeft: i - 1, ArrowRight: i + 1 }[e.key];
@@ -68,14 +90,8 @@ export default function Miniature({ foto, scelta, onScegli, onSposta, onTogli, d
               aria-label={`Foto ${i + 1}${i ? "" : ", principale"}. Con le frecce sinistra e destra la sposti`}
               onClick={() => onScegli(i)}
               onKeyDown={(e) => tasto(e, i)}
-              onPointerDown={(e) => {
-                if (disabilitato || e.button) return;
-                e.currentTarget.setPointerCapture(e.pointerId);
-                partenza.current = { i, x: e.clientX, y: e.clientY };
-              }}
-              onPointerMove={muovi}
-              onPointerUp={lascia}
-              onPointerCancel={lascia}
+              onPointerDown={(e) => prendi(e, i)}
+              onDragStart={(e) => e.preventDefault()}
             >
               <img src={f} alt="" width="64" height="64" draggable="false" />
             </button>

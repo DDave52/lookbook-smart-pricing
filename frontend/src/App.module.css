@@ -4,6 +4,8 @@
 .testata > div:last-child { display: flex; gap: 0.6rem; }
 .marchio { display: grid; place-items: center; min-height: 48px; padding: 0 1.25rem; font-size: 1.2rem; font-weight: 720; letter-spacing: -0.03em; color: inherit; text-decoration: none; }
 .nuova { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; }
+.modifica { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 48px; min-height: 48px; padding: 0 1.1rem; border: 0; font-weight: 600; }
+@media (max-width: 560px) { .comandi button { width: 48px; padding: 0; justify-content: center; } .comandi button > span { display: none; } }
 .pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); max-width: 74rem; margin: 0 auto; padding: 6rem clamp(0.75rem, 3vw, 2rem) 3rem; }
 .avviso { position: fixed; z-index: 9; top: 5rem; left: 50%; width: min(32rem, calc(100vw - 1.5rem)); transform: translateX(-50%); background: #fff; }
 .piede { padding: 1.2rem 1.25rem max(1.2rem, env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.66); color: var(--tenue); font-size: 0.92rem; text-align: center; text-wrap: balance; }
