@@ -1,18 +1,22 @@
 import cors from "cors";
 import express from "express";
-import { rateLimit } from "express-rate-limit";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 import { LIMITI } from "./config.js";
 import { rottaValuta } from "./routes/valuta.js";
 
-export function creaApp({ servizio, origine, limite = LIMITI.richiesteOgni15Min, limiteGiorno = LIMITI.richiesteAlGiorno, log = console.error }) {
+export function creaApp({ servizio, origine, limite = LIMITI.richiesteOgni15Min, limiteGiorno = LIMITI.richiesteAlGiorno, intestazioneIp, log = console.error }) {
   const app = express();
-  app.set("trust proxy", 1); // Render sta davanti al server: serve per leggere l'IP vero
+  app.set("trust proxy", 1);
+  // Su Render ci sono più passaggi davanti al server e req.ip è l'indirizzo di uno di loro. Quello del visitatore lo scrive Cloudflare,
+  // che sostituisce un eventuale valore inviato dal client.
+  const visitatore = (req) => ipKeyGenerator((intestazioneIp && req.get(intestazioneIp)) || req.ip);
   app.disable("x-powered-by");
   app.use(cors({ origin: origine, exposedHeaders: ["x-client-id"] }));
 
   const limita = (limit) => rateLimit({
     windowMs: 15 * 60 * 1000,
     limit,
+    keyGenerator: visitatore,
     standardHeaders: true,
     legacyHeaders: false,
     message: { errore: { codice: "troppe_richieste", messaggio: "Hai fatto molte richieste. Riprova tra qualche minuto." } },

@@ -201,6 +201,14 @@ describe("POST /api/valuta: nuova stima", () => {
     expect((await request(app).post("/api/valuta").send(CAPO)).body.avvisi).toEqual(["Si vedono due capi diversi."]);
   });
 
+  it("online conta le richieste per visitatore, non per passaggio intermedio", async () => {
+    const { app } = prepara([ok, ok, ok], { limite: 1, intestazioneIp: "cf-connecting-ip" });
+    const manda = (ip, passaggio) => request(app).post("/api/valuta").set("cf-connecting-ip", ip).set("x-forwarded-for", passaggio).send(CAPO);
+    expect((await manda("1.1.1.1", "10.0.0.1")).status).toBe(200);
+    expect((await manda("2.2.2.2", "10.0.0.1")).status).toBe(200);
+    expect((await manda("1.1.1.1", "10.0.0.2")).status).toBe(429);
+  });
+
   it("si ferma al tetto giornaliero, anche se le richieste arrivano da indirizzi diversi", async () => {
     const { app } = prepara([ok, ok], { limiteGiorno: 1 });
     expect((await request(app).post("/api/valuta").set("x-forwarded-for", "1.1.1.1").send(CAPO)).status).toBe(200);

@@ -24,6 +24,6 @@ if (!DATABASE_URL && NODE_ENV === "production") {
 const archivio = DATABASE_URL ? creaArchivioPostgres(creaPool(DATABASE_URL)) : creaArchivioMemoria();
 const modello = creaModello({ apiKey: OPENAI_API_KEY, modello: OPENAI_MODEL });
 const prezzoDaNuovo = creaPrezzoDaNuovo(creaRicercaNuovo({ apiKey: OPENAI_API_KEY, modello: "gpt-6-luna" }));
-creaApp({ servizio: creaServizio({ modello, archivio, prezzoDaNuovo, radar: creaRadar({ apiKey: OPENAI_API_KEY, modello: "gpt-6-luna", modelloPreciso: OPENAI_MODEL_ETICHETTE }), trascrittore: creaTrascrittore({ apiKey: OPENAI_API_KEY }) }), origine: FRONTEND_ORIGIN }).listen(PORT, () =>
+creaApp({ servizio: creaServizio({ modello, archivio, prezzoDaNuovo, radar: creaRadar({ apiKey: OPENAI_API_KEY, modello: "gpt-6-luna", modelloPreciso: OPENAI_MODEL_ETICHETTE }), trascrittore: creaTrascrittore({ apiKey: OPENAI_API_KEY }) }), origine: FRONTEND_ORIGIN, intestazioneIp: process.env.RENDER && "cf-connecting-ip" }).listen(PORT, () =>
   console.log(`LookBook API su http://localhost:${PORT} · modello ${OPENAI_MODEL} · archivio: ${archivio.tipo}`),
 );

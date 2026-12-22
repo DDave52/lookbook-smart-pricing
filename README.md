@@ -114,7 +114,7 @@ Senza `DATABASE_URL` le conversazioni restano in memoria fino al riavvio. Per sa
 ## Prove
 ```bash
 cd backend
-npm test                                  # 55 test, senza chiamare OpenAI
+npm test                                  # 56 test, senza chiamare OpenAI
 node ../valutazione/valuta.js stime       # stime con il modello vero (a pagamento)
 node ../valutazione/valuta.js difficili   # 15 casi difficili (a pagamento)
 npm run valuta                            # riscrive la tabella dei risultati
