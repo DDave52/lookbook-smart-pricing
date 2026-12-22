@@ -39,3 +39,4 @@
 .nota { margin-top: 0.6rem; font-size: 0.92rem; color: var(--tenue); }
 @media (max-width: 760px) { .risultato { grid-template-columns: minmax(0, 1fr); } .palco { height: clamp(18rem, 54dvh, 34rem); } }
 @media (min-width: 761px) { .lato { position: sticky; top: 6rem; } }
+@media (max-width: 560px) { .prezzo { font-size: 3rem; } .testi h2 { font-size: 1.4rem; } }

@@ -59,3 +59,12 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 [data-pieno] .foglio { -webkit-backdrop-filter: none; backdrop-filter: none; }
 [data-pieno] .vetro { background: #fff; color: var(--inchiostro); text-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0.6rem 2rem rgb(6 12 36 / 0.2), inset 0 0 0 1px var(--inchiostro); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Telefono: tutto è in rem, quindi basta ridurre la base. I campi restano a 16 px (sotto, iPhone ingrandisce la pagina), i tasti a 44. */
+@media (max-width: 560px) {
+  :root { font-size: 0.9375rem; }
+  input, textarea, select { font-size: 16px; }
+  .primario, .secondario { min-height: 44px; padding: 0.5rem 1.2rem; }
+  .casella { min-height: 46px; padding: 0.55rem 0.95rem; }
+  .foglio { border-radius: 1.6rem; padding: 1.15rem; }
+}

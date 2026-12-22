@@ -41,3 +41,4 @@
   .comandi > button { flex: 1 1 9rem; }
   .altro .riga > button { flex: 1 1 100%; }
 }
+@media (max-width: 560px) { .annuncio > h2 { font-size: 1.6rem; } }
