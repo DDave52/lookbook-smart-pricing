@@ -5,7 +5,7 @@ import Icona from "./Icona.jsx";
 import Microfono from "./Microfono.jsx";
 import s from "./Chat.module.css";
 
-const SUGGERIMENTI = ["E se volessi venderlo in una settimana?", "Che foto mi conviene fare?", "Quanto posso scendere se trattano?", "Quando mi conviene pubblicarlo?", "Come lo spedisco senza rovinarlo?"];
+const SUGGERIMENTI = ["Che foto mi conviene fare?", "E se volessi venderlo in una settimana?", "Quanto posso scendere se trattano?", "Quando mi conviene pubblicarlo?", "Come lo spedisco senza rovinarlo?"];
 
 // Il cartellino può essere fuori schermo: se una risposta cambia il prezzo, lo diciamo anche qui.
 function conCambiDiPrezzo(messaggi) {

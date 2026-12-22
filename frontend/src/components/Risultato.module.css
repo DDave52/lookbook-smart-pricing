@@ -4,7 +4,7 @@
 .palco { position: relative; height: clamp(20rem, calc(100dvh - 21.5rem), 36rem); border-radius: 2rem; box-shadow: 0 1.4rem 3rem rgb(10 12 20 / 0.35); }
 .cartellino { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 1rem; padding: 1.1rem 1.4rem 0.7rem; border-radius: 2rem; animation: posa 0.8s 0.25s var(--curva) backwards; }
 .letto { padding: 0.8rem 1.1rem; border-radius: 1.1rem; background: rgb(255 255 255 / 0.6); }
-.letto button { min-height: 32px; padding: 0; border: 0; background: none; font-weight: 620; text-decoration: underline; text-underline-offset: 3px; }
+.letto button { min-height: 44px; margin-bottom: -0.5rem; padding: 0; border: 0; background: none; font-weight: 620; text-decoration: underline; text-underline-offset: 3px; }
 @keyframes posa { from { opacity: 0; transform: translateY(2.5rem) scale(0.94); } }
 .cartellino h1 { display: grid; }
 .capo { font-size: 1.05rem; font-weight: 540; letter-spacing: 0; line-height: 1.35; overflow-wrap: anywhere; }

@@ -74,3 +74,27 @@ label.con { justify-self: stretch; margin-top: -0.4rem; }
 .fermo { background: rgb(255 226 160 / 0.95); color: #432b00; font-weight: 720; font-size: 1.3rem; }
 .ancora { overflow: hidden; cursor: pointer; }
 .ancora input { position: absolute; inset: 0; opacity: 0; font-size: 0; cursor: pointer; }
+.vuoto { display: grid; place-content: center; justify-items: center; gap: 0.9rem; height: 100%; max-width: none; padding: 1.5rem; background: rgb(255 255 255 / 0.82); font-size: 1.1rem; font-weight: 600; text-align: center; text-wrap: balance; }
+.vuoto .gira { width: 2rem; height: 2rem; margin: 0; }
+.mancano { justify-self: start; max-width: 34rem; border-radius: 1.2rem; background: rgb(255 255 255 / 0.66); font-size: 0.97rem; }
+.mancano[open] { background: rgb(255 255 255 / 0.9); }
+.mancano summary { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; }
+.mancano summary::-webkit-details-marker { display: none; }
+.mancano p { max-width: none; padding: 0 1rem 0.9rem; line-height: 1.45; }
+/* Telefono: cinque condizioni su una riga si toccano. Diventano pulsanti come le categorie. */
+@media (max-width: 480px) {
+  .scala { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; border-radius: 0; background: none; }
+  .scala .cursore { display: none; }
+  .scala label > span { min-height: 44px; padding: 0.4rem 1rem; border: 1px solid var(--bordo); background: #fff; font-size: 1rem; font-weight: 540; }
+  .scala input:checked + span { background: var(--comando); border-color: transparent; color: #fff; }
+  .valuta { width: 100%; }
+}
+/* Telefono in orizzontale: poca altezza, quindi due colonne e titolo più piccolo. */
+@media (max-height: 480px) and (min-width: 560px) {
+  .apertura { padding-top: 4.6rem; gap: 1rem; }
+  .invito { gap: 0.6rem; }
+  .invito h1 { max-width: none; font-size: 2.6rem; }
+  .invito p { max-width: none; }
+  .scatta { margin-top: 0.3rem; min-height: 4rem; }
+  .form { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+}

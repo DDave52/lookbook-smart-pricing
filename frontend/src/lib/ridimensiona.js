@@ -13,9 +13,26 @@ async function contenuto(file) {
   }
 }
 
+// Si aprono al massimo due foto per volta: dieci scatti da 12 o 48 megapixel insieme possono far chiudere la pagina su un telefono.
+let libere = 2;
+const coda = [];
+async function aTurno(lavoro) {
+  if (libere) libere--;
+  else await new Promise((ok) => coda.push(ok));
+  try {
+    return await lavoro();
+  } finally {
+    coda.length ? coda.shift()() : libere++;
+  }
+}
+
 // Riduce la foto nel browser. Ridisegnandola si perdono anche i dati nascosti, come la posizione.
 export async function ridimensiona(file) {
   const dati = await contenuto(file);
+  return aTurno(() => riduci(dati));
+}
+
+async function riduci(dati) {
   let img;
   try {
     img = await createImageBitmap(dati, { imageOrientation: "from-image" });
@@ -33,9 +50,11 @@ export async function ridimensiona(file) {
     ctx.fillRect(0, 0, tela.width, tela.height);
     ctx.drawImage(img, 0, 0, tela.width, tela.height);
     url = tela.toDataURL("image/jpeg", 0.82);
+    tela.width = tela.height = 0; // Safari libera subito la memoria
     lato = Math.round(lato * 0.85);
   } while (url.length > PESO && lato > 600);
   img.close();
+  if (url.length < 100) throw new Error("La foto è troppo grande per questo dispositivo.");
   return url;
 }
 

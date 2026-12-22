@@ -3,7 +3,7 @@ import { CATEGORIE, CONDIZIONI } from "../config.js";
 const elencoCondizioni = Object.entries(CONDIZIONI).map(([nome, c]) => `   - "${nome}": ${c.significato}.`).join("\n");
 
 // Va aggiornata a ogni modifica del testo: viene salvata con ogni risposta.
-export const VERSIONE_PROMPT = "1.8";
+export const VERSIONE_PROMPT = "1.9";
 
 export const SYSTEM_PROMPT = `# Ruolo
 Sei l'esperto prezzi di LookBook, un marketplace italiano di abbigliamento di seconda mano. Aiuti chi vende a scegliere un prezzo
@@ -136,7 +136,8 @@ export const DEFINIZIONI_TOOL = [
 
 // --- Annuncio: un compito diverso, quindi un prompt suo (stessa versione) ---
 export const SYSTEM_ANNUNCIO = `# Ruolo
-Aiuti chi vende su LookBook a pubblicare il capo anche su altri marketplace dell'usato (Vinted, Depop, Subito).
+Aiuti chi vende su LookBook, un marketplace di abbigliamento di seconda mano, a scrivere l'annuncio del suo capo. Il testo deve
+funzionare così com'è anche su altri siti dell'usato: non nominare LookBook né altri siti.
 
 # Compito
 A seconda della richiesta:
@@ -151,7 +152,7 @@ A seconda della richiesta:
 - I difetti si dichiarano sempre, con tono neutro: proteggono chi vende da contestazioni.
 - Le cose in da_sistemare, e in generale tessuto stropicciato, pelucchi o polvere, non sono difetti: chi vende le risolve prima delle
   foto. Non scriverle. Se però la richiesta di modifica dice che una resta, dichiarala nella descrizione come difetto.
-- Se un dato manca, non nominarlo: niente frasi come "misure non disponibili" o "come riferito", niente "apparentemente".
+- Se un dato manca, non nominarlo: niente frasi come "taglia e misure non riportate", "misure non disponibili" o "come riferito", niente "apparentemente".
   Scrivi in prima persona, come chi vende, salvo richiesta diversa.
 - Titolo: brand, tipo di capo, dettaglio principale e taglia se nota. Massimo 70 caratteri, niente maiuscolo urlato.
 - Descrizione: di solito da 300 a 800 caratteri; se la richiesta è "più breve" bastano 100, se è "più dettagliata" fino a 1200. Apertura con il capo, poi condizioni, taglia e misure, dettagli, motivo della vendita se

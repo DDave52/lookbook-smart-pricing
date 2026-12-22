@@ -12,6 +12,8 @@ import SceltaDato from "./SceltaDato.jsx";
 import Vetro from "./Vetro.jsx";
 import s from "./FormCapo.module.css";
 
+// Riconosce lo stesso file anche se lo si sceglie una seconda volta.
+const chiaveDi = (f) => `${f.name ?? ""}|${f.size}`;
 const VUOTO = { categoria: "", brand: "", con: "", stato: "", foto: [] };
 // Il brand e chi ha collaborato si scrivono in due campi e viaggiano in uno: "Zara x Bad Bunny".
 const dividi = (brand) => {
@@ -27,7 +29,10 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
   const [capo, setCapo] = useState(bozza ? { ...bozza, ...dividi(bozza.brand) } : VUOTO);
   const [conAltri, setConAltri] = useState(false); // campo "Con chi?" aperto
   const [arrivo, setArrivo] = useState([]); // foto scelte ma non ancora lette
+  const [lento, setLento] = useState(false); // nessuna foto pronta subito: si apre il modulo e intanto si compila
   const rinunciate = useRef(new Set());
+  const origine = useRef(new Map()); // foto → file da cui viene
+  const ordine = useRef({ n: 0, posti: new Map(), aMano: false }); // file → posto nell'ordine scelto
   const [scelta, setScelta] = useState(0); // foto mostrata in grande
   const [erroreFoto, setErroreFoto] = useState(null);
   const [conferme, setConferme] = useState({});
@@ -64,13 +69,19 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
 
   // Troppe foto: non se ne scarta nessuna di nascosto, si sceglie quali tenere.
   function scegliFile(elenco) {
-    const file = [...elenco];
-    if (!file.length || inAttesa) return;
+    if (!elenco.length || inAttesa) return;
+    const o = ordine.current;
+    for (const f of elenco) o.posti.set(chiaveDi(f), ++o.n);
+    // Chi risceglie tutto perché mancava qualche foto di iCloud non deve ritrovarsi doppioni, né occupare posti due volte.
+    const presenti = new Set([...capo.foto.map((f) => origine.current.get(f)), ...arrivo.filter((x) => x.stato === "attesa").map((x) => x.chiave)]);
+    const file = [...elenco].filter((f) => !presenti.has(chiaveDi(f)));
+    if (!file.length) return setErroreFoto("Queste foto ci sono già.");
     if (file.length > MAX_FOTO - piene - attese) setTroppe(file);
     else carica(file);
   }
 
   function sposta(da, a) {
+    ordine.current.aMano = true;
     setCapo((c) => {
       const foto = [...c.foto];
       foto.splice(a, 0, ...foto.splice(da, 1));
@@ -83,21 +94,36 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
   async function carica(file, campi) {
     setTroppe(null);
     setErroreFoto(null);
-    const giro = file.map((f) => ({ id: crypto.randomUUID(), nome: f.name, stato: "attesa" }));
-    setArrivo((a) => [...a.filter((x) => x.stato === "attesa"), ...giro]);
+    setLento(false);
+    const giro = file.map((f) => ({ id: `${Date.now()}-${Math.random()}`, chiave: chiaveDi(f), nome: f.name, stato: "attesa" }));
+    const riscelte = new Set(giro.map((x) => x.chiave));
+    setArrivo((a) => [...a.filter((x) => x.stato === "attesa" || !riscelte.has(x.chiave)), ...giro]);
     const via = (id) => setArrivo((a) => a.filter((x) => x.id !== id));
     const pronte = [];
     let rotte = 0, insieme = true;
     const metti = (nuove) => {
       if (!nuove.length) return;
       // Un esempio sostituisce tutto; le foto dell'utente si aggiungono. Una foto già presente non si ripete: si possono risceglierle tutte.
-      setCapo((c) => (campi ? { ...c, ...campi, foto: nuove } : { ...c, foto: [...new Set([...c.foto, ...nuove])].slice(0, MAX_FOTO) }));
+      setCapo((c) => {
+        if (campi) return { ...c, ...campi, foto: nuove };
+        const { posti, aMano } = ordine.current;
+        const posto = (f) => posti.get(origine.current.get(f));
+        const foto = [...c.foto];
+        for (const f of nuove) {
+          if (foto.includes(f)) continue;
+          // Una foto arrivata tardi va al posto in cui l'utente l'aveva scelta, a meno che non abbia già riordinato a mano.
+          const dopo = aMano ? -1 : foto.findIndex((x) => posto(x) > posto(f));
+          foto.splice(dopo < 0 ? foto.length : dopo, 0, f);
+        }
+        return { ...c, foto: foto.slice(0, MAX_FOTO) };
+      });
     };
     const lavori = file.map(async (f, i) => {
       const { id } = giro[i];
       try {
         const url = await aspettaFoto(f, () => rinunciate.current.has(id));
         if (rinunciate.current.has(id)) return;
+        origine.current.set(url, giro[i].chiave);
         insieme ? (pronte[i] = url) : metti([url]);
         via(id);
       } catch (e) {
@@ -114,6 +140,9 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
     if (piene) metti(subito);
     else if (subito.length) {
       transizione(() => metti(subito));
+      scrollTo(0, 0);
+    } else if (!rotte) {
+      transizione(() => setLento(true));
       scrollTo(0, 0);
     }
     await Promise.allSettled(lavori);
@@ -183,7 +212,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
     </div>
   );
 
-  if (!piene)
+  if (!piene && !(lento && arrivo.length))
     return (
       <div className={s.apertura} {...trascinabile}>
         {scelteFoto}
@@ -220,18 +249,25 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
       {scelteFoto}
       <div className={s.lato}>
         <div ref={palco} className={`${s.palco} ${trascina ? s.sopra : ""}`} {...trascinabile}>
-          <img className={s.grande} src={grande} alt="Foto del capo" width="900" height="1100" />
+          {grande ? <img className={s.grande} src={grande} alt="Foto del capo" width="900" height="1100" />
+            : <p className={s.vuoto}>{attese > 0 && <span className={s.gira} aria-hidden="true" />}{attese ? "Le foto stanno arrivando. Intanto compila il resto." : "Le foto non sono arrivate."}</p>}
           {!valuto && scelta > 0 && scelta < piene && <Vetro come="button" type="button" forza={36} sfoca={5} className={`chiaro ${s.principale}`} onClick={() => sposta(scelta, 0)}>Usa come principale</Vetro>}
           {valuto && <Lente foto={grande} />}
           {valuto && <Vetro forza={40} sfoca={6} className={`chiaro ${s.sto}`}><Attesa tipo="stima" /></Vetro>}
         </div>
-        <Miniature foto={capo.foto} scelta={Math.min(scelta, piene - 1)} onScegli={setScelta} onSposta={sposta} onTogli={togli} disabilitato={inAttesa}>
+        <Miniature foto={capo.foto} scelta={Math.max(0, Math.min(scelta, piene - 1))} onScegli={setScelta} onSposta={sposta} onTogli={togli} disabilitato={inAttesa}>
           {arrivo.map((x) => <li key={x.id} className={`${s.posto} ${x.stato === "ferma" ? s.fermo : ""}`} aria-label={`${x.nome}: ${x.stato === "ferma" ? "non arrivata" : "in arrivo"}`}>{x.stato === "attesa" ? <span className={s.gira} /> : "!"}</li>)}
           {piene + arrivo.length < MAX_FOTO && <li><label className={s.altra}>{ingresso}<Icona nome="piu" /></label></li>}
         </Miniature>
-        <p className={s.consiglio} role="status">{piene < MAX_FOTO ? `${piene} di ${MAX_FOTO} foto. ${piene > 1 ? "Trascinale per cambiare l’ordine." : "Retro, etichetta e difetti rendono la stima più precisa."}` : `${piene} foto, sei al massimo.`}</p>
+        <p className={s.consiglio} role="status">{!piene ? "Ancora nessuna foto pronta." : piene < MAX_FOTO ? `${piene} di ${MAX_FOTO} foto. ${piene > 1 ? "Trascinale per cambiare l’ordine." : "Retro, etichetta e difetti rendono la stima più precisa."}` : `${piene} foto, sei al massimo.`}</p>
         {avvisoArrivo}
         {avvisoFoto}
+        {!arrivo.length && piene < MAX_FOTO && capo.foto.some((f) => !(origine.current.get(f) ?? "|").startsWith("|")) && (
+          <details className={s.mancano}>
+            <summary>Ne avevi scelte di più?</summary>
+            <p>Le foto ancora su iCloud a volte non vengono passate al sito. Aprile nell’app Foto e aspetta che si scarichino, poi tocca + e risceglile tutte: aggiungo solo quelle che mancano.</p>
+          </details>
+        )}
       </div>
 
       <div className={`foglio ${s.campi}`}>
@@ -279,7 +315,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
           ) : (
             errore && <Errore errore={{ ...errore, riprova: () => manda() }} disabilitato={inAttesa} />
           )}
-          {!errore?.campo && <button className={`primario ${s.valuta}`} disabled={inAttesa || attese > 0}>{valuto ? "Guardo le foto…" : attese ? `Aspetto ${attese === 1 ? "una foto" : `${attese} foto`}…` : "Scopri il prezzo"}</button>}
+          {!errore?.campo && <button className={`primario ${s.valuta}`} disabled={inAttesa || attese > 0 || !piene}>{valuto ? "Guardo le foto…" : attese ? `Aspetto ${attese === 1 ? "una foto" : `${attese} foto`}…` : "Scopri il prezzo"}</button>}
         </div>
         <p className={s.privacy}>Le foto vengono inviate a OpenAI per la stima. Sui nostri server non le salviamo: conserviamo dati del capo, stima, una breve descrizione di cosa mostrano e i messaggi. Una copia resta solo in questo browser.</p>
       </div>

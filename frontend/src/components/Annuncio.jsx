@@ -63,9 +63,11 @@ export default function Annuncio({ ultimo, domande, daSistemare, attesa, errore,
 
       {daSistemare?.length > 0 && (
         <div className={s.sistema} role="note">
+          <div>
           <h3>Prima di pubblicare, sistema il capo e rifai le foto</h3>
           <ul>{daSistemare.map((x) => <li key={x.cosa}>{x.cosa.replace(/[.\s]+$/, "")}. {x.rimedio}</li>)}</ul>
           <p>Nell’annuncio non lo scrivo, perché si risolve. Le foto da pubblicare però devono mostrarlo a posto.</p>
+          </div>
           {ultimo && !domande && (
             <button type="button" className="secondario" disabled={occupato} onClick={() => riscrivi(`Questo resta, dichiaralo come difetto: ${daSistemare.map((x) => x.cosa).join(", ")}`.slice(0, 200))}>Non si sistema: scrivilo nell’annuncio</button>
           )}
@@ -73,10 +75,10 @@ export default function Annuncio({ ultimo, domande, daSistemare, attesa, errore,
       )}
 
       {!ultimo && !domande && (
-        <>
-          <p className={s.intro}>Ti faccio qualche domanda e scrivo titolo e descrizione da copiare su Vinted, Depop o Subito.</p>
+        <div className={s.avvio}>
+          <p className={s.intro}>Ti faccio qualche domanda e scrivo titolo e descrizione per il tuo annuncio. Se vendi anche altrove, li copi con un tocco.</p>
           <button type="button" className="primario" onClick={onDomande} disabled={occupato}>Crea l’annuncio</button>
-        </>
+        </div>
       )}
 
       {domande && (
