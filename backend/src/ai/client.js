@@ -9,8 +9,8 @@ function senzaCampiSdk({ parsed_arguments: _a, ...voce }) {
   return voce;
 }
 
-// OpenAI si conosce solo in ai/: qui il modello, in ricercaNuovo.js la ricerca, in trascrizione.js la voce.
-export function creaModello({ apiKey, modello, openai = new OpenAI({ apiKey, timeout: LIMITI.timeoutMs, maxRetries: 2 }) }) {
+// I fornitori si conoscono solo in ai/: qui il modello, in claude.js la riserva, in ricercaNuovo.js la ricerca, in trascrizione.js la voce.
+export function creaModello({ apiKey, modello, riserva = false, openai = new OpenAI({ apiKey, timeout: riserva ? LIMITI.timeoutConRiservaMs : LIMITI.timeoutMs, maxRetries: riserva ? 1 : 2 }) }) {
   return {
     nome: modello,
     async genera({ istruzioni, input, schema, nomeSchema, eseguiTool, tool = DEFINIZIONI_TOOL }) {

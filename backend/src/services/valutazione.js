@@ -55,7 +55,7 @@ export function creaServizio({ modello, archivio, prezzoDaNuovo, trascrittore, r
       if (r.dati?.capo_riconosciuto === false)
         throw new ErroreApp(422, "capo_non_riconosciuto", "Nelle foto non riconosco un capo. Prova con altre foto, ben illuminate.");
       const problema = r.dati ? controlla(r.dati) : "La risposta non rispettava il formato.";
-      if (!problema) return { dati: r.dati, meta: { modello: modello.nome, versione_prompt: VERSIONE_PROMPT, token, tool: toolUsati } };
+      if (!problema) return { dati: r.dati, meta: { modello: r.modello ?? modello.nome, versione_prompt: VERSIONE_PROMPT, token, tool: toolUsati } };
       tentativo = [...input, { role: "user", content: `La risposta precedente non era valida: ${problema} Riprova.` }];
     }
     throw new ErroreApp(502, "risposta_non_valida", "Non sono riuscito a darti una risposta affidabile. Riprova tra poco.");

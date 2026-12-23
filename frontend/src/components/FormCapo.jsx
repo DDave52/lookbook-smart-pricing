@@ -319,7 +319,7 @@ export default function FormCapo({ onValuta, attesa, errore, titolo, bozza }) {
           )}
           {!errore?.campo && <button className={`primario ${s.valuta}`} disabled={inAttesa || attese > 0 || !piene}>{valuto ? "Guardo le foto…" : attese ? `Aspetto ${attese === 1 ? "una foto" : `${attese} foto`}…` : "Scopri il prezzo"}</button>}
         </div>
-        <p className={s.privacy}>Le foto vengono inviate a OpenAI per la stima. Sui nostri server non le salviamo: conserviamo dati del capo, stima, una breve descrizione di cosa mostrano e i messaggi. Una copia resta solo in questo browser.</p>
+        <p className={s.privacy}>Le foto vengono inviate a OpenAI per la stima o, se non risponde, ad Anthropic. Sui nostri server non le salviamo: conserviamo dati del capo, stima, una breve descrizione di cosa mostrano e i messaggi. Una copia resta solo in questo browser.</p>
       </div>
     </form>
   );

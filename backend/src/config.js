@@ -28,6 +28,9 @@ export const LIMITI = {
   cronologia: 12, // messaggi recenti rimandati al modello
   giriTool: 2,
   timeoutMs: 45_000,
+  timeoutConRiservaMs: 20_000, // se c'è una riserva si aspetta meno: una stima di solito arriva in 5 secondi
+  timeoutRiservaMs: 40_000,
+  pausaPrincipaleMs: 60_000,
   richiesteOgni15Min: 40,
   richiesteAlGiorno: 500, // di tutti gli utenti insieme: protegge la spesa se qualcuno cambia indirizzo IP
   lettureOgni15Min: 300,

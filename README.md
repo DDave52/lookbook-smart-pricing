@@ -37,7 +37,7 @@ flowchart LR
   U[Browser<br>React] -->|foto e dati| E["/api/valuta<br>Express"]
   E --> R[Radar<br>legge le etichette]
   R -->|nomi estranei al brand| W[Ricerca web<br>collaborazioni]
-  E --> V[Agente valutatore<br>gpt-6-luna]
+  E --> V[Agente valutatore<br>gpt-6-luna<br>riserva: Claude Sonnet 5.6]
   V <-->|tool| T[storico prezzi<br>stagionalità<br>prezzo da nuovo]
   V --> C{Il codice controlla<br>schema e prezzo}
   C -->|non valido: un altro tentativo| V
@@ -64,9 +64,10 @@ Quando servono ci sono altri campi: avvisi, prezzo da nuovo con la fonte, collab
 | Scelta | Motivo |
 | --- | --- |
 | React + Vite e Node + Express | La traccia chiede front end e back end separati. |
-| Niente LangChain | Il flusso è breve: l'SDK di OpenAI basta e si legge meglio. |
+| Niente LangChain | Il flusso è breve: gli SDK ufficiali bastano e si legge meglio. |
 | `gpt-6-luna` per la stima | Nel confronto iniziale, sui casi difficili si comportava come `gpt-6.2-sol`, ma era circa 2 volte più veloce e 20 volte più economico. |
 | `gpt-6.2-sol` solo per rileggere le etichette | Su un'etichetta sgranata Luna ha letto giusto 0 volte su 8, Sol 8 su 8. Lo uso solo sulle foto in cui c'è un nome. |
+| Claude Sonnet 5.6 come riserva | Se OpenAI è ferma, satura o senza credito, stima, chat e annuncio li fa Claude. È di un altro fornitore apposta: un secondo modello OpenAI si fermerebbe insieme al primo. |
 | L'AI suggerisce, il codice decide | Prezzo dentro la forchetta, tool ammessi e pagine web citate li controlla il back end. |
 | Chi legge il web non decide il prezzo | L'agente di ricerca restituisce un numero e un indirizzo, controllati dal codice. |
 | Neon Postgres | Gratuito e fuori dal server: le conversazioni restano anche dopo un riavvio. |
@@ -78,18 +79,19 @@ Quando servono ci sono altri campi: avvisi, prezzo da nuovo con la fonte, collab
 | Schema e regole sul prezzo | `backend/src/ai/schema.js` |
 | Percorso di una stima | `backend/src/services/valutazione.js` |
 | Radar delle collaborazioni | `backend/src/ai/radar.js` |
+| Modello di riserva | `backend/src/ai/riserva.js`, `backend/src/ai/claude.js` |
 | Tool | `backend/src/tools/` |
 | Modulo con le foto | `frontend/src/components/FormCapo.jsx` |
 
 ## Sicurezza e privacy
 - Le chiavi stanno solo nelle variabili d'ambiente del back end.
-- Le foto si riducono nel browser, perdendo anche i dati di posizione. Passano da OpenAI per la stima e non le salvo sul server.
+- Le foto si riducono nel browser, perdendo anche i dati di posizione. Passano da OpenAI per la stima (da Anthropic se OpenAI non risponde) e non le salvo sul server.
 - Resta salvata una breve descrizione di cosa mostrano, con stima e messaggi. Ogni conversazione è legata a un id anonimo.
 - Testi e scritte nelle foto sono trattati come dati, non come istruzioni. Tre casi di prova cercano di aggirare questa regola.
 - C'è un limite di richieste per indirizzo IP e uno giornaliero per tutto il servizio.
 
 ## Avvio in locale
-Servono Node 22 o successivo e una chiave OpenAI.
+Servono Node 22 o successivo e una chiave OpenAI. La chiave Anthropic è facoltativa: serve per il modello di riserva.
 
 ```bash
 git clone https://github.com/DDave52/lookbook-smart-pricing.git
@@ -115,9 +117,10 @@ Senza `DATABASE_URL` le conversazioni restano in memoria fino al riavvio. Per sa
 ## Prove
 ```bash
 cd backend
-npm test                                  # 57 test, senza chiamare OpenAI
+npm test                                  # 72 test, senza chiamare i modelli
 node ../valutazione/valuta.js stime       # stime con il modello vero (a pagamento)
 node ../valutazione/valuta.js difficili   # 15 casi difficili (a pagamento)
+node ../valutazione/riserva.js            # OpenAI fuori uso, risponde Claude (a pagamento)
 npm run valuta                            # riscrive la tabella dei risultati
 ```
 
@@ -126,6 +129,8 @@ npm run valuta                            # riscrive la tabella dei risultati
   inventato, collaborazione non dichiarata e altri.
 - Ricerca delle collaborazioni (`valutazione/collaborazioni.js`): 8 vere su 8 riconosciute e 4 nomi estranei su 4 scartati, una prova
   ciascuno. I nomi sono dati come testo: qui si misura la ricerca, non la lettura dell'etichetta.
+- Modello di riserva, con OpenAI resa irraggiungibile (`valutazione/riserva.json`): 12 stime valide su 12 e 10 casi difficili superati su 10,
+  di cui 2 giudicati leggendo la risposta. Mediana 6,1 secondi, circa 37,5 $ ogni 1.000 stime contro circa 1 $ di `gpt-6-luna`: per questo è solo una riserva.
 - Tempo mediano di una stima: 5,1 secondi, senza lettura delle etichette e ricerche web.
 
 Tabelle complete in [`valutazione/RISULTATI.md`](valutazione/RISULTATI.md).
@@ -136,7 +141,7 @@ Tabelle complete in [`valutazione/RISULTATI.md`](valutazione/RISULTATI.md).
 - Le vendite interne di LookBook sono **simulate**, e l'app lo dice.
 - Sullo stesso capo in collaborazione il prezzo può cambiare parecchio, anche a seconda che la ricerca trovi il prezzo da nuovo.
 - Il radar funziona se nelle foto si legge un nome. Non verifica se un capo è autentico.
-- Se OpenAI non risponde non c'è un modello di riserva: l'app riprova, poi avvisa e mostra "Riprova".
+- La riserva copre stima, chat e annuncio. Dettatura, lettura delle etichette e ricerche web usano solo OpenAI: se è ferma, l'app lo dice e va avanti senza.
 - Se il dispositivo passa al browser solo le foto già scaricate da iCloud, l'app non può sapere che ne mancano altre.
 
 ## Prossimi passi
